@@ -7,7 +7,7 @@ package game;
  * 
  */
 public class TypewriterEffect {
-    public static void printWithDelay(String text, int delay) {
+    public void printWithDelay(String text, int delay) {
         for (char c : text.toCharArray()) {
             System.out.print(c);
             try {
