@@ -14,6 +14,6 @@ public interface Developable {
 	 * @param square square to be developed
 	 * @param amount price of new development
 	 */
-	void developSquare(Square square, int amount);
+	void developArea(Square square, int amount);
 	
 }
