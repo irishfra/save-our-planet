@@ -3,17 +3,26 @@
  */
 package game;
 
+import java.util.Map;
+
 /**
  * 
  */
 public abstract class DevelopableSquare extends OwnableSquare {
 	
 	// constants
-	private static final int BASE_DEVELOPMENT_LEVEL = 0;
-	private static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; // saves another variable
+	protected static final int BASE_DEVELOPMENT_LEVEL = 0;
+	protected static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; // saves another variable
+	protected static final int BASE_COST_TO_BUY = 60;
 	
+	// common multipliers for development costs
+    protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
+    
+    // implemented differently for each subclass
+    public abstract Map<Integer, String> getDevelopmentNames();
+	
+    
 	// instance variables
-	private int costToBuy;
 	private int developmentLevel;
 	
 	/**
@@ -23,23 +32,37 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public DevelopableSquare(SquareName name, Player owner, boolean isOwned,
 			int costToBuy, int developmentLevel) {
-		super(name, owner, isOwned);
-		this.costToBuy = costToBuy;
+		super(name, owner, isOwned, costToBuy);
 		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
 	}
-	/**
-	 * @return the costToBuy
-	 */
-	public int getCostToBuy() {
-		return costToBuy;
-	}
+	
+    public String getDevelopmentName() {
+        return developmentLevel == BASE_DEVELOPMENT_LEVEL ? "Undeveloped" : getDevelopmentNames().get(developmentLevel);
+    }
 
-	/**
-	 * @param costToBuy the costToBuy to set
-	 */
-	public void setCostToBuy(int costToBuy) {
-		this.costToBuy = costToBuy;
-	}
+    public int getDevelopmentCost() {
+        if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL) return -1; // No further development
+        return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel]);
+    }
+
+    /**
+     * 
+     * @param player
+     */
+    public void develop(Player player) {
+        if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
+            int cost = getDevelopmentCost();
+            if (player.getSustainiumCreditsBalance() >= cost) {
+                player.spendSustainiumCredits(cost);
+                this.developmentLevel++;
+                System.out.println(player.getName() + " developed " + name + " to " + getDevelopmentName());
+            } else {
+                System.out.println("Not enough credits to develop!");
+            }
+        } else {
+            System.out.println("Max development reached!");
+        }
+    }
 
 	/**
 	 * @return the developmentLevel
@@ -57,6 +80,14 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	
 
 	// still abstract
+	/**
+	 * 
+	 */
 	public abstract void onLanding();
+	
+	/**
+	 * 
+	 */
+	public abstract void develop();
 
 }
