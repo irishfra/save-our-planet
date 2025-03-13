@@ -35,6 +35,23 @@ public class Planet extends DevelopableSquare {
 			 
 	            System.out.println(player.getName() + " can buy " 
 	            				+ name + " for " + costToBuy + " credits.");
+	            System.out.println("Would you like to buy " + name + "?");
+	            System.out.println("1. Yes");
+	            System.out.println("2. No");
+	            
+	            playerChoice = scanner.nextInt();
+				 
+				 switch (playerChoice) {
+				 case 1:
+					 Player.buySquare();
+					 break;
+				 case 2: 
+					 continue;
+					 break;
+				default:
+					System.out.println("Invalid choice");
+					 
+				 }
 	            
 	        } else if (isOwned() && this.getDevelopmentLevel()==0) {
 	        	
@@ -42,6 +59,7 @@ public class Planet extends DevelopableSquare {
 	        					+ "is owned by " + this.owner.getName());
 	            System.out.println(player.getName() + " must pay landing tax to " + owner.getName() + ". Landing tax = " 
 	        					+ (this.getCostToBuy()/2) + " credits."); 
+	            Player.payTax();
 	           
 	            	
 	            
@@ -67,13 +85,13 @@ public class Planet extends DevelopableSquare {
 			 
 			 switch (playerChoice) {
 			 case 1:
-				 Actions.payTax();
+				 Player.payTax();
 				 break;
 			 case 2: 
-				 Actions.investInDevelopment();
+				 Player.investInDevelopment();
 				 break;
 			 case 3:
-				 Actions.attemptSteal();
+				 Player.attemptSteal();
 				 break;
 			default:
 				System.out.println("Invalid choice");
