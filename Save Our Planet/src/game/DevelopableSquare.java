@@ -15,6 +15,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	protected static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; // saves another variable
 	protected static final int BASE_COST_TO_BUY = 60;
 	protected static final double INVESTMENT_DISCOUNT_MULTIPLIER = 0.03; // 3% CP reduction
+	protected static final String UNDEVELOPED_SQUARE_NAME = "Undeveloped";
 	
 	// common multipliers for development costs
     protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
@@ -38,7 +39,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	}
 	
     public String getDevelopmentName() {
-        return developmentLevel == BASE_DEVELOPMENT_LEVEL ? "Undeveloped" : getDevelopmentNames().get(developmentLevel);
+        return developmentLevel == BASE_DEVELOPMENT_LEVEL ? UNDEVELOPED_SQUARE_NAME : getDevelopmentNames().get(developmentLevel);
     }
 
     public int getDevelopmentCost() {
@@ -52,9 +53,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
      */
     public void develop(Player player) {
         if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
-            int cost = getDevelopmentCost();
-            if (player.getSustainiumCreditsBalance() >= cost) {
-                player.spendSustainiumCredits(cost);
+            if (player.getSustainiumCredits().getBalance() >= this.getDevelopmentCost()) {
+                player.getSustainiumCredits().deduct((this.getDevelopmentCost());
                 this.developmentLevel++;
                 System.out.println(player.getName() + " developed " + name + " to " + getDevelopmentName());
             } else {
@@ -86,9 +86,5 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public abstract void onLanding();
 	
-	/**
-	 * 
-	 */
-	public abstract void develop();
 
 }

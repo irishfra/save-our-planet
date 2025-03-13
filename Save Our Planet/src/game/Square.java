@@ -37,8 +37,23 @@ public abstract class Square {
 		this.name = name;
 	}
 	
-	public abstract void onLanding();
+	/**
+	 * Checks whether a Square is ownable and returns true or false.
+	 * @return
+	 */
+    public boolean isOwnable() {
+        return this instanceof OwnableSquare;
+    }
+
+    /**
+     * Checks whether a Square is developable and returns true or false.
+     * @return
+     */
+    public boolean isDevelopable() {
+        return this instanceof DevelopableSquare;
+    }
 	
+	public abstract void onLanding();
 	
 
 }
