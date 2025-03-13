@@ -7,8 +7,11 @@ package game;
  * 
  */
 public abstract class Resource {
+	
+	// instance variables
     protected int balance;
 
+    
     public Resource(int startingBalance) {
         this.balance = Math.max(0, startingBalance); // Ensures no negative starting balance
     }

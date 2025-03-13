@@ -53,10 +53,10 @@ public abstract class DevelopableSquare extends OwnableSquare {
      */
     public void develop(Player player) {
         if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
-            if (player.getSustainiumCredits().getBalance() >= this.getDevelopmentCost()) {
-                player.getSustainiumCredits().deduct((this.getDevelopmentCost());
+            if (player.getCredits() >= this.getDevelopmentCost()) {
+                player.spendSustainiumCredits(this.getDevelopmentCost());
                 this.developmentLevel++;
-                System.out.println(player.getName() + " developed " + name + " to " + getDevelopmentName());
+                System.out.println(player.getName() + " developed " + this.getName() + " to " + getDevelopmentName());
             } else {
                 System.out.println("Not enough credits to develop!");
             }

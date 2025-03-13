@@ -6,21 +6,22 @@ package game;
  */
 public class Player implements Actions {
 
-	//instance vars
+	//instance variables
 	private String name;
-	private int credits;
-	private int carbonPoints;
+	private CarbonPoints carbonPoints;
+	private SustainiumCredits credits;
 	private int position;
 
 	/**
 	 * Constructor to create a player
 	 * @param name
 	 */
-	public Player(String name) {
+	public Player(String name, CarbonPoints carbonPoints, SustainiumCredits credits,
+			int position) {
 		this.name = name;
-		this.credits = 1500;
-		this.carbonPoints = 500;
-		this.position = 0;
+		this.credits = new SustainiumCredits();
+		this.carbonPoints = new CarbonPoints();
+		this.position = 0; // defaulted to START
 	}
 
 	//getters
@@ -28,39 +29,44 @@ public class Player implements Actions {
 		return name;
 	}
 //think these need setters for when a method changes their value - for owners?
+	
+	
 	public int getCredits() {
-		return credits;
+		return credits.getBalance();
 	}
 
 	public int getCarbonPoints() {
-		return carbonPoints;
+		return carbonPoints.getBalance();
 	}
+	
+    // Spending and earning credits
+    public void spendSustainiumCredits(int amount) {
+        credits.deduct(amount);
+    }
+
+    public void earnSustainiumCredits(int amount) {
+        credits.add(amount);
+    }
+
+    // Spending and earning Carbon Points
+    public void increaseCarbonPoints(int amount) {
+        carbonPoints.add(amount); // Increases CP (bad for the player!)
+    }
+
+    public void decreaseCarbonPoints(int amount) {
+        carbonPoints.deduct(amount); // Decreases CP (good for the player!)
+    }
 
 	/**
 	 * 
 	 */
 	@Override
-	public void rollDice() { //actually don't think we need this
-		//int roll = Dice.roll() + Dice.roll();
-		//System.out.println(name + " rolled " + roll);
-		//move(roll);
-		
-		//thinking need to call rollDice from Dice class but Dice class instead of returning string needs to
-		//return a sum if we want to use roll here in move method
+	public void rollDice() { 
 		int sum = Dice.rollDice();
 		System.out.println("You rolled " +sum);
 	}
-
-	/**
-	 * 
-	 */
-//	@Override
-//	public void move(int steps) {
-//		position = (position + steps) % GameBoard.TOTAL_SQUARES;
-//		System.out.println(name + " moved to position " + position);
-//		GameBoard.getSquare(position).onLanding(this);
-//	}
 	
+	// MOVES TO GAMEBOARD
 	@Override
 	public void move() {
 		int steps = Dice.rollDice();
