@@ -64,7 +64,7 @@ public abstract class OwnableSquare extends Square {
 	public int getCostToBuy() {
 		return costToBuy;
 	}
-
+ 
 	/**
 	 * @param costToBuy the costToBuy to set
 	 */

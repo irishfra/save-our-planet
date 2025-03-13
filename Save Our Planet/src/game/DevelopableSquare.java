@@ -14,6 +14,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	protected static final int BASE_DEVELOPMENT_LEVEL = 0;
 	protected static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; // saves another variable
 	protected static final int BASE_COST_TO_BUY = 60;
+	protected static final double INVESTMENT_DISCOUNT_MULTIPLIER = 0.03; // 3% CP reduction
 	
 	// common multipliers for development costs
     protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
