@@ -31,13 +31,6 @@ public class VolcanicMoon extends DevelopableSquare {
 
 	}
 
-	@Override
-	public void develop() {
-		if(this.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
-			
-		}
-
-	}
 
 	@Override
 	public Map<Integer, String> getDevelopmentNames() {
