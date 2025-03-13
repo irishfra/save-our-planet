@@ -13,9 +13,8 @@ public class StartSquare extends Square {
 	/**
 	 * @param name
 	 */
-	public StartSquare(SquareName name) {
-		super(name);
-		// TODO Auto-generated constructor stub
+	public StartSquare() {
+		super(SquareName.START);
 	}
 	
 	/**
@@ -28,8 +27,8 @@ public class StartSquare extends Square {
 	}
 
 	@Override
-	public void onLanding() {
-		// TODO Auto-generated method stub
-	}
-
+	public void onLanding(Player player, GameBoard board) {
+		player.earnSustainiumCredits(PASSING_START_REWARD);
+	    System.out.println(player.getName() + " landed on " + getName() + " and received " + PASSING_START_REWARD + " credits.");
+	    }
 }

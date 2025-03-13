@@ -10,6 +10,7 @@ public abstract class OwnableSquare extends Square {
 
 	// constants
 	private static final Player NO_OWNER = null;
+	protected static final double LANDING_COST_MULTIPLIER = 0.5;
 
 	// instance variables
 	private Player owner;
@@ -72,7 +73,24 @@ public abstract class OwnableSquare extends Square {
 		this.costToBuy = costToBuy;
 	}
 
-	// still abstract
-	public abstract void onLanding();
+	/**
+	 * 
+	 */
+	@Override
+	public void onLanding(Player player, GameBoard board) {
+	        if (!isOwned()) {
+	            System.out.println(player.getName() + " landed on " + getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
+	            return;
+	        }
 
-}
+	        if (owner != player) {
+	            double toll = this.costToBuy * LANDING_COST_MULTIPLIER;
+	            int correctedToll = (int) toll;
+	            player.spendSustainiumCredits(correctedToll);
+	            owner.earnSustainiumCredits(correctedToll);
+	            System.out.println(player.getName() + " landed on " + getName() + " owned by " + owner.getName() + " and paid " + correctedToll + " credits in fees.");
+	        } else {
+	            System.out.println(player.getName() + " landed on their own square: " + getName() + ".");
+	        }
+	    }
+	}

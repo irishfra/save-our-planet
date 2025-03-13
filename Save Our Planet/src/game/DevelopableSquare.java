@@ -11,16 +11,47 @@ import java.util.Map;
 public abstract class DevelopableSquare extends OwnableSquare {
 	
 	// constants
+	
+	/**
+	 * All areas start at a base development level of 0.
+	 */
 	protected static final int BASE_DEVELOPMENT_LEVEL = 0;
-	protected static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; // saves another variable
+	
+	/**
+	 * The maximum specified development level that all areas can reach is 4.
+	 */
+	protected static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; 
+	
+	/**
+	 * The base cost to buy for all squares is 60, which is then passed through other
+	 * multipliers to dynamically determine the final cost.
+	 */
 	protected static final int BASE_COST_TO_BUY = 60;
+	
+	/**
+	 * Multiplier which dictates the small percentage of Carbon Points that a Player
+	 * stands to lose by paying extra Sustainium Credits to invest in another Player's
+	 * area.
+	 */
 	protected static final double INVESTMENT_DISCOUNT_MULTIPLIER = 0.03; // 3% CP reduction
+	
+	/**
+	 * Default name returned when the development name of an area is queried.
+	 */
 	protected static final String UNDEVELOPED_SQUARE_NAME = "Undeveloped";
 	
-	// common multipliers for development costs
+	/**
+	 * Common multipliers for development costs, with array position respective to the
+	 * current development level.
+	 */
     protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
     
-    // implemented differently for each subclass
+    /**
+     * Global variable: map to store the development names and their respective levels
+     * for each of the respective subclasses.
+     * Implemented differently for each subclass.
+     * @return
+     */
     public abstract Map<Integer, String> getDevelopmentNames();
 	
     
@@ -80,11 +111,13 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	}
 	
 
-	// still abstract
 	/**
 	 * 
 	 */
-	public abstract void onLanding();
+	public void onLanding(Player player, GameBoard board) {
+		super();
+		System.out.println();
+	}
 	
 
 }

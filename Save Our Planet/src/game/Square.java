@@ -53,7 +53,7 @@ public abstract class Square {
         return this instanceof DevelopableSquare;
     }
 	
-	public abstract void onLanding();
+	public abstract void onLanding(Player player, GameBoard board);
 	
 
 }

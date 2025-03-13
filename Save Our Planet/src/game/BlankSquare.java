@@ -11,14 +11,16 @@ public class BlankSquare extends Square {
 	/**
 	 * @param name
 	 */
-	public BlankSquare(SquareName name) {
-		super(name);
+	public BlankSquare() {
+		super(SquareName.BLANK);
 	}
 
+	/**
+	 * 
+	 */
 	@Override
-	public void onLanding() {
-		// TODO Auto-generated method stub
-
+	public void onLanding(Player player, GameBoard board) {
+	    System.out.println(player.getName() + " landed on " + getName() + ". Nothing happens.");
 	}
 
 }
