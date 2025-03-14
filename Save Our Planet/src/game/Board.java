@@ -19,7 +19,7 @@ public class Board {
     /**
      * Creating and setting up the board for each game.
      */
-    // CHANGES NEEDED
+//    // CHANGES NEEDED
 //    public static void setUpBoard() {
 //
 //        squares[1] = new PlanetField("Wind Planet", 60, 30, new String[]{"Wind Turbine 1", "Wind Turbine 2", "Wind Turbine 3"});
@@ -39,7 +39,7 @@ public class Board {
     // Retrieves the square at the given position
     public static Square getSquare(int position) {
         if (position >= 0 && position < TOTAL_SQUARES) {
-            return squares[position];
+            return squares.get(position - 1); 
         }
         throw new IllegalArgumentException("Invalid square position: " + position);
     }
