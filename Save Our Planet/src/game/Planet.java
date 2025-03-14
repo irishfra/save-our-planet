@@ -48,7 +48,7 @@ public class Planet extends DevelopableSquare {
 				 switch (playerChoice) {
 				 case 1:
 					 int amount = (int) (this.getCostToBuy());
-					 Actions.buyArea(square, amount);
+					 Player.buyArea(square, amount);
 					 break;
 				 case 2: 
 					 continue;
@@ -65,7 +65,7 @@ public class Planet extends DevelopableSquare {
 	            System.out.println(player.getName() + " must pay landing tax to " + this.getOwner() + ". Landing tax = " 
 	        					+ (this.getCostToBuy()*this.LANDING_COST_MULTIPLIER) + " credits."); 
 	            
-	            Actions.payTax(player, this.getCostToBuy()*this.LANDING_COST_MULTIPLIER);
+	            Player.payTax(player, this.getCostToBuy()*this.LANDING_COST_MULTIPLIER);
 	           
 	            	
 	            
@@ -90,13 +90,13 @@ public class Planet extends DevelopableSquare {
 				 
 				 switch (playerChoice) {
 				 case 1:
-					 Actions.payTax(player, this.getCostToBuy()*this.LANDING_COST_MULTIPLIER);
+					 Player.payTax(player, this.getCostToBuy()*this.LANDING_COST_MULTIPLIER);
 					 break;
 				 case 2: 
-					 Actions.investInDevelopment(square, this.getDevelopmentCost());
+					 Player.investInDevelopment(square, this.getDevelopmentCost());
 					 break;
 				 case 3:
-					 Actions.attemptSteal(this.getOwner());
+					 Player.attemptSteal(this.getOwner());
 					 break;
 				default:
 					System.out.println("Invalid choice");
