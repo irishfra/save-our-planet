@@ -9,7 +9,7 @@ package game;
 public abstract class Square {
 	
 	// instance variables
-	protected SquareName name;
+	private SquareName name;
 	
 	// constructor - no default allowed?
 	// also need to validate if the owner can be set to null initially
@@ -37,8 +37,23 @@ public abstract class Square {
 		this.name = name;
 	}
 	
-	public abstract void onLanding(Player player);
+	/**
+	 * Checks whether a Square is ownable and returns true or false.
+	 * @return
+	 */
+    public boolean isOwnable() {
+        return this instanceof OwnableSquare;
+    }
+
+    /**
+     * Checks whether a Square is developable and returns true or false.
+     * @return
+     */
+    public boolean isDevelopable() {
+        return this instanceof DevelopableSquare;
+    }
 	
+	public abstract void onLanding(Player player, GameBoard board);
 	
 
 }

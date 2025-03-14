@@ -7,61 +7,28 @@ package game;
  * 
  */
 public abstract class OwnableSquare extends Square {
-	
+
 	// constants
 	private static final Player NO_OWNER = null;
-	
+	protected static final double LANDING_COST_MULTIPLIER = 0.5;
+
 	// instance variables
-	protected String field; // Field type (Planet, Space Station, etc.)
-    protected String area; // Specific area (p1, p2, sSt1, etc.)
-	protected Player owner;
+	private Player owner;
 	private boolean isOwned;
-	protected int costToBuy;
-	
-	private static final int PLANET_COST = 60;
-    private static final int SPACE_STATION_COST = 60;
-    private static final int SPACE_SHIP_COST = 30;
-    private static final int VOLCANIC_MOON_COST = 120;
-	
-	//constructor - no default?
+	private int costToBuy;
+
+	// constructor - no default?
 	/**
 	 * @param name
 	 * @param owner
 	 * @param isOwned
 	 */
-	public OwnableSquare(SquareName name, Player owner, boolean isOwned, String field, String area) {
+	public OwnableSquare(SquareName name, Player owner, boolean isOwned, int costToBuy) {
 		super(name);
 		this.owner = NO_OWNER; // default - not owned at the start
 		this.isOwned = isOwned;
-		this.field = field;
-		this.area = area;
-	}
-	
-	/**
-	 * @return the costToBuy
-	 */
-	public int getCostToBuy() {
-		
-		switch (field) {
-        case "Planet":
-            return PLANET_COST;
-        case "Space Station":
-            return SPACE_STATION_COST;
-        case "Space Ship":
-            return SPACE_SHIP_COST;
-        case "Volcanic Moon":
-            return VOLCANIC_MOON_COST;
-        default:
-            return 0; // Default case if the field is unrecognized
-    }
-		
-	}
-
-	/**
-	 * @param costToBuy the costToBuy to set
-	 */
-	public void setCostToBuy(int costToBuy) {
 		this.costToBuy = costToBuy;
+
 	}
 
 	/**
@@ -92,7 +59,38 @@ public abstract class OwnableSquare extends Square {
 		this.isOwned = isOwned;
 	}
 
-	// still abstract
-	public abstract void onLanding(Player player);
+	/**
+	 * @return the costToBuy
+	 */
+	public int getCostToBuy() {
+		return costToBuy;
+	}
+ 
+	/**
+	 * @param costToBuy the costToBuy to set
+	 */
+	public void setCostToBuy(int costToBuy) {
+		this.costToBuy = costToBuy;
+	}
 
-}
+	/**
+	 * 
+	 */
+	@Override
+	public void onLanding(Player player, GameBoard board) {
+	        if (!isOwned()) {
+	            System.out.println(player.getName() + " landed on " + getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
+	            return;
+	        }
+
+	        if (owner != player) {
+	            double toll = this.costToBuy * LANDING_COST_MULTIPLIER;
+	            int correctedToll = (int) toll;
+	            player.spendSustainiumCredits(correctedToll);
+	            owner.earnSustainiumCredits(correctedToll);
+	            System.out.println(player.getName() + " landed on " + getName() + " owned by " + owner.getName() + " and paid " + correctedToll + " credits in fees.");
+	        } else {
+	            System.out.println(player.getName() + " landed on their own square: " + getName() + ".");
+	        }
+	    }
+	}

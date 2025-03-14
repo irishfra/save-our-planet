@@ -3,7 +3,6 @@
  */
 package game;
 
-import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -12,50 +11,52 @@ import java.util.Map;
 public abstract class DevelopableSquare extends OwnableSquare {
 	
 	// constants
-	private static final int BASE_DEVELOPMENT_LEVEL = 0;
-	private static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; // saves another variable
 	
+	/**
+	 * All areas start at a base development level of 0.
+	 */
+	protected static final int BASE_DEVELOPMENT_LEVEL = 0;
+	
+	/**
+	 * The maximum specified development level that all areas can reach is 4.
+	 */
+	protected static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; 
+	
+	/**
+	 * The base cost to buy for all squares is 60, which is then passed through other
+	 * multipliers to dynamically determine the final cost.
+	 */
+	protected static final int BASE_COST_TO_BUY = 60;
+	
+	/**
+	 * Multiplier which dictates the small percentage of Carbon Points that a Player
+	 * stands to lose by paying extra Sustainium Credits to invest in another Player's
+	 * area.
+	 */
+	protected static final double INVESTMENT_DISCOUNT_MULTIPLIER = 0.03; // 3% CP reduction
+	
+	/**
+	 * Default name returned when the development name of an area is queried.
+	 */
+	protected static final String UNDEVELOPED_SQUARE_NAME = "Undeveloped";
+	
+	/**
+	 * Common multipliers for development costs, with array position respective to the
+	 * current development level.
+	 */
+    protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
+    
+    /**
+     * Global variable: map to store the development names and their respective levels
+     * for each of the respective subclasses.
+     * Implemented differently for each subclass.
+     * @return
+     */
+    public abstract Map<Integer, String> getDevelopmentNames();
+	
+    
 	// instance variables
 	private int developmentLevel;
-	private int developmentLevelCost;
-	
-	 // Development details
-    private static final Map<String, String[]> DEVELOPMENT_NAMES = new HashMap<>();
-    private static final Map<String, Double[]> DEVELOPMENT_COST_MULTIPLIERS = new HashMap<>();
-    
-    static {
-        // Planet Field
-        DEVELOPMENT_NAMES.put("p1", new String[]{"Wind Turbine 1", "Wind Turbine 2", "Wind Turbine 3", "Cyclone Core Plant"});
-        DEVELOPMENT_NAMES.put("p2", new String[]{"Lithium 1", "Lithium 2", "Lithium 3", "Eco Core Extraction"});
-        DEVELOPMENT_NAMES.put("p3", new String[]{"Water Mill 1", "Water Mill 2", "Water Mill 3", "Ocean Force Generator"});
-        
-        DEVELOPMENT_COST_MULTIPLIERS.put("p1", new Double[]{1.5, 2.0, 2.5, 4.0});
-        DEVELOPMENT_COST_MULTIPLIERS.put("p2", new Double[]{1.5, 2.0, 2.5, 4.0});
-        DEVELOPMENT_COST_MULTIPLIERS.put("p3", new Double[]{1.5, 2.0, 2.5, 4.0});
-        
-        // Space Station Field
-        DEVELOPMENT_NAMES.put("sSt1", new String[]{"Green Nano-Tech Lab", "AI Climate Control Centre", "Quantum Resource Synthesizer", "Advanced Research Facility"});
-        DEVELOPMENT_NAMES.put("sSt2", new String[]{"Solar Panels", "Energy Storage Banks", "Solar Flare Management System", "Solar Mega-Harvester"});
-        DEVELOPMENT_NAMES.put("sSt3", new String[]{"Hydroponic Farms", "Atmospheric Recycling Unit", "Zero-Waste Processing Lab", "Eco-Habitat Expansion"});
-
-        DEVELOPMENT_COST_MULTIPLIERS.put("sSt1", new Double[]{1.5, 2.0, 2.5, 4.0});
-        DEVELOPMENT_COST_MULTIPLIERS.put("sSt2", new Double[]{1.5, 2.0, 2.5, 4.0});
-        DEVELOPMENT_COST_MULTIPLIERS.put("sSt3", new Double[]{1.5, 2.0, 2.5, 4.0});
-
-        // Spaceship Field
-        DEVELOPMENT_NAMES.put("sSh1", new String[]{"Seed Nursery", "Cross-Species Genetics", "Bio Harvest Hub", "Terra Bloom"});
-        DEVELOPMENT_NAMES.put("sSh2", new String[]{"Plasma Flow Stabilizer", "Core Rebuild", "Stellar Fusion Test", "Novacore Powerplant"});
-
-        DEVELOPMENT_COST_MULTIPLIERS.put("sSh1", new Double[]{1.5, 2.0, 2.5, 4.0});
-        DEVELOPMENT_COST_MULTIPLIERS.put("sSh2", new Double[]{1.5, 2.0, 2.5, 4.0});
-
-        // Volcanic Moon Field
-        DEVELOPMENT_NAMES.put("vM1", new String[]{"Pyrovolt Reactor", "Volcanic Engine", "Sulphur Vent Harvester", "Molten Grid Array"});
-        DEVELOPMENT_NAMES.put("vM2", new String[]{"Steam Vent Tap", "Deep Core Tap", "Lava Flow Generator", "Magma Core Matrix"});
-
-        DEVELOPMENT_COST_MULTIPLIERS.put("vM1", new Double[]{1.5, 2.0, 2.5, 4.0});
-        DEVELOPMENT_COST_MULTIPLIERS.put("vM2", new Double[]{1.5, 2.0, 2.5, 4.0});
-    }
 	
 	/**
 	 * @param name
@@ -63,27 +64,38 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param isOwned
 	 */
 	public DevelopableSquare(SquareName name, Player owner, boolean isOwned,
-			String field, String area,int costToBuy, int developmentLevel, int developmentLevelCost) {
-		super(name, owner, isOwned, field, area);
-		this.field = field;
-        this.area = area;
-		this.costToBuy = costToBuy;
+			int costToBuy, int developmentLevel) {
+		super(name, owner, isOwned, costToBuy);
 		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
-		this.developmentLevelCost = developmentLevelCost;
 	}
 	
-	 // Get the current development name
-    public String getCurrentDevelopmentName() {
-        if (developmentLevel == 0) return "Undeveloped";
-        return DEVELOPMENT_NAMES.get(area)[developmentLevel - 1];
+    public String getDevelopmentName() {
+        return developmentLevel == BASE_DEVELOPMENT_LEVEL ? UNDEVELOPED_SQUARE_NAME : getDevelopmentNames().get(developmentLevel);
     }
 
-    // Get the cost for the next development stage
     public int getDevelopmentCost() {
-        if (developmentLevel >= 4) return -1; // No further development
-        return (int) (costToBuy * DEVELOPMENT_COST_MULTIPLIERS.get(area)[developmentLevel]);
+        if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL) return -1; // No further development
+        return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel]);
     }
-	
+
+    /**
+     * 
+     * @param player
+     */
+    public void develop(Player player) {
+        if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
+            if (player.getCredits() >= this.getDevelopmentCost()) {
+                player.spendSustainiumCredits(this.getDevelopmentCost());
+                this.developmentLevel++;
+                System.out.println(player.getName() + " developed " + this.getName() + " to " + getDevelopmentName());
+            } else {
+                System.out.println("Not enough credits to develop!");
+            }
+        } else {
+            System.out.println("Max development reached!");
+        }
+    }
+
 	/**
 	 * @return the developmentLevel
 	 */
@@ -98,24 +110,14 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		this.developmentLevel = developmentLevel;
 	}
 	
+
 	/**
-	 * @return the developmentLevelCost
+	 * 
 	 */
-	public int getDevelopmentLevelCost() {
-		if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL) return -1; // No further development
-	    if (!DEVELOPMENT_COST_MULTIPLIERS.containsKey(area)) return 0; // Invalid area
-	    
-	    return (int) (costToBuy * DEVELOPMENT_COST_MULTIPLIERS.get(area)[developmentLevel]);
+	public void onLanding(Player player, GameBoard board) {
+		super();
+		System.out.println();
 	}
 	
-//	/**CALCULATED DYNAMICALLY
-//	 * @param developmentLevelCost the developmentLevelCost to set
-//	 */
-//	public void setDevelopmentLevelCost(int developmentLevelCost) {
-//		this.developmentLevelCost = developmentLevelCost;
-//	}
-	
-	// still abstract
-	public abstract void onLanding(Player player);
 
 }
