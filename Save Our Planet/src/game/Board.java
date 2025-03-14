@@ -3,8 +3,8 @@
  */
 package game;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 
@@ -13,7 +13,7 @@ public class Board {
 
 	public static final int TOTAL_SQUARES = 12;
 	
-    private static List<Square> squares = new ArrayList<Square>(); // more flexible
+    private static Map<Integer, Square> squares = new HashMap<Integer, Square>(); // more flexible
 
     
     /**
@@ -37,11 +37,27 @@ public class Board {
 
     
     // Retrieves the square at the given position
-    public static BoardSpace getSquare(int position) {
+    public static Square getSquare(int position) {
         if (position >= 0 && position < TOTAL_SQUARES) {
             return squares[position];
         }
         throw new IllegalArgumentException("Invalid square position: " + position);
+    }
+    
+    /**
+     * Handles the movement of a Player to a new Square when they take their turn.
+     * @param player
+     * @param rollResult
+     */
+    public void movePlayer(Player player, int rollResult) {
+        int currentPosition = player.getPosition();
+        int newPosition = (currentPosition + rollResult) % squares.size();
+
+        player.setPosition(newPosition);
+        Square landedSquare = getSquare(newPosition);
+        System.out.println(player.getName() + " moves to " + landedSquare.getName());
+
+        landedSquare.onLanding(player, this); // passes this method to the relevant square
     }
 	
 }

@@ -11,7 +11,10 @@ import java.util.Scanner;
  */
 public class Planet extends DevelopableSquare {
 	
-	
+	// constants
+	private static final int COST_TO_BUY_MULTIPLIER = 1;
+	private static final int PLANET_COST = BASE_COST_TO_BUY * COST_TO_BUY_MULTIPLIER;
+
 
 	/**
 	 * @param name
@@ -21,7 +24,7 @@ public class Planet extends DevelopableSquare {
 	 * @param developmentLevel
 	 */
 	public Planet(SquareName name, Player owner, boolean isOwned, int costToBuy, int developmentLevel) {
-		super(name, owner, isOwned, costToBuy, developmentLevel);
+		super(name, owner, isOwned, PLANET_COST, developmentLevel);
 		
 	}
 

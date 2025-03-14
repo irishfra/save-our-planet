@@ -24,6 +24,27 @@ public class Player implements Actions {
 		this.position = 0; // defaulted to START
 	}
 
+	/**
+	 * @return the position
+	 */
+	public int getPosition() {
+		return position;
+	}
+
+	/**
+	 * @param position the position to set
+	 */
+	public void setPosition(int position) {
+		this.position = position;
+	}
+
+	/**
+	 * @param name the name to set
+	 */
+	public void setName(String name) {
+		this.name = name;
+	}
+
 	//getters
 	public String getName() {
 		return name;
@@ -67,14 +88,14 @@ public class Player implements Actions {
 	}
 	
 	// MOVES TO GAMEBOARD
-	@Override
-	public void move() {
-		int steps = Dice.rollDice();
-		System.out.println("You rolled " +steps);
-		position = (position + steps) % GameBoard.TOTAL_SQUARES;
-    	System.out.println(name + " moved to position " + position);
-		GameBoard.getSquare(position).onLanding(this);
-	}
+//	@Override
+//	public void move() {
+//		int steps = Dice.rollDice();
+//		System.out.println("You rolled " +steps);
+//		position = (position + steps) % GameBoard.TOTAL_SQUARES;
+//    	System.out.println(name + " moved to position " + position);
+//		GameBoard.getSquare(position).onLanding(this);
+//	}
 	
 	//when selecting actions from .onLanding method - i think switch needs to be Player.payTax() etc
 	//as cannot Actions doesn't actually implement the methods
@@ -144,29 +165,5 @@ public class Player implements Actions {
 		}
 	}
 
-	@Override
-	public void move(int steps) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void buyArea(Square square, int amount) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void investInDevelopment(Square square, int amount) {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	//need develop square method -  add validate with isDevelopable (from developable)
-	//option to be called at start of each players turn
-	//check player owns all instances of square type
-	//check player has enough credits
-	//player credits updated
-	//space development level updated
 	
 }

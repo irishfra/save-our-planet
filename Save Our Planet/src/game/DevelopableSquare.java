@@ -114,9 +114,9 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	/**
 	 * 
 	 */
-	public void onLanding(Player player, GameBoard board) {
-		super();
-		System.out.println();
+	@Override
+	public void onLanding(Player player, Board board) {
+		super.onLanding(player, board); // calls the above onLanding() first
 	}
 	
 

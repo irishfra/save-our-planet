@@ -14,7 +14,6 @@ public abstract class OwnableSquare extends Square {
 
 	// instance variables
 	private Player owner;
-	private boolean isOwned;
 	private int costToBuy;
 
 	// constructor - no default?
@@ -31,6 +30,12 @@ public abstract class OwnableSquare extends Square {
 
 	}
 
+	/**
+	 * 
+	 */
+	public boolean isOwned() {
+		return owner != null;
+	}
 	/**
 	 * @return the owner
 	 */
@@ -77,7 +82,7 @@ public abstract class OwnableSquare extends Square {
 	 * 
 	 */
 	@Override
-	public void onLanding(Player player, GameBoard board) {
+	public void onLanding(Player player, Board board) {
 	        if (!isOwned()) {
 	            System.out.println(player.getName() + " landed on " + getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
 	            return;
