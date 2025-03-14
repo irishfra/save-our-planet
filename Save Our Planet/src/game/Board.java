@@ -13,9 +13,6 @@ public class Board {
 
 	public static final int TOTAL_SQUARES = 12;
 	
-	// may need moved to the player class
-	public static final int STARTING_CREDITS_AWARDED = 200;
-	
     private static List<Square> squares = new ArrayList<Square>(); // more flexible
 
     

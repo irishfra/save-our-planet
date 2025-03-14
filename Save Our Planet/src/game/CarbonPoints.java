@@ -7,9 +7,16 @@ package game;
  * 
  */
 public class CarbonPoints extends Resource {
-    public CarbonPoints(int startingBalance) {
-        super(startingBalance);
+	
+	// constants
+	private static final int STARTING_CARBON_POINTS = 500;
+	
+	/**
+	 * Sets a Player's Carbon Points equal to the set starting amount.
+	 * @param startingBalance
+	 */
+    public CarbonPoints() {
+        super(STARTING_CARBON_POINTS);
     }
 
-    // If any special eco rules come in future, they can go here
 }
