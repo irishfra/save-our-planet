@@ -9,18 +9,11 @@ package game;
  */
 public interface Actions {
 
-	//should return an int?
 	/**
 	 * Rolling two dice
 	 * @return a value between 2 and 12(inclusive)
 	 */
-	int rollDice();
-	
-	/**
-	 * move the player around the board
-	 * @param steps - dictated by the value of the dice roll
-	 */
-	void move(int steps);
+	void takeTurn();
 	
 	/**
 	 * allow a player to buy a square
@@ -50,8 +43,6 @@ public interface Actions {
 	 * @return false if less than 8
 	 */
 	boolean attemptSteal(Player owner);
-	
-	
 	
 	
 }

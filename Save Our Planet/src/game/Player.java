@@ -16,8 +16,7 @@ public class Player implements Actions {
 	 * Constructor to create a player
 	 * @param name
 	 */
-	public Player(String name, CarbonPoints carbonPoints, SustainiumCredits credits,
-			int position) {
+	public Player(String name) {
 		this.name = name;
 		this.credits = new SustainiumCredits();
 		this.carbonPoints = new CarbonPoints();
@@ -81,10 +80,13 @@ public class Player implements Actions {
 	/**
 	 * 
 	 */
-	@Override
-	public void rollDice() { 
-		int sum = Dice.rollDice();
-		System.out.println("You rolled " +sum);
+	public void takeTurn(Board board, Dice dice) {
+	    int[] rollResult = dice.rollDice(); // Roll the dice
+	    int totalRoll = rollResult[0] + rollResult[1];
+
+	    System.out.println(name + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ", that's " + totalRoll + ".");
+
+	    board.movePlayer(this, totalRoll); // Move player on the board
 	}
 	
 	// MOVES TO GAMEBOARD

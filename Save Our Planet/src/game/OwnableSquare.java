@@ -22,20 +22,13 @@ public abstract class OwnableSquare extends Square {
 	 * @param owner
 	 * @param isOwned
 	 */
-	public OwnableSquare(SquareName name, Player owner, boolean isOwned, int costToBuy) {
+	public OwnableSquare(SquareName name, int costToBuy) {
 		super(name);
 		this.owner = NO_OWNER; // default - not owned at the start
-		this.isOwned = isOwned;
 		this.costToBuy = costToBuy;
 
 	}
 
-	/**
-	 * 
-	 */
-	public boolean isOwned() {
-		return owner != null;
-	}
 	/**
 	 * @return the owner
 	 */
@@ -54,14 +47,7 @@ public abstract class OwnableSquare extends Square {
 	 * @return the isOwned
 	 */
 	public boolean isOwned() {
-		return isOwned;
-	}
-
-	/**
-	 * @param isOwned the isOwned to set
-	 */
-	public void setOwned(boolean isOwned) {
-		this.isOwned = isOwned;
+		return owner != null;
 	}
 
 	/**

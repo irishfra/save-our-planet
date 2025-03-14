@@ -17,15 +17,11 @@ public class Planet extends DevelopableSquare {
 
 
 	/**
+	 * 
 	 * @param name
-	 * @param owner
-	 * @param isOwned
-	 * @param costToBuy
-	 * @param developmentLevel
 	 */
-	public Planet(SquareName name, Player owner, boolean isOwned, int costToBuy, int developmentLevel) {
-		super(name, owner, isOwned, PLANET_COST, developmentLevel);
-		
+	public Planet(SquareName name) {
+		super(name, PLANET_COST);
 	}
 
 	@Override

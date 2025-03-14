@@ -9,18 +9,19 @@ import java.util.Scanner;
 /**
  * 
  */
-public class SpaceShip extends DevelopableSquare {
+public class Spaceship extends DevelopableSquare {
+
+	// constants
+	private static final double COST_TO_BUY_MULTIPLIER = 0.5;
+	private static final int SPACESHIP_COST = (int) (BASE_COST_TO_BUY * COST_TO_BUY_MULTIPLIER);
+
 
 	/**
+	 * 
 	 * @param name
-	 * @param owner
-	 * @param isOwned
-	 * @param costToBuy
-	 * @param developmentLevel
-	 * @param developmentLevelCost
 	 */
-	public SpaceShip(SquareName name, Player owner, boolean isOwned, int costToBuy, int developmentLevel) {
-		super(name, owner, isOwned, costToBuy, developmentLevel);
+	public Spaceship(SquareName name) {
+		super(name, SPACESHIP_COST);
 	}
 
 	@Override

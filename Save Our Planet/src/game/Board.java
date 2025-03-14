@@ -3,45 +3,77 @@
  */
 package game;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 
  */
 public class Board {
 
+	/**
+	 * Set total number of squares that make up the board.
+	 */
 	public static final int TOTAL_SQUARES = 12;
 	
-    private static Map<Integer, Square> squares = new HashMap<Integer, Square>(); // more flexible
+	// instance variables
+    private List<Square> squares;
+    
+    /**
+     * Default constructor where the board is initialised after an ArrayList of squares
+     * to be populated is generated.
+     */
+    public Board() {
+    	squares = new ArrayList<Square>(TOTAL_SQUARES);
+    	setUpBoard();
+    }
 
     
     /**
      * Creating and setting up the board for each game.
+     * NB: actual Squares are accessed as indices 0 through 11, while the position of a
+     * Player runs from 1 to 12, so conversion is necessary in methods involving the
+     * position of a Player.
      */
-//    // CHANGES NEEDED
-//    public static void setUpBoard() {
-//
-//        squares[1] = new PlanetField("Wind Planet", 60, 30, new String[]{"Wind Turbine 1", "Wind Turbine 2", "Wind Turbine 3"});
-//        squares[2] = new PlanetField("Mining Planet", 60, 30, new String[]{"Lithium 1", "Lithium 2", "Lithium 3"});
-//        squares[3] = new PlanetField("Hydro Planet", 60, 30, new String[]{"Water Mill 1", "Water Mill 2", "Water Mill 3"});
-//        squares[4] = new PlanetField("Space Station", 60, 30, new String[]{"Research & Innovation", "Solar Harvesting", "Eco-habitat Station"});
-//        squares[5] = new PlanetField("Spaceship", 30, 15, new String[]{"Bio-organic Greenhouse", "Fusion Core Restoration"});
-//        squares[6] = new Square("Cosmic Void", player -> System.out.println(player.getName() + " entered the Cosmic Void. Nothing happens."));
-//        squares[7] = new PlanetField("Volcanic Moon", 120, 60, new String[]{"Inferma Prime", "Magma Moon"});
-//        squares[8] = new PlanetField("Solar Harvesting", 60, 30, new String[]{"Solar panels", "Energy storage banks", "Solar flare management system"});
-//        squares[9] = new PlanetField("Eco-habitat Station", 60, 30, new String[]{"Hydroponic forms", "Atmospheric recycling unit", "Zero-waste processing lab"});
-//        squares[10] = new PlanetField("Bio-organic Greenhouse", 30, 15, new String[]{"Seed nursery", "Cross-species genetics", "Bio harvest hub"});
-//        squares[11] = new PlanetField("Magma Moon", 120, 60, new String[]{"Steam vent tap", "Deep core tap", "Lava flow generator"});
-//    }
+    // Need to decide what order we have our squares in so please feel free to play around!
+    public void setUpBoard() {
+    	
+    	// SQUARE 1 - START SQUARE
+    	squares.add(new StartSquare()); // name handled in class itself
+    	
+    	// SQUARES 2, 3, 4 - PLANET AREAS
+    	squares.add(new Planet(SquareName.PLANET_1));
+    	squares.add(new Planet(SquareName.PLANET_2));
+    	squares.add(new Planet(SquareName.PLANET_3));
+    	
+    	// SQUARES 5, 6 - SPACESHIP AREAS
+    	squares.add(new Spaceship(SquareName.SPACESHIP_1));
+    	squares.add(new Spaceship(SquareName.SPACESHIP_2));
+    	
+    	// SQUARE 7 - BLANK SQUARE
+    	squares.add(new BlankSquare()); // name handled in class itself
+    	
+    	// SQUARES 8, 9, 10 - SPACE STATION AREAS
+    	squares.add(new SpaceStation(SquareName.SPACE_STATION_1));
+    	squares.add(new SpaceStation(SquareName.SPACE_STATION_2));
+    	squares.add(new SpaceStation(SquareName.SPACE_STATION_3));
+    	
+    	// SQUARES 11, 12 - VOLCANIC MOON AREAS
+    	squares.add(new VolcanicMoon(SquareName.VOLCANIC_MOON_1));
+    	squares.add(new VolcanicMoon(SquareName.VOLCANIC_MOON_2));	
 
+    }
     
-    // Retrieves the square at the given position
-    public static Square getSquare(int position) {
-        if (position >= 0 && position < TOTAL_SQUARES) {
-            return squares.get(position - 1); 
+    /**
+     * Retrieves the Square at a given position between 1 to 12, for a 12-square board.
+     * @param position
+     * @return
+     */
+    public Square getSquare(int position) {
+        if (position < 1 || position > TOTAL_SQUARES) {
+            throw new IllegalArgumentException("Invalid square position: " + position);
         }
-        throw new IllegalArgumentException("Invalid square position: " + position);
+        return squares.get(position - 1); // 1-based to 0-based conversion
     }
     
     /**

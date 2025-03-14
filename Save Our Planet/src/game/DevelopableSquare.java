@@ -63,9 +63,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param owner
 	 * @param isOwned
 	 */
-	public DevelopableSquare(SquareName name, Player owner, boolean isOwned,
-			int costToBuy, int developmentLevel) {
-		super(name, owner, isOwned, costToBuy);
+	public DevelopableSquare(SquareName name, int costToBuy) {
+		super(name, costToBuy);
 		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
 	}
 	
