@@ -9,7 +9,7 @@ package game;
 public abstract class Square {
 	
 	// instance variables
-	private SquareName name;
+	protected SquareName name;
 	
 	// constructor - no default allowed?
 	// also need to validate if the owner can be set to null initially
@@ -37,7 +37,7 @@ public abstract class Square {
 		this.name = name;
 	}
 	
-	public abstract void onLanding();
+	public abstract void onLanding(Player player);
 	
 	
 
