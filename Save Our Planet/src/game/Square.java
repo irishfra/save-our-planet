@@ -10,9 +10,7 @@ public abstract class Square {
 	
 	// instance variables
 	private SquareName name;
-	
-	// constructor - no default allowed?
-	// also need to validate if the owner can be set to null initially
+
 	/**
 	 * @param name
 	 * @param owner
@@ -53,7 +51,7 @@ public abstract class Square {
         return this instanceof DevelopableSquare;
     }
 	
-	public abstract void onLanding(Player player, GameBoard board);
+	public abstract void onLanding(Player player, Board board);
 	
 
 }

@@ -14,7 +14,6 @@ public abstract class OwnableSquare extends Square {
 
 	// instance variables
 	private Player owner;
-	private boolean isOwned;
 	private int costToBuy;
 
 	// constructor - no default?
@@ -23,10 +22,9 @@ public abstract class OwnableSquare extends Square {
 	 * @param owner
 	 * @param isOwned
 	 */
-	public OwnableSquare(SquareName name, Player owner, boolean isOwned, int costToBuy) {
+	public OwnableSquare(SquareName name, int costToBuy) {
 		super(name);
 		this.owner = NO_OWNER; // default - not owned at the start
-		this.isOwned = isOwned;
 		this.costToBuy = costToBuy;
 
 	}
@@ -49,14 +47,7 @@ public abstract class OwnableSquare extends Square {
 	 * @return the isOwned
 	 */
 	public boolean isOwned() {
-		return isOwned;
-	}
-
-	/**
-	 * @param isOwned the isOwned to set
-	 */
-	public void setOwned(boolean isOwned) {
-		this.isOwned = isOwned;
+		return owner != null;
 	}
 
 	/**
@@ -77,12 +68,12 @@ public abstract class OwnableSquare extends Square {
 	 * 
 	 */
 	@Override
-	public void onLanding(Player player, GameBoard board) {
+	public void onLanding(Player player, Board board) {
 	        if (!isOwned()) {
 	            System.out.println(player.getName() + " landed on " + getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
 	            return;
 	        }
-
+	        
 	        if (owner != player) {
 	            double toll = this.costToBuy * LANDING_COST_MULTIPLIER;
 	            int correctedToll = (int) toll;

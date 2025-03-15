@@ -19,5 +19,3 @@ public class SustainiumCredits extends Resource {
         super(STARTING_SUSTAINIUM_CREDITS);
     }
 }
-
-

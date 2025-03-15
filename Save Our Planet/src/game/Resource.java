@@ -41,4 +41,3 @@ public abstract class Resource {
         return this.getClass().getSimpleName() + ": " + balance;
     }
 }
-

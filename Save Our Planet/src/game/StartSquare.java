@@ -27,7 +27,7 @@ public class StartSquare extends Square {
 	}
 
 	@Override
-	public void onLanding(Player player, GameBoard board) {
+	public void onLanding(Player player, Board board) {
 		player.earnSustainiumCredits(PASSING_START_REWARD);
 	    System.out.println(player.getName() + " landed on " + getName() + " and received " + PASSING_START_REWARD + " credits.");
 	    }
