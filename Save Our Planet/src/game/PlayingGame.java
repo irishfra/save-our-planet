@@ -24,7 +24,7 @@ public class PlayingGame {
 		System.out.println(p.getCostToBuy()); // 60
 		
 		Spaceship ss = new Spaceship(SquareName.SPACESHIP_1);
-		System.out.println(ss.getCostToBuy()); // 30
+		System.out.println(ss.getCostToBuy()); // 30 
 		
 		
 		
