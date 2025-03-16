@@ -113,6 +113,5 @@ public class VolcanicMoon extends DevelopableSquare {
 		return null;
 	}
 
-	
 
 }

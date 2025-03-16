@@ -73,7 +73,7 @@ public abstract class OwnableSquare extends Square {
 	            System.out.println(player.getName() + " landed on " + getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
 	            return;
 	        }
-
+	        
 	        if (owner != player) {
 	            double toll = this.costToBuy * LANDING_COST_MULTIPLIER;
 	            int correctedToll = (int) toll;
