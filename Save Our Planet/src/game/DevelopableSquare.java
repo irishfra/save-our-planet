@@ -33,8 +33,15 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * stands to lose by paying extra Sustainium Credits to invest in another Player's
 	 * area.
 	 */
-	protected static final double INVESTMENT_DISCOUNT_MULTIPLIER = 0.03; // 3% CP reduction
+	protected static final double INVESTMENT_CP_DISCOUNT_MULTIPLIER = 0.03; // 3% CP reduction
 	
+	/**
+	 * Multiplier to calculate the number of Sustainium credits that a Player must pay 
+	 * to invest in another Player's developed area, as well as how many credits the
+	 * Owner of that area then receives.
+	 */
+	protected static final double INVESTMENT_COST_MULTIPLIER = 0.5;
+			
 	/**
 	 * Default name returned when the development name of an area is queried.
 	 */
@@ -112,6 +119,30 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public void setDevelopmentLevel(int developmentLevel) {
 		this.developmentLevel = developmentLevel;
+	}
+	
+	/**
+	 * Calculates the development level cost of an area; in other words, the 'value' of
+	 * that area in Sustainium Credits now that it has been developed a respective number
+	 * of times.
+	 * @param developmentLevel - current development level
+	 * @return
+	 */
+	public int getDevelopmentLevelCost(int developmentLevel) {
+		if(this.developmentLevel == BASE_DEVELOPMENT_LEVEL) {
+			return BASE_COST_TO_BUY;
+		} else {
+			return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel - 1]);
+		}
+	}
+	
+	/**
+	 * Calculates the cost to invest in another Player's developed area, which in turn
+	 * is how many credits this Player receives as a benefit.
+	 * @return
+	 */
+	public int getInvestmentCost() {
+		return (int) (this.developmentLevel * INVESTMENT_COST_MULTIPLIER);
 	}
 	
 
