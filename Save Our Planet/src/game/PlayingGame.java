@@ -26,6 +26,29 @@ public class PlayingGame {
 		Spaceship ss = new Spaceship(SquareName.SPACESHIP_1);
 		System.out.println(ss.getCostToBuy()); // 30 
 		
+		System.out.println(board.playerOwnsEntireField(player1, FieldType.PLANET));
+		
+		System.out.println(board.getFields().get(FieldType.PLANET)); // Print all Planet squares
+
+		
+		Planet p1 = (Planet) board.getSquare(2);
+		Planet p2 = (Planet) board.getSquare(3);
+		Planet p3 = (Planet) board.getSquare(4);
+		
+		System.out.println("Fields Map: " + board.getFields());
+		System.out.println("Planets in Fields Map: " + board.getFields().get(FieldType.PLANET));
+		
+		p1.setOwner(player1);
+		
+		System.out.println("Testing development:");
+		p1.develop(player1, board); // cannot happen
+		
+		p2.setOwner(player1);
+		p3.setOwner(player1);
+		
+		System.out.println(board.playerOwnsEntireField(player1, FieldType.PLANET));
+		
+		// p1.develop(player1, board); // should happen now but needs dev names updated
 		
 		
 		

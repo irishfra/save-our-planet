@@ -112,5 +112,10 @@ public class SpaceStation extends DevelopableSquare {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+    @Override
+    public FieldType getFieldType() {
+        return FieldType.SPACE_STATION;
+    }
 
 }

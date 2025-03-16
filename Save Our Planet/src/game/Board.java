@@ -4,28 +4,41 @@
 package game;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 
  */
 public class Board {
+	
+	// constants and global variables
 
 	/**
 	 * Set total number of squares that make up the board.
 	 */
 	public static final int TOTAL_SQUARES = 12;
 	
-	// instance variables
     private List<Square> squares;
+    
+    /**
+     * Map to track the ownership associated with each of the areas within fields;
+     * enables the tracking of whenever a given Player owns all areas within a field
+     * and can therefore begin developing those areas.
+     */
+    private Map<FieldType, List<DevelopableSquare>> fields;
+    
     
     /**
      * Default constructor where the board is initialised after an ArrayList of squares
      * to be populated is generated.
      */
     public Board() {
-    	squares = new ArrayList<Square>(TOTAL_SQUARES);
-    	setUpBoard();
+    	this.squares = new ArrayList<Square>(TOTAL_SQUARES);
+    	this.fields = new HashMap<>(); // Maps field names to areas
+        setUpBoard();
+        assignAreasToFields();
     }
 
     
@@ -63,8 +76,42 @@ public class Board {
     	squares.add(new VolcanicMoon(SquareName.VOLCANIC_MOON_2));	
 
     }
-    
+
     /**
+     * Groups areas into their appropriate fields.
+     */
+	public void assignAreasToFields() {
+		for (Square square : squares) {
+			if (square instanceof DevelopableSquare developableSquare) {
+				FieldType fieldType = developableSquare.getFieldType(); // Get field type (e.g., "Planet")
+
+				// Check if the map already contains this field type
+				if (!fields.containsKey(fieldType)) {
+					fields.put(fieldType, new ArrayList<>()); // Create a new list for this field type
+				}
+
+				fields.get(fieldType).add(developableSquare); // Add the square to the list
+			}
+		}
+	}
+
+    /**
+	 * @return the squares
+	 */
+	public List<Square> getSquares() {
+		return squares;
+	}
+
+
+	/**
+	 * @return the fields
+	 */
+	public Map<FieldType, List<DevelopableSquare>> getFields() {
+		return fields;
+	}
+
+
+	/**
      * Retrieves the Square at a given position between 1 to 12, for a 12-square board.
      * @param position
      * @return
@@ -90,6 +137,31 @@ public class Board {
         System.out.println(player.getName() + " moves to " + landedSquare.getName());
 
         landedSquare.onLanding(player, this); // passes this method to the relevant square
+    }
+    
+    /**
+     * 
+     * @param player
+     * @param field
+     * @return
+     */
+    public boolean playerOwnsEntireField(Player player, FieldType field) {
+        if (!fields.containsKey(field)) return false; // If the field doesn't exist, return false
+
+        // Step 2: Retrieve the list of DevelopableSquares in this field
+        List<DevelopableSquare> squaresInField = fields.get(field);
+
+        // Step 3: Iterate over each square and check if the player owns it
+        for (DevelopableSquare square : squaresInField) {
+            if (!square.isOwnedBy(player)) {
+                System.out.println(player.getName() + " does NOT own " + square.getName());
+                return false; // If even one square is not owned, return false
+            }
+        }
+
+        // Step 4: If we reach here, the player owns ALL squares in the field
+        System.out.println(player.getName() + " owns the entire " + field.getName() + " field!");
+        return true;
     }
 	
 }

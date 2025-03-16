@@ -25,11 +25,9 @@ public class VolcanicMoon extends DevelopableSquare {
 	}
 
 	@Override
-	public void onLanding(Player player, GameBoard board) {
+	public void onLanding(Player player, Board board) {
 		
 		Scanner scanner = new Scanner(System.in);
-		
-		Square square = Board.getSquare(position);//where is position defined? 
 		
 		int playerChoice=0;
 		
@@ -112,6 +110,11 @@ public class VolcanicMoon extends DevelopableSquare {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+    @Override
+    public FieldType getFieldType() {
+        return FieldType.VOLCANIC_MOON;
+    }
 
 
 }

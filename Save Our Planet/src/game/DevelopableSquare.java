@@ -81,18 +81,23 @@ public abstract class DevelopableSquare extends OwnableSquare {
      * 
      * @param player
      */
-    public void develop(Player player) {
-        if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
-            if (player.getCredits() >= this.getDevelopmentCost()) {
-                player.spendSustainiumCredits(this.getDevelopmentCost());
-                this.developmentLevel++;
-                System.out.println(player.getName() + " developed " + this.getName() + " to " + getDevelopmentName());
+    public void develop(Player player, Board board) {
+    	if(!board.playerOwnsEntireField(player, this.getFieldType())) {
+    		System.out.println("Cannot be developed.");
+    		return;
+    	} else {
+            if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
+                if (player.getCredits() >= this.getDevelopmentCost()) {
+                    player.spendSustainiumCredits(this.getDevelopmentCost());
+                    this.developmentLevel++;
+                    System.out.println(player.getName() + " developed " + this.getName() + " to " + getDevelopmentName());
+                } else {
+                    System.out.println("Not enough credits to develop.");
+                }
             } else {
-                System.out.println("Not enough credits to develop!");
+                System.out.println("Max development reached.");
             }
-        } else {
-            System.out.println("Max development reached!");
-        }
+    	}
     }
 
 	/**
@@ -118,5 +123,6 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		super.onLanding(player, board); // calls the above onLanding() first
 	}
 	
+	public abstract FieldType getFieldType(); // Each subclass must define its type
 
 }

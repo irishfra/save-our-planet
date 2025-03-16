@@ -112,6 +112,11 @@ public class Spaceship extends DevelopableSquare {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+    @Override
+    public FieldType getFieldType() {
+        return FieldType.SPACESHIP;
+    }
 
 }
 

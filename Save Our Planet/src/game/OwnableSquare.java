@@ -63,6 +63,15 @@ public abstract class OwnableSquare extends Square {
 	public void setCostToBuy(int costToBuy) {
 		this.costToBuy = costToBuy;
 	}
+	
+	/**
+	 * Validates whether the specified Player is the owner of a given square or not.
+	 * @param player
+	 * @return
+	 */
+	public boolean isOwnedBy(Player player) {
+		return this.owner == player;
+	}
 
 	/**
 	 * 
@@ -70,16 +79,16 @@ public abstract class OwnableSquare extends Square {
 	@Override
 	public void onLanding(Player player, Board board) {
 	        if (!isOwned()) {
-	            System.out.println(player.getName() + " landed on " + getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
+	            System.out.println(player.getName() + " landed on " + getName().getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
+	            System.out.println("Would you like to buy this area?");
 	            return;
 	        }
 	        
 	        if (owner != player) {
-	            double toll = this.costToBuy * LANDING_COST_MULTIPLIER;
-	            int correctedToll = (int) toll;
-	            player.spendSustainiumCredits(correctedToll);
-	            owner.earnSustainiumCredits(correctedToll);
-	            System.out.println(player.getName() + " landed on " + getName() + " owned by " + owner.getName() + " and paid " + correctedToll + " credits in fees.");
+	            int tax = (int) (this.costToBuy * LANDING_COST_MULTIPLIER);
+	            player.spendSustainiumCredits(tax);
+	            owner.earnSustainiumCredits(tax);
+	            System.out.println(player.getName() + " landed on " + getName() + " owned by " + owner.getName() + " and paid " + tax + " credits in fees.");
 	        } else {
 	            System.out.println(player.getName() + " landed on their own square: " + getName() + ".");
 	        }
