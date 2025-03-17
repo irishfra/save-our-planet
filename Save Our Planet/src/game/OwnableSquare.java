@@ -84,13 +84,19 @@ public abstract class OwnableSquare extends Square {
 	            return;
 	        }
 	        
-	        if (owner != player) {
-	            int tax = (int) (this.costToBuy * LANDING_COST_MULTIPLIER);
-	            player.spendSustainiumCredits(tax);
-	            owner.earnSustainiumCredits(tax);
-	            System.out.println(player.getName() + " landed on " + getName() + " owned by " + owner.getName() + " and paid " + tax + " credits in fees.");
+	        if (this.isOwned() && !this.isOwnedBy(player)) {
+	            int tax = getLandingCost();
+	            player.payTax(this, tax);
 	        } else {
 	            System.out.println(player.getName() + " landed on their own square: " + getName() + ".");
 	        }
 	    }
+	
+	/**
+	 * 
+	 * @return
+	 */
+	public int getLandingCost() {
+		return (int) (this.getCostToBuy() * LANDING_COST_MULTIPLIER);
+	}
 	}

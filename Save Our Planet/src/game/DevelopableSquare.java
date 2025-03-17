@@ -41,6 +41,12 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * Owner of that area then receives.
 	 */
 	protected static final double INVESTMENT_COST_MULTIPLIER = 0.5;
+	
+	/**
+	 * Multiplier to calculate the number of Carbon Points deducted whenever a Player
+	 * develops an area.
+	 */
+	protected static final double DEVELOPMENT_CARBON_POINT_DEDUCTION_MULTIPLIER = 0.05; // 5% CP reduction
 			
 	/**
 	 * Default name returned when the development name of an area is queried.
@@ -97,6 +103,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
                 if (player.getCredits() >= this.getDevelopmentCost()) {
                     player.spendSustainiumCredits(this.getDevelopmentCost());
                     this.developmentLevel++;
+                    player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
                     System.out.println(player.getName() + " developed " + this.getName() + " to " + getDevelopmentName());
                 } else {
                     System.out.println("Not enough credits to develop.");
@@ -143,6 +150,20 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public int getInvestmentCost() {
 		return (int) (this.developmentLevel * INVESTMENT_COST_MULTIPLIER);
+	}
+	
+	/**
+	 * Calculates how many Carbon Points are deducted from a Player's balance whenever
+	 * they invest in another Player's owned area.
+	 * @return - Carbon Points relative to the current development level at time of
+	 * investment * the set multiplier.
+	 */
+	public int getInvestmentCarbonPointDeduction() {
+		return (int) (this.developmentLevel * INVESTMENT_CP_DISCOUNT_MULTIPLIER);
+	}
+	
+	public int getDevelopmentCarbonPointDeduction() {
+		return (int) (this.developmentLevel * DEVELOPMENT_CARBON_POINT_DEDUCTION_MULTIPLIER);
 	}
 	
 

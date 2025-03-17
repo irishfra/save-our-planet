@@ -13,28 +13,27 @@ public interface Actions {
 	 * Rolling two dice
 	 * @return a value between 2 and 12(inclusive)
 	 */
-	void takeTurn();
+	void takeTurn(Board board, Dice dice);
 	
 	/**
 	 * allow a player to buy a square
 	 * @param square square to be offered for purchase
-	 * @param amount price of the square
 	 */
-	void buyArea(Square square, int amount);
+	void buyArea(OwnableSquare square);
 	
 	/**
 	 * allow a player to invest in another player's square
 	 * @param square square to be invested in
 	 * @param amount value to be invested
 	 */
-	void investInDevelopment(Square square, int amount);
+	void investInDevelopment(DevelopableSquare square);
 	
 	/**
 	 * Tax to pay to owner of a square
 	 * @param owner owner of the square
 	 * @param amount price of the rent
 	 */
-	void payTax(Player owner, int amount);
+	void payTax(OwnableSquare square, int amount);
 	
 	/**
 	 * Action to attempt to steal resources
@@ -42,7 +41,7 @@ public interface Actions {
 	 * @return true if value above 8 is achieved in a dice roll 
 	 * @return false if less than 8
 	 */
-	boolean attemptSteal(Player owner);
+	void attemptSteal(Player target, OwnableSquare square, Dice dice);
 	
 	
 }

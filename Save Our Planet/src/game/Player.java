@@ -12,7 +12,7 @@ public class Player implements Actions {
 	 * Carbon points toll to be added to Player's Carbon points balance if they do not have
 	 * enough Sustainium credits to pay another Player.
 	 */
-	public static final int CANNOT_PAY_TOLL = 50; //can change this amount or any constants amounts
+	public static final int CANNOT_PAY_TOLL = 20; // NOT YET IN RULES - MUST BE DECIDED
 	
 	/**
 	 * Total dice roll a Player must roll to Steal resources from the Owner of a space 
@@ -147,21 +147,19 @@ public class Player implements Actions {
 	 * Square must be unowned and Player must have enough Sustainium credits to buy it.
 	 * 
 	 * @param square - the square the player wants to buy.
-	 * @param cost - the cost to buy the square.
 	 */
 	@Override
-	public void buyArea(OwnableSquare square, int cost) { //square will be passed in is specific e.g. Spaceship
+	public void buyArea(OwnableSquare square) { //square will be passed in is specific e.g. Spaceship
 		
-			if (this.hasEnough(cost) && !square.isOwned()) { 
+			if (this.credits.hasEnough(square.getCostToBuy()) && !square.isOwned()) { 
 				//updating Sustainium credits
-				this.spendSustainiumCredits(cost);	
+				this.spendSustainiumCredits(square.getCostToBuy());	
 				//set Owner
 				square.setOwner(this);
-				System.out.println(this.name + " bought " + square.getName);
+				System.out.println(this.name + " bought " + square.getName().getName());
 			} else {//else - credits not enough
 				System.out.println("Sorry, not enough credits, cannot buy.");
 			}
-		
 	} 
 	
 	/**
@@ -172,20 +170,28 @@ public class Player implements Actions {
 	 * If they do not have enough Sustainium credits, a Carbon points toll is payed instead. Current
 	 * Player gains Carbon points and Owner's Carbon points are decreased equivalently.
 	 * 
-	 * @param owner - Player who owns the square landed on
+	 * @param square - the Square that is landed on
+	 * @param amount - the calculated tax (handled in OwnableSquare) which is paid
 	 */
 	@Override
-	public void payTax(Player owner, int amount) { //PLAYER PASSED MUST BE this.getOwner in specific squares classes
-		
-		if (this.hasEnough(amount)) {
-			this.spendSustainiumCredits(amount);
-			owner.earnSustainiumCredits(amount); 
-			System.out.println(this.name + " paid " + amount + "Sustainium credits to " + owner.getName());
-		} else { 
-			cannotPay(owner);
-		}
-	}
+	public void payTax(OwnableSquare square, int amount) { 
+		// who shall receive the tax
+	    Player owner = square.getOwner(); // Retrieve owner directly from the square
+	    
+	    if (owner == null) {
+	        System.out.println("Error: No owner for this square. No tax to pay.");
+	        return;
+	    }
 
+	    if (this.credits.hasEnough(amount)) {
+	        this.spendSustainiumCredits(amount);
+	        owner.earnSustainiumCredits(amount);
+	        System.out.println(this.getName() + " landed on " + square.getName().getName() + " owned by " + owner.getName() + " and paid " + amount + " credits in fees.");
+	    } else { 
+	        cannotPay(owner, carbonPoints, CANNOT_PAY_TOLL);
+	    }
+	}
+	
 	/**
 	 * Allows current Player to invest in a space they have landed on if they have enough Sustainium credits.
 	 * 
@@ -194,23 +200,31 @@ public class Player implements Actions {
 	 * Owner of space gets a small amount of Sustainium credits.
 	 * 
 	 * @param square - square Player has landed on and wants to invest in.
-	 * @param cost - the cost to invest.
-	 * @param owner - owner of square.
 	 */
 	@Override 
-	public void investInDevelopment(DevelopableSquare square, int cost) {//NEED TO PASS IN OWNER
-																
-		if (this.hasEnough(cost)) {
-			this.spendSustainiumCredits(cost);
-			this.decreaseCarbonPoints(cost*(int)INVESTMENT_CARBON_POINTS_MULTIPLIER);
-			owner.earnSustainiumCredits(OWNER_CREDITS_WHEN_INVESTED_IN); 
-			System.out.println(name + " invested " + cost +" Sustainium credits in " + square.name);
-			System.out.println(name + "'s receives a Carbon point reduction of: " + cost*(int)INVESTMENT_CARBON_POINTS_MULTIPLIER);
-			System.out.println("Owner of square, " + owner + ", given " + OWNER_CREDITS_WHEN_INVESTED_IN
-					+ "Sustainium credits.");
-		} else {
-			System.out.println("Sorry, not enough credits, cannot invest.");
-		}
+	public void investInDevelopment(DevelopableSquare square) { 
+	    Player owner = square.getOwner(); // Retrieve the owner from the square
+	    int investmentAmount = square.getInvestmentCost(); // logic handled externally
+
+	    if (owner == null) {
+	        System.out.println("Error: No owner for this square. Cannot invest.");
+	        return;
+	    }
+
+	    if (this.credits.hasEnough(investmentAmount)) {
+	    	// Player spends SC, which are transferred to the owner
+	        this.spendSustainiumCredits(investmentAmount);
+	        owner.earnSustainiumCredits(investmentAmount); 
+	        
+	        // Player benefits from a CP discount
+	        this.decreaseCarbonPoints(square.getInvestmentCarbonPointDeduction());
+
+	        System.out.println(name + " invested " + investmentAmount + " Sustainium credits in " + square.getName());
+	        System.out.println(name + " receives a Carbon point reduction of: " + square.getInvestmentCarbonPointDeduction());
+	        System.out.println("Owner of square, " + owner.getName() + ", received " + investmentAmount + " Sustainium credits.");
+	    } else {
+	        System.out.println("Sorry, not enough credits, cannot invest.");
+	    }
 	}
 
 	/**
@@ -222,45 +236,47 @@ public class Player implements Actions {
 	 * If Steal is unsuccessful, a penalty and tax are paid. 
 	 * If the current player cannot afford the penalty, method is invoked to pay a Carbon points toll.
 	 *
-	 * @param areaOwner the Player targeted for the steal.
+	 * @param target - the Player targeted for the steal.
 	 * @param tax the tax to be paid on a failed steal.
 	 */
 
 	@Override 
-	public void attemptSteal(Player areaOwner) { //THIS METHOD NEEDS NORMAL TAX AMOUNT PASSED IN
+	public void attemptSteal(Player target, OwnableSquare square, Dice dice) {
 		
 		//Roll the dice and calculate the total rolled
-		int[] diceRolls = Dice.rollDice();
-		int roll = diceRolls[0] + diceRolls[1];
+		int[] diceRolls = dice.rollDice();
+		int rollTotal = diceRolls[0] + diceRolls[1];
 		    
 		//checking if steal successful
-		if (roll >= MIN_ROLL_TO_STEAL) {
+		if (rollTotal >= MIN_ROLL_TO_STEAL) {
 			
-			System.out.println("You rolled " + roll + ". Steal successful.");
+			System.out.println("You rolled " + rollTotal + ". Steal successful.");
 			
-			if (areaOwner.hasEnough(STEAL_CREDITS)) {//if owner enough credits to steal
+			if (target.credits.hasEnough(STEAL_CREDITS)) {//if owner enough credits to steal
 				this.earnSustainiumCredits(STEAL_CREDITS);
-				areaOwner.spendSustainiumCredits(STEAL_CREDITS);
+				target.spendSustainiumCredits(STEAL_CREDITS);
 				System.out.println(this.name + " successfully stole " + STEAL_CREDITS 
-						+ " Sustainium credits from " + areaOwner.getName());
+						+ " Sustainium credits from " + target.getName());
 			} else { //owner not enough credits to steal
-				System.out.println("Sorry " + areaOwner.getName() +" doesn't have that many Sustainium credits.");
-				System.out.println(this.name + " steals "+ areaOwner.getName() + "'s total balance of " 
-				+ areaOwner.getCredits() + " Sustainium credits.");
+				System.out.println("Sorry " + target.getName() +" doesn't have that many Sustainium credits.");
+				System.out.println(this.name + " steals "+ target.getName() + "'s total balance of " 
+				+ target.getCredits() + " Sustainium credits.");
 			}
 			
 		} else { //steal unsuccessful
-		
-			System.out.println("You rolled " + roll + ". Steal unsuccessful.");
-			System.out.println(this.name + " must pay " + areaOwner.getName() + " a penalty of " + STEAL_PENALTY
-					+ " Sustanium credits, as well as the normal tax of " + tax + " Sustainium credits.");
+			// extracting the normal tax to be paid for that square as a fine
+			int tax = square.getLandingCost();
 			
-			if (this.hasEnough(STEAL_PENALTY+tax)) {
-				this.spendSustainiumCredits(STEAL_PENALTY+tax);
-				areaOwner.earnSustainiumCredits(STEAL_PENALTY+tax);
+			System.out.println("You rolled " + rollTotal + ". Steal unsuccessful.");
+			System.out.println(this.name + " must pay " + target.getName() + " a penalty of " + STEAL_PENALTY
+					+ " Sustanium credits, as well as the normal tax of " + tax + " Sustainium Credits.");
+			
+			if (this.credits.hasEnough(STEAL_PENALTY + tax)) {
+				this.spendSustainiumCredits(STEAL_PENALTY + tax);
+				target.earnSustainiumCredits(STEAL_PENALTY + tax);
 				System.out.println("Payment of penalty complete.");
 			} else {
-			this.cannotPay(areaOwner);
+			this.cannotPay(target, carbonPoints, CANNOT_PAY_TOLL);
 			}
 		}
 	}
@@ -271,15 +287,22 @@ public class Player implements Actions {
 	 * Carbon points are decreased equivalently.
 	 * 
 	 * @param owner - Player who owns square landed on.
+	 * @param resource - MAKES THIS METHOD MORE FLEXIBLE; CAN BE USED FOR CP OR SC
+	 * @param amount - the amount of the specific resource to be used as a fee
+	 * 
+	 * NB: still needs edited to get the resource names just right, or might not even be
+	 * best to pass Resource as a parameter, but can work out later.
+	 * 
+	 * NB NB: okay maybe this is not the best idea but it's more future proof so I'll
+	 * look at it again later :)
 	 */
-	public void cannotPay(Player owner) {
-		
+	public void cannotPay(Player owner, Resource resource, int amount) {
 		System.out.println(this.name + " doesn't have enough credits to pay!");
-		System.out.println("Punishment is toll of " + CANNOT_PAY_TOLL + " Carbon points."); 
-		this.increaseCarbonPoints(CANNOT_PAY_TOLL);
-		owner.decreaseCarbonPoints(CANNOT_PAY_TOLL);
-		System.out.println(this.name + "gained " + CANNOT_PAY_TOLL + " Carbon points :(");
-		System.out.println(owner.getName() + "lost " + CANNOT_PAY_TOLL + " Carbon points :)");
+		System.out.println("Punishment is toll of " + amount + " " + resource.getClass().getSimpleName()); 
+		this.increaseCarbonPoints(amount);
+		owner.decreaseCarbonPoints(amount);
+		System.out.println(this.name + "took on " + amount + " " + resource.getClass().getSimpleName() +
+				" from " + owner.getName() + " for not paying up!");
 	}
 	
 }
