@@ -8,7 +8,7 @@ package game;
  */
 public enum SquareName {
 
-	START("Galactic Conservation HQ", true, "You rest here and pick up Sustainium Credits"
+	START("Galactic Conservation HQ", true, "You rest here and pick up 200 Sustainium Credits"
 			+ " to continue your conservation efforts."),
 	BLANK("Cosmic Void", true, "This is a dead star, where nothing remains and"
 			+ " nothing happens... You must continue your journey to save your planet"

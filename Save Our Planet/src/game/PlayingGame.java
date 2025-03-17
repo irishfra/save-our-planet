@@ -59,7 +59,6 @@ public class PlayingGame {
 		player1.takeTurn(board, dice);
 		System.out.println("Current position: " + player1.getPosition());
 		
-
 		
 		// Bob is given his options 
 		

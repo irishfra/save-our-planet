@@ -32,14 +32,4 @@ public class StartSquare extends Square {
 		System.out.println(player.getName() + " landed on " + this.getName().getOnLandingMessage());
 	}
 
-	/**
-	 * NEEDS TO BE EDITED WITH A CLEAN WAY TO CALCULATE WHENEVER A PLAYER PASSES GO
-	 * WORKED OUT.
-	 * 
-	 * @param player
-	 * @param board
-	 */
-	public void passStart(Player player, Board board) {
-		player.earnSustainiumCredits(PASSING_START_REWARD);
-	}
 }
