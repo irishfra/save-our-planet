@@ -45,7 +45,7 @@ public class Player implements Actions {
 	 */
 	public Player(String name) {
 		this.name = name;
-		this.position = 0; // defaulted to START
+		this.position = 1; // defaulted to START
 		this.credits = new SustainiumCredits();
 		this.carbonPoints = new CarbonPoints();
 	}
@@ -133,6 +133,8 @@ public class Player implements Actions {
 	 * and passes this value to another method to move the Player the corresponding number of spaces.
 	 */
 	public void takeTurn(Board board, Dice dice) {
+		System.out.println(this.getName() + " is currently on " + board.getSquare(position).getName().getFormattedName() + ".");
+		
 	    int[] rollResult = dice.rollDice(); // Roll the dice
 	    int totalRoll = rollResult[0] + rollResult[1];
 

@@ -14,6 +14,7 @@ public class PlayingGame {
 	public static void main(String[] args) {
 		
 		Board board = new Board();
+		Dice dice = new Dice();
 		
 		Player player1 = new Player("Bob");
 		
@@ -47,8 +48,21 @@ public class PlayingGame {
 		p3.setOwner(player1);
 		
 		System.out.println(board.playerOwnsEntireField(player1, FieldType.PLANET));
-		
+	
 		// p1.develop(player1, board); // should happen now but needs dev names updated
+		
+		// Bob takes a turn
+		player1.takeTurn(board, dice);
+		System.out.println("Current position: " + player1.getPosition());
+		
+		// Bob takes another turn (trying to get one of his planets to show up)
+		player1.takeTurn(board, dice);
+		System.out.println("Current position: " + player1.getPosition());
+		
+
+		
+		// Bob is given his options 
+		
 		
 		
 		

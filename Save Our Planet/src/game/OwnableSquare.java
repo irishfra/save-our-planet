@@ -74,23 +74,11 @@ public abstract class OwnableSquare extends Square {
 	}
 
 	/**
-	 * 
+	 * Handles the message displayed to tell the Players whether this Square is owned,
+	 * and if already owned by someone else, automatically forces the Player to pay tax
+	 * or fine them for not being able to pay.
 	 */
-	@Override
-	public void onLanding(Player player, Board board) {
-	        if (!isOwned()) {
-	            System.out.println(player.getName() + " landed on " + getName().getName() + ". This area is unowned and can be bought for " + costToBuy + " credits.");
-	            System.out.println("Would you like to buy this area?");
-	            return;
-	        }
-	        
-	        if (this.isOwned() && !this.isOwnedBy(player)) {
-	            int tax = getLandingCost();
-	            player.payTax(this, tax);
-	        } else {
-	            System.out.println(player.getName() + " landed on their own square: " + getName() + ".");
-	        }
-	    }
+	public abstract void onLanding(Player player, Board board);
 	
 	/**
 	 * 

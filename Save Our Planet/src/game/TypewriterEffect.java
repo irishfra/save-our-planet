@@ -7,6 +7,13 @@ package game;
  * 
  */
 public class TypewriterEffect {
+	
+	/**
+	 * Takes a String input and prints it out character by character at a specified
+	 * speed to produce a smooth text interface for the game.
+	 * @param text
+	 * @param delay
+	 */
     public void printWithDelay(String text, int delay) {
         for (char c : text.toCharArray()) {
             System.out.print(c);

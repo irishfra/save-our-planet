@@ -171,10 +171,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * 
 	 */
 	@Override
-	public void onLanding(Player player, Board board) {
-		super.onLanding(player, board); // calls the above onLanding() first
-	}
+	public abstract void onLanding(Player player, Board board);
 	
-	public abstract FieldType getFieldType(); // Each subclass must define its type
+	public abstract FieldType getFieldType(); // Each subclass defines its type
 
 }

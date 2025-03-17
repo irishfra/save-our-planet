@@ -28,6 +28,8 @@ public abstract class Square {
 	public SquareName getName() {
 		return name;
 	}
+	
+	
 	/**
 	 * @param name the name to set
 	 */

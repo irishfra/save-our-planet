@@ -130,13 +130,10 @@ public class Board {
      */
     public void movePlayer(Player player, int rollResult) {
         int currentPosition = player.getPosition();
-        int newPosition = (currentPosition + rollResult) % squares.size();
-
+        int newPosition = ((currentPosition + rollResult - 1) % TOTAL_SQUARES) + 1; // Ensures result is always between 1 and 12
         player.setPosition(newPosition);
         Square landedSquare = getSquare(newPosition);
-        System.out.println(player.getName() + " moves to " + landedSquare.getName());
-
-        landedSquare.onLanding(player, this); // passes this method to the relevant square
+        landedSquare.onLanding(player, this);
     }
     
     /**
