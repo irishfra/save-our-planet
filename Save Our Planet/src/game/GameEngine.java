@@ -68,13 +68,17 @@ public class GameEngine {
 
 			        switch (userInput) {
 			            case 1: // Roll Dice (Ends Turn)
-			                player.takeTurn();
+			                player.takeTurn(board, dice);
 			                turnOver = true; 
 			                break;
 			            case 2: // buy
 			            	//unsure how to access space value
-			            	player.buyArea(board.getSquare(player.getPosition()), 0);
-			            	
+			            	Square currentSquare = board.getSquare(player.getPosition());
+			            	if (currentSquare instanceof OwnableSquare ownableSquare) {
+			            	    player.buyArea(ownableSquare);
+			            	} else {
+			            	    System.out.println("This square cannot be bought!");
+			            	}
 			            	//is the credit update housed here or in method call?
 			            	//player.spendSustainiumCredits(0);
 			            	availableActions.remove(2);

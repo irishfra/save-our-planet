@@ -33,7 +33,7 @@ public class Planet extends DevelopableSquare {
 	    // If square is unowned
 	    if (!isOwned()) {
 	        System.out.println("This area is unowned and can be bought for " + this.getCostToBuy() + " credits.");
-	        // board.promptBuySquare(player, this); // Move buy logic to GameBoard
+	        // board.promptBuySquare(player, this); 
 	        return;
 	    }
 
