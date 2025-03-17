@@ -1,0 +1,245 @@
+/**
+ * 
+ */
+package game;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+
+import java.util.Scanner;
+import java.util.Set;
+
+/**
+ * @author josh runs game
+ */
+public class GameEngine {
+
+	public static final int TURN_LIMIT = 20;
+	public static ArrayList<Player> players = new ArrayList<Player>();
+	public static Dice dice = new Dice();
+	public static Player player;
+	public static Board board = new Board();
+	public static Scanner sc = new Scanner(System.in);
+	
+	/**
+	 * @param args game run here
+	 */
+	public static void main(String[] args) {
+
+		System.out.println("Welcome to the game!");
+		
+		setNumberOfPlayersAndNames();
+		
+		establishTurnOrder();
+		
+		board.setUpBoard();
+		
+		int turnCounter =0;
+		
+		
+		do {
+			
+			for (Player player : players) {
+			    System.out.println("It is " + player.getName() + "'s turn!");
+
+			    boolean turnOver = false;
+			    Set<Integer> availableActions = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5, 6, 7)); 
+			    // Player starts with all actions
+
+			    //print tax they need to pay if necessary
+				
+				//print player data
+				
+				
+				//Display Menu
+			    
+			    while (!turnOver) {
+			        System.out.println("Please select from the following options:");
+			        displayTurnMenu(availableActions); // Display only valid options
+			        int userInput = Integer.parseInt(sc.nextLine());
+			        
+
+			        if (!availableActions.contains(userInput)) {
+			            System.out.println("Invalid choice or action already used. Try again.");
+			            continue; // Prevents invalid input from affecting turn
+			        }
+
+			        switch (userInput) {
+			            case 1: // Roll Dice (Ends Turn)
+			                player.takeTurn();
+			                turnOver = true; 
+			                break;
+			            case 2: // buy
+			            	//unsure how to access space value
+			            	player.buyArea(board.getSquare(player.getPosition()), 0);
+			            	
+			            	//is the credit update housed here or in method call?
+			            	//player.spendSustainiumCredits(0);
+			            	availableActions.remove(2);
+			            case 3: // Develop
+			                
+			            	availableActions.remove(3);
+			                break;
+
+			            case 4: // Invest
+			            	//again, unsure of accessing value
+			                player.investInDevelopment(board.getSquare(player.getPosition()), 0);
+			                player.spendSustainiumCredits(0);
+			                
+			                availableActions.remove(4);
+			                break;
+
+			            case 5: // Attempt Steal
+			                player.attemptSteal(player);
+			                
+			                availableActions.remove(5); 
+			                break;
+
+			            case 6: // Trade
+			               //unsure where trading interface is accessed, not currently linked with player actions
+			            	
+			            	
+			                availableActions.remove(6);
+			                break;
+
+			            case 7: // Open Rules
+			               openRulesMenu();
+			                
+			                break;
+
+			            case 0: // Quit
+			                System.out.println(player.getName() + " has quit the game.");
+			                turnOver = true;
+			                break;
+
+			            default:
+			                System.out.println("Invalid input. Please try again.");
+			        }
+			    }
+			
+			
+		}
+	} while(turnCounter<=20);
+		
+	
+	}
+
+	
+	
+	public static void setNumberOfPlayersAndNames() {
+		
+		
+		int playerInput;
+		boolean validInput;
+		String playerName;
+		
+		System.out.println("Please enter number of players between 2 and 4");
+		do {
+			
+			playerInput = sc.nextInt();
+			if (playerInput < 2 || playerInput > 4) {
+				System.out.println("Please enter between 2 and 4");
+				validInput = false;
+			} else {
+				for (int i = 0; i < playerInput; i++) {
+					player = new Player();
+					System.out.println("Please enter player "+(i+1)+" name. NO SPACES");
+					playerName = sc.next();
+					player.setName(playerName);
+					players.add(player);
+					sc.nextLine();
+				}
+				validInput = true;
+			}
+
+		} while(!validInput);
+		
+		//testing purposes
+		System.out.println("Number of players: "+players.size());
+		int playerTally = 1;
+		for (Player player : players) {
+			System.out.println("Player "+playerTally+" name "+player.getName());
+			playerTally++;
+		}
+	
+	
+	}
+	
+	
+	public static void establishTurnOrder() {
+
+		int playerTally = 1;
+
+		for (Player player : players) {
+			int[] diceRoll = dice.rollDice();
+			int totalRoll = diceRoll[0] + diceRoll[1];
+			player.setPosition(totalRoll);
+			System.out.println("Player " + playerTally + " rolled " + totalRoll);
+			playerTally++;
+
+		}
+		System.out.println("Turn order is now: ");
+		Collections.sort(players, new CompareValueForTurnOrder());
+		for (Player player : players) {
+			System.out.println(player.getName());
+
+		}
+		// resetting each player back to 0
+		for (Player player : players) {
+			player.setPosition(0);
+		}
+	}
+	
+	public static void displayTurnMenu(Set<Integer> availableActions) {
+	    if (availableActions.contains(1)) System.out.println("1. Roll Dice");
+	    if (availableActions.contains(2)) System.out.println("2. Buy Square");
+	    if (availableActions.contains(3)) System.out.println("3. Develop");
+	    if (availableActions.contains(4)) System.out.println("4. Invest");
+	    if (availableActions.contains(5)) System.out.println("5. Attempt Steal");
+	    if (availableActions.contains(6)) System.out.println("6. Trade");
+	    if (availableActions.contains(7)) System.out.println("7. Open Rules");
+	    if (availableActions.contains(0)) System.out.println("0. Quit Game");
+	    System.out.println("0. Quit");
+	}
+	
+	
+	//need to implement file reader for reading in of rules
+	public static void openRulesMenu() {
+		
+		boolean readingRules = true;
+
+	    while (readingRules) {
+	        System.out.println("Rules Menu:");
+	        System.out.println("1. General Game Rules");
+	        System.out.println("2. Property & Development Rules");
+	        System.out.println("3. Trading Rules");
+	        System.out.println("4. Stealing Rules");
+	        System.out.println("0. Go Back to Main Menu");
+
+	        int ruleChoice = sc.nextInt();
+	        
+	        switch (ruleChoice) {
+	            case 1:
+	                System.out.println("General Game Rules: [Insert Rules Here]");
+	                break;
+	            case 2:
+	                System.out.println("Property & Development Rules: [Insert Rules Here]");
+	                break;
+	            case 3:
+	                System.out.println("Trading Rules: [Insert Rules Here]");
+	                break;
+	            case 4:
+	                System.out.println("Stealing Rules: [Insert Rules Here]");
+	                break;
+	            case 0:
+	                readingRules = false; 
+	                break;
+	            default:
+	                System.out.println("Invalid selection, please try again.");
+	        }
+	    }
+	}
+	
+}
