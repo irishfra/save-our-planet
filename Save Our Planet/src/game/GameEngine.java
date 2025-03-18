@@ -73,8 +73,8 @@ public class GameEngine {
 			                break;
 			            case 2: // buy
 			            	//unsure how to access space value
-			            	Square currentSquare = board.getSquare(player.getPosition());
-			            	if (currentSquare instanceof OwnableSquare ownableSquare) {
+			            	OwnableSquare ownableSquare = board.getOwnableSquareAtPlayerPosition(player);
+			            	if (ownableSquare != null) {
 			            	    player.buyArea(ownableSquare);
 			            	} else {
 			            	    System.out.println("This square cannot be bought!");
@@ -89,7 +89,8 @@ public class GameEngine {
 
 			            case 4: // Invest
 			            	//again, unsure of accessing value
-			                player.investInDevelopment(board.getSquare(player.getPosition()), 0);
+			            	DevelopableSquare developableSquare = board.getDevelopableSquareAtPlayerPosition(player);
+			            	if (developableSquare != null)
 			                player.spendSustainiumCredits(0);
 			                
 			                availableActions.remove(4);

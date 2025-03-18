@@ -180,5 +180,31 @@ public class Board {
 		System.out.println(player.getName() + " owns the entire " + field.getName() + " field!");
 		return true;
 	}
+	
+	/**
+	 * 
+	 * @param player
+	 * @return
+	 */
+	public OwnableSquare getOwnableSquareAtPlayerPosition(Player player) {
+	    Square currentSquare = getSquare(player.getPosition());
+	    if (currentSquare instanceof OwnableSquare ownableSquare) {
+	        return ownableSquare;
+	    }
+	    return null;
+	}
+	
+	/**
+	 * 
+	 * @param player
+	 * @return
+	 */
+	public DevelopableSquare getDevelopableSquareAtPlayerPosition(Player player) {
+	    Square currentSquare = getSquare(player.getPosition());
+	    if (currentSquare instanceof DevelopableSquare developableSquare) {
+	        return developableSquare;
+	    }
+	    return null;
+	}
 
 }
