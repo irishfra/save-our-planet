@@ -4,7 +4,7 @@ package game;
  * Represents a Player of the game.
  * @author shann
  */
-public class Player implements Actions {
+public class Player implements Actions { //shannon testing
 	
 	// constants
 	
