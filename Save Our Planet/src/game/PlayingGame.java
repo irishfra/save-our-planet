@@ -66,7 +66,7 @@ public class PlayingGame {
 		
 		
 		
-		String playerName = "Bob";
+		String playerName = "BOB";
 		
 		TypewriterEffect printer = new TypewriterEffect();
 		printer.printWithDelay("Welcome to the game, " + playerName, 25);
