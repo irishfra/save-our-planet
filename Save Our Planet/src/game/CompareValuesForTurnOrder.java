@@ -1,14 +1,8 @@
-/**
- * 
- */
 package game;
 
 import java.util.Comparator;
 
-/**
- * 
- */
-public class CompareValueForTurnOrder implements Comparator<Player> {
+public class CompareValuesForTurnOrder implements Comparator<Player> {
 
 	@Override
 	public int compare(Player o1, Player o2) {
