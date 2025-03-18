@@ -29,10 +29,17 @@ public class Player implements Actions {
 	 * Amount of credits Player must pay to Owner if Steal unsuccessful. 
 	 */
 	public static final int STEAL_PENALTY = 50;
+	
+	/**
+	 * String to reset player name font colour
+	 */
+	public static final String RESET = "\u001B[0m";
 
 	
 	//instance variables
 	private String name;
+	private String fontColour;
+	private String icon;
 	private CarbonPoints carbonPoints;
 	private SustainiumCredits credits;
 	private int position;
@@ -45,6 +52,8 @@ public class Player implements Actions {
 	 */
 	public Player(String name) {
 		this.name = name;
+		this.fontColour="";
+		this.icon="";
 		this.position = 1; // defaulted to START
 		this.credits = new SustainiumCredits();
 		this.carbonPoints = new CarbonPoints();
@@ -55,9 +64,39 @@ public class Player implements Actions {
 	 * @return name of Player
 	 */
 	public String getName() {
-		return name;
+		return this.fontColour + this.name + RESET + this.icon;
 	}
 	
+	
+	
+	/**
+	 * @return the fontColour
+	 */
+	public String getFontColour() {
+		return fontColour;
+	}
+
+	/**
+	 * @param fontColour the fontColour to set
+	 */
+	public void setFontColour(String fontColour) {
+		this.fontColour = fontColour;
+	}
+
+	/**
+	 * @return the icon
+	 */
+	public String getIcon() {
+		return icon;
+	}
+
+	/**
+	 * @param icon the icon to set
+	 */
+	public void setIcon(String icon) {
+		this.icon = icon;
+	}
+
 	/**
 	 * 
 	 * @return Player's position on Board
