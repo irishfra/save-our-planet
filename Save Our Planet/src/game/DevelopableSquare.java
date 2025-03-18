@@ -1,0 +1,178 @@
+/**
+ * 
+ */
+package game;
+
+import java.util.Map;
+
+/**
+ * 
+ */
+public abstract class DevelopableSquare extends OwnableSquare {
+	
+	// constants
+	
+	/**
+	 * All areas start at a base development level of 0.
+	 */
+	protected static final int BASE_DEVELOPMENT_LEVEL = 0;
+	
+	/**
+	 * The maximum specified development level that all areas can reach is 4.
+	 */
+	protected static final int MAXIMUM_DEVELOPMENT_LEVEL = 4; 
+	
+	/**
+	 * The base cost to buy for all squares is 60, which is then passed through other
+	 * multipliers to dynamically determine the final cost.
+	 */
+	protected static final int BASE_COST_TO_BUY = 60;
+	
+	/**
+	 * Multiplier which dictates the small percentage of Carbon Points that a Player
+	 * stands to lose by paying extra Sustainium Credits to invest in another Player's
+	 * area.
+	 */
+	protected static final double INVESTMENT_CP_DISCOUNT_MULTIPLIER = 0.03; // 3% CP reduction
+	
+	/**
+	 * Multiplier to calculate the number of Sustainium credits that a Player must pay 
+	 * to invest in another Player's developed area, as well as how many credits the
+	 * Owner of that area then receives.
+	 */
+	protected static final double INVESTMENT_COST_MULTIPLIER = 0.5;
+	
+	/**
+	 * Multiplier to calculate the number of Carbon Points deducted whenever a Player
+	 * develops an area.
+	 */
+	protected static final double DEVELOPMENT_CARBON_POINT_DEDUCTION_MULTIPLIER = 0.05; // 5% CP reduction
+			
+	/**
+	 * Default name returned when the development name of an area is queried.
+	 */
+	protected static final String UNDEVELOPED_SQUARE_NAME = "Undeveloped";
+	
+	/**
+	 * Common multipliers for development costs, with array position respective to the
+	 * current development level.
+	 */
+    protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
+    
+    /**
+     * Global variable: map to store the development names and their respective levels
+     * for each of the respective subclasses.
+     * Implemented differently for each subclass.
+     * @return
+     */
+    public abstract Map<Integer, String> getDevelopmentNames();
+	
+    
+	// instance variables
+	private int developmentLevel;
+	
+	/**
+	 * @param name
+	 * @param owner
+	 * @param isOwned
+	 */
+	public DevelopableSquare(SquareName name, int costToBuy) {
+		super(name, costToBuy);
+		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
+	}
+	
+    public String getDevelopmentName() {
+        return developmentLevel == BASE_DEVELOPMENT_LEVEL ? UNDEVELOPED_SQUARE_NAME : getDevelopmentNames().get(developmentLevel);
+    }
+
+    public int getDevelopmentCost() {
+        if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL) return -1; // No further development
+        return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel]);
+    }
+
+    /**
+     * 
+     * @param player
+     */
+    public void develop(Player player, Board board) {
+    	if(!board.playerOwnsEntireField(player, this.getFieldType())) {
+    		System.out.println("Cannot be developed.");
+    		return;
+    	} else {
+            if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
+                if (player.getCredits() >= this.getDevelopmentCost()) {
+                    player.spendSustainiumCredits(this.getDevelopmentCost());
+                    this.developmentLevel++;
+                    player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
+                    System.out.println(player.getName() + " developed " + this.getName() + " to " + getDevelopmentName());
+                } else {
+                    System.out.println("Not enough credits to develop.");
+                }
+            } else {
+                System.out.println("Max development reached.");
+            }
+    	}
+    }
+
+	/**
+	 * @return the developmentLevel
+	 */
+	public int getDevelopmentLevel() {
+		return developmentLevel;
+	}
+
+	/**
+	 * @param developmentLevel the developmentLevel to set
+	 */
+	public void setDevelopmentLevel(int developmentLevel) {
+		this.developmentLevel = developmentLevel;
+	}
+	
+	/**
+	 * Calculates the development level cost of an area; in other words, the 'value' of
+	 * that area in Sustainium Credits now that it has been developed a respective number
+	 * of times.
+	 * @param developmentLevel - current development level
+	 * @return
+	 */
+	public int getDevelopmentLevelCost(int developmentLevel) {
+		if(this.developmentLevel == BASE_DEVELOPMENT_LEVEL) {
+			return BASE_COST_TO_BUY;
+		} else {
+			return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel - 1]);
+		}
+	}
+	
+	/**
+	 * Calculates the cost to invest in another Player's developed area, which in turn
+	 * is how many credits this Player receives as a benefit.
+	 * @return
+	 */
+	public int getInvestmentCost() {
+		return (int) (this.developmentLevel * INVESTMENT_COST_MULTIPLIER);
+	}
+	
+	/**
+	 * Calculates how many Carbon Points are deducted from a Player's balance whenever
+	 * they invest in another Player's owned area.
+	 * @return - Carbon Points relative to the current development level at time of
+	 * investment * the set multiplier.
+	 */
+	public int getInvestmentCarbonPointDeduction() {
+		return (int) (this.developmentLevel * INVESTMENT_CP_DISCOUNT_MULTIPLIER);
+	}
+	
+	public int getDevelopmentCarbonPointDeduction() {
+		return (int) (this.developmentLevel * DEVELOPMENT_CARBON_POINT_DEDUCTION_MULTIPLIER);
+	}
+	
+
+	/**
+	 * 
+	 */
+	@Override
+	public abstract void onLanding(Player player, Board board);
+	
+	public abstract FieldType getFieldType(); // Each subclass defines its type
+
+}
