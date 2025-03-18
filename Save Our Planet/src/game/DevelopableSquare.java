@@ -166,6 +166,13 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		return (int) (this.developmentLevel * DEVELOPMENT_CARBON_POINT_DEDUCTION_MULTIPLIER);
 	}
 	
+	/**
+	 * 
+	 */
+	@Override
+	public int getLandingCost() {
+		return (int) (this.getDevelopmentCost() * LANDING_COST_MULTIPLIER);
+	}
 
 	/**
 	 * 

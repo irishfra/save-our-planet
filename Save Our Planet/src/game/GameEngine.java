@@ -4,7 +4,6 @@
 package game;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -59,7 +58,7 @@ public class GameEngine {
 				player.takeTurn(board, dice);
 
 				boolean turnOver = false;
-				Set<Integer> availableActions = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5, 6, 7));
+				// Set<Integer> availableActions = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5, 6, 7));
 				// Player starts with all actions
 
 				// print tax they need to pay if necessary
