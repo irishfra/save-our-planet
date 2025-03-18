@@ -5,7 +5,7 @@ import java.util.Random;
 public class Dice {
 
     /**
-     * Rolls two dice and returns the individual rolls and their sum.
+     * Rolls two dice and returns the individual rolls and their sum. s
      * 
      * @return A string describing the dice rolls and their sum.
      */
