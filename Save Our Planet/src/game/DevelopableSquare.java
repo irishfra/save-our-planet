@@ -78,7 +78,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public DevelopableSquare(SquareName name, int costToBuy) {
 		super(name, costToBuy);
-		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
+		this.developmentLevel = 1; // default to start with
 	}
 	
     public String getDevelopmentName() {
@@ -104,7 +104,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
                     player.spendSustainiumCredits(this.getDevelopmentCost());
                     this.developmentLevel++;
                     player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-                    System.out.println(player.getName() + " developed " + this.getName() + " to " + getDevelopmentName());
+                    System.out.println(player.getName() + " developed " + this.getName() + " to " + this.developmentLevel);
                 } else {
                     System.out.println("Not enough credits to develop.");
                 }
@@ -135,7 +135,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param developmentLevel - current development level
 	 * @return
 	 */
-	public int getDevelopmentLevelCost(int developmentLevel) {
+	public int getDevelopmentLevelCost() {
 		if(this.developmentLevel == BASE_DEVELOPMENT_LEVEL) {
 			return BASE_COST_TO_BUY;
 		} else {
@@ -149,7 +149,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @return
 	 */
 	public int getInvestmentCost() {
-		return (int) (this.developmentLevel * INVESTMENT_COST_MULTIPLIER);
+		return (int) (this.getDevelopmentLevelCost() * INVESTMENT_COST_MULTIPLIER);
 	}
 	
 	/**
@@ -159,11 +159,11 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * investment * the set multiplier.
 	 */
 	public int getInvestmentCarbonPointDeduction() {
-		return (int) (this.developmentLevel * INVESTMENT_CP_DISCOUNT_MULTIPLIER);
+		return (int) (this.getDevelopmentLevelCost() * INVESTMENT_CP_DISCOUNT_MULTIPLIER);
 	}
 	
 	public int getDevelopmentCarbonPointDeduction() {
-		return (int) (this.developmentLevel * DEVELOPMENT_CARBON_POINT_DEDUCTION_MULTIPLIER);
+		return (int) (this.getDevelopmentLevelCost() * DEVELOPMENT_CARBON_POINT_DEDUCTION_MULTIPLIER);
 	}
 	
 	/**
@@ -171,7 +171,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	@Override
 	public int getLandingCost() {
-		return (int) (this.getDevelopmentCost() * LANDING_COST_MULTIPLIER);
+		return (int) (this.getDevelopmentLevelCost() * LANDING_COST_MULTIPLIER);
 	}
 
 	/**
