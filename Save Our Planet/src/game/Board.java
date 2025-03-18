@@ -171,7 +171,7 @@ public class Board {
 		// Step 3: Iterate over each square and check if the player owns it
 		for (DevelopableSquare square : squaresInField) {
 			if (!square.isOwnedBy(player)) {
-				System.out.println(player.getName() + " does NOT own " + square.getName());
+				// System.out.println(player.getName() + " does NOT own " + square.getName());
 				return false; // If even one square is not owned, return false
 			}
 		}

@@ -6,8 +6,10 @@ package game;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.InputMismatchException;
+import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 
@@ -66,87 +68,91 @@ public class GameEngine {
 
 				// Display Menu
 
+//				while (!turnOver) {
+//					System.out.println("Please select from the following options:");
+//					showDynamicMenu(player, board.getSquare(player.getPosition())); // Display only valid options
+//					int userInput = Integer.parseInt(sc.nextLine());
+//
+//					if (!availableActions.contains(userInput)) {
+//						System.out.println("Invalid choice or action already used. Try again.");
+//						continue; // Prevents invalid input from affecting turn
+//					}
+//
+//					switch (userInput) {
+//					case 1: // buy
+//						// unsure how to access space value
+//						OwnableSquare ownableSquare = board.getOwnableSquareAtPlayerPosition(player);
+//						if (ownableSquare != null) {
+//							player.buyArea(ownableSquare);
+//							turnOver = true;
+//						} else {
+//							System.out.println("This square cannot be bought.");
+//						}
+//						// is the credit update housed here or in method call?
+//						// player.spendSustainiumCredits(0);
+//						availableActions.remove(2);
+//					case 2: // Develop
+//
+//						availableActions.remove(3);
+//						break;
+//
+//					case 3: // Invest
+//						// again, unsure of accessing value
+//						DevelopableSquare developableSquare = board.getDevelopableSquareAtPlayerPosition(player);
+//						if (developableSquare != null && developableSquare
+//								.getDevelopmentLevel() != DevelopableSquare.BASE_DEVELOPMENT_LEVEL) {
+//							player.investInDevelopment(developableSquare);
+//						} else {
+//							System.out.println("This square cannot be developed.");
+//						}
+//
+//						availableActions.remove(4);
+//						break;
+//
+//					case 4: // Attempt Steal
+//						ownableSquare = board.getOwnableSquareAtPlayerPosition(player);
+//						if (ownableSquare != null) {
+//							player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
+//						} else {
+//							System.out.println("This square cannot be bought.");
+//						}
+//
+//						availableActions.remove(5);
+//						break;
+//
+//					case 5: // Trade
+//						// unsure where trading interface is accessed, not currently linked with player
+//						// actions
+//
+//						availableActions.remove(6);
+//						break;
+//
+//					case 6: // Open Rules
+//						openRulesMenu();
+//
+//						break;
+//
+//					case 0: // Quit
+//						System.out.println(player.getName() + " has quit the game.");
+//						turnOver = true;
+//						break;
+//
+//					default:
+//						System.out.println("Invalid input. Please try again.");
+//					}
+//				}
 				while (!turnOver) {
-					System.out.println("Please select from the following options:");
-					displayTurnMenu(availableActions); // Display only valid options
-					int userInput = Integer.parseInt(sc.nextLine());
-
-					if (!availableActions.contains(userInput)) {
-						System.out.println("Invalid choice or action already used. Try again.");
-						continue; // Prevents invalid input from affecting turn
-					}
-
-					switch (userInput) {
-					case 1: // Roll Dice (Ends Turn)
-						break;
-					case 2: // buy
-						// unsure how to access space value
-						OwnableSquare ownableSquare = board.getOwnableSquareAtPlayerPosition(player);
-						if (ownableSquare != null) {
-							player.buyArea(ownableSquare);
-						} else {
-							System.out.println("This square cannot be bought.");
-						}
-						// is the credit update housed here or in method call?
-						// player.spendSustainiumCredits(0);
-						availableActions.remove(2);
-					case 3: // Develop
-
-						availableActions.remove(3);
-						break;
-
-					case 4: // Invest
-						// again, unsure of accessing value
-						DevelopableSquare developableSquare = board.getDevelopableSquareAtPlayerPosition(player);
-						if (developableSquare != null && developableSquare
-								.getDevelopmentLevel() != DevelopableSquare.BASE_DEVELOPMENT_LEVEL) {
-							player.investInDevelopment(developableSquare);
-						} else {
-							System.out.println("This square cannot be developed.");
-						}
-
-						availableActions.remove(4);
-						break;
-
-					case 5: // Attempt Steal
-						ownableSquare = board.getOwnableSquareAtPlayerPosition(player);
-						if (ownableSquare != null) {
-							player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
-						} else {
-							System.out.println("This square cannot be bought.");
-						}
-
-						availableActions.remove(5);
-						break;
-
-					case 6: // Trade
-						// unsure where trading interface is accessed, not currently linked with player
-						// actions
-
-						availableActions.remove(6);
-						break;
-
-					case 7: // Open Rules
-						openRulesMenu();
-
-						break;
-
-					case 0: // Quit
-						System.out.println(player.getName() + " has quit the game.");
-						turnOver = true;
-						break;
-
-					default:
-						System.out.println("Invalid input. Please try again.");
-					}
+				    turnOver = showDynamicMenu(player, board.getSquare(player.getPosition()));
 				}
 
 				turnCounter++;
 			}
 		} while (turnCounter <= totalTurns);
-
 	}
 
+	/**
+	 * 
+	 */
 	public static void setNumberOfPlayersAndNames() {
 	    int playerInput;
 	    boolean validInput;
@@ -226,27 +232,116 @@ public class GameEngine {
 		}
 	}
 
-	public static void displayTurnMenu(Set<Integer> availableActions) {
-		if (availableActions.contains(1))
-			System.out.println("1. Roll Dice");
-		if (availableActions.contains(2))
-			System.out.println("2. Buy Square");
-		if (availableActions.contains(3))
-			System.out.println("3. Develop");
-		if (availableActions.contains(4))
-			System.out.println("4. Invest");
-		if (availableActions.contains(5))
-			System.out.println("5. Attempt Steal");
-		if (availableActions.contains(6))
-			System.out.println("6. Trade");
-		if (availableActions.contains(7))
-			System.out.println("7. Open Rules");
-		if (availableActions.contains(0))
-			System.out.println("0. Quit Game");
-		System.out.println("0. Quit");
+//	/**
+//	 * 
+//	 * @param availableActions
+//	 */
+//	public static void displayTurnMenu(Set<Integer> availableActions) {
+//		if (availableActions.contains(1))
+//			System.out.println("1. Buy Square");
+//		if (availableActions.contains(2))
+//			System.out.println("2. Develop");
+//		if (availableActions.contains(3))
+//			System.out.println("3. Invest");
+//		if (availableActions.contains(4))
+//			System.out.println("4. Attempt Steal");
+//		if (availableActions.contains(5))
+//			System.out.println("5. Trade");
+//		if (availableActions.contains(6))
+//			System.out.println("6. Open Rules");
+//		if (availableActions.contains(0))
+//			System.out.println("0. Quit Game");
+//		System.out.println("0. Quit");
+//	}
+	
+	/**
+	 * 
+	 * @param player
+	 * @param currentSquare
+	 */
+	public static boolean showDynamicMenu(Player player, Square currentSquare) {
+	    Map<Integer, Runnable> actionMap = new HashMap<>();
+	    Map<Integer, String> descriptions = new HashMap<>();
+	    int optionNumber = 1;
+
+	    // Dynamically add context-based actions:
+	    if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
+	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare));
+	        descriptions.put(optionNumber++, "Buy Area");
+	    }
+
+	    if (currentSquare instanceof DevelopableSquare developableSquare
+	            && developableSquare.isOwnedBy(player)
+	            && board.playerOwnsEntireField(player, developableSquare.getFieldType())
+	            && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+	        actionMap.put(optionNumber, () -> developableSquare.develop(player, board));
+	        descriptions.put(optionNumber++, "Develop Area");
+	    }
+
+	    if (currentSquare instanceof DevelopableSquare developableSquare
+	            && developableSquare.isOwned()
+	            && !developableSquare.isOwnedBy(player)
+	            && developableSquare.getDevelopmentLevel() > 0) {
+	        actionMap.put(optionNumber, () -> player.investInDevelopment(developableSquare));
+	        descriptions.put(optionNumber++, "Invest in Development");
+	    }
+
+	    if (currentSquare instanceof OwnableSquare ownableSquare
+	            && ownableSquare.isOwned()
+	            && !ownableSquare.isOwnedBy(player)) {
+	        actionMap.put(optionNumber, () -> player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice));
+	        descriptions.put(optionNumber++, "Attempt Steal");
+	    }
+
+	    // Add always-available actions:
+	    actionMap.put(optionNumber, GameEngine::openRulesMenu);
+	    descriptions.put(optionNumber++, "Open Rules");
+
+	    // Add "End Turn" and "Quit Game" options:
+	    actionMap.put(optionNumber, () -> System.out.println(player.getName() + " ended their turn."));
+	    descriptions.put(optionNumber++, "End Turn");
+
+	    actionMap.put(optionNumber, GameEngine::quitGame);
+	    descriptions.put(optionNumber, "Quit Game");
+
+	    // Print the full dynamic menu:
+	    descriptions.forEach((key, desc) -> System.out.println(key + ". " + desc));
+
+	    // Handle input:
+	    System.out.print("Enter your choice: ");
+	    int userChoice = Integer.parseInt(sc.nextLine());
+
+	    Runnable chosenAction = actionMap.get(userChoice);
+	    if (chosenAction != null) {
+	        chosenAction.run();
+
+	        // If they picked "End Turn" or "Quit Game," end their turn or game:
+	        String selectedAction = descriptions.get(userChoice);
+	        if (selectedAction.equals("End Turn")) {
+	            return true; // End turn
+	        } else if (selectedAction.equals("Quit Game")) {
+	            System.exit(0); // Quit entire game
+	        }
+	    } else {
+	        System.out.println("Invalid selection.");
+	    }
+
+	    return false; // Continue turn if no end/quit triggered
+	}
+	
+	/**
+	 * 
+	 */
+	public static void quitGame() {
+	    System.out.println("A player has chosen to quit the game. Ending the game for all players.");
+	    System.exit(0); // Immediately stops execution
 	}
 
+
 	// need to implement file reader for reading in of rules
+	/**
+	 * 
+	 */
 	public static void openRulesMenu() {
 
 		boolean readingRules = true;
