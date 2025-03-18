@@ -8,10 +8,10 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.InputMismatchException;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
+
 
 /**
  * @author josh runs game
@@ -148,6 +148,12 @@ public class GameEngine {
 				turnCounter++;
 			}
 		} while (turnCounter <= totalTurns);
+
+		System.out.println("Game is over! Final scores and winner: ");
+		Collections.sort(players, new CompareForDeterminingWinner());
+		for (Player player : players) {
+			System.out.println(player.getName()+" Carbon Points: "+player.getCarbonPoints()+" Sustainium Credits: "+player.getCredits());
+		}
 	}
 
 	/**
@@ -211,14 +217,21 @@ public class GameEngine {
 	public static void establishTurnOrder() {
 
 		int playerTally = 1;
+		Set<Integer> rolledValues = new HashSet<>();
 
 		for (Player player : players) {
-			int[] diceRoll = dice.rollDice();
-			int totalRoll = diceRoll[0] + diceRoll[1];
-			player.setPosition(totalRoll);
-			System.out.println("Player " + playerTally + " rolled " + totalRoll);
-			playerTally++;
+		    int totalRoll;
+		    do {
+		        int[] diceRoll = dice.rollDice();
+		        totalRoll = diceRoll[0] + diceRoll[1];
+		    } while (rolledValues.contains(totalRoll)); // Keep rolling if value is already taken
 
+		    rolledValues.add(totalRoll); // Store unique roll
+		    player.setPosition(totalRoll);
+		    
+		    System.out.println("Player " + playerTally + " rolled " + totalRoll);
+		    playerTally++;
+		
 		}
 		System.out.println("Turn order is now: ");
 		Collections.sort(players, new CompareValuesForTurnOrder());
