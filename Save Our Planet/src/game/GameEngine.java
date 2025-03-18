@@ -41,19 +41,19 @@ public class GameEngine {
 	/**
 	 * constant for rocket icon
 	 */
-	public static final String ROCKET = "U+1F680";
+	public static final String ROCKET = "\uD83D\uDE80";
 	/**
 	 * constant for alien icon
 	 */
-	public static final String ALIEN = "U+1F47D";
+	public static final String ALIEN = "\uD83D\uDC7D";
 	/**
 	 * constant for spaceship icon
 	 */
-	public static final String SPACESHIP = "U+1F6F8";
+	public static final String SPACESHIP = "\uD83D\uDE80";
 	/**
 	 * constant for planet icon
 	 */
-	public static final String PLANET = "U+1F30F";
+	public static final String COMET = "\u2604\uFE0F";
 
 	/**
 	 * 
@@ -306,7 +306,7 @@ public class GameEngine {
 	    System.out.println("1. Rocket " + ROCKET);
 	    System.out.println("2. Alien " + ALIEN);
 	    System.out.println("3. Spaceship " + SPACESHIP);
-	    System.out.println("4. Planet " + PLANET);
+	    System.out.println("4. Planet " + COMET);
 
 	    int iconChoice = Integer.parseInt(sc.nextLine());
 	    
@@ -324,13 +324,14 @@ public class GameEngine {
 	        	iconCode = SPACESHIP;
 	            break;
 	        case 4:
-	        	iconCode = PLANET;
+	        	iconCode = COMET;
 	            break;
 	        default:
 	        	iconCode = "";
 	            break;
 	    }
 
+	    player.setIcon(iconCode);
 	    System.out.println("Let's play " + player.getName() + "!");
 	    
 		return iconCode;
