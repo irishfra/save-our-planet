@@ -7,11 +7,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
-
 
 /**
  * @author josh runs game
@@ -22,8 +22,13 @@ public class GameEngine {
 	 * 
 	 */
 	public static HashSet<String> usedNames = new HashSet<>();
-	
+
 	public static final int TURN_LIMIT_PER_PLAYER = 20;
+
+	public static final int MINIMUM_PLAYERS_NUMBER = 2;
+
+	public static final int MAXIMUM_PLAYERS_NUMBER = 4;
+
 	public static ArrayList<Player> players = new ArrayList<Player>();
 	public static Dice dice = new Dice();
 	public static Player player;
@@ -44,8 +49,6 @@ public class GameEngine {
 
 		establishTurnOrder();
 
-		board.setUpBoard();
-
 		do {
 
 			for (Player player : players) {
@@ -55,11 +58,14 @@ public class GameEngine {
 				}
 				System.out.println("It is " + player.getName() + "'s turn!");
 
+				displayBoardMap(board, players);
+
 				// takes a turn
 				player.takeTurn(board, dice);
 
 				boolean turnOver = false;
-				// Set<Integer> availableActions = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5, 6, 7));
+				// Set<Integer> availableActions = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5, 6,
+				// 7));
 				// Player starts with all actions
 
 				// print tax they need to pay if necessary
@@ -142,17 +148,19 @@ public class GameEngine {
 //					}
 //				}
 				while (!turnOver) {
-				    turnOver = showDynamicMenu(player, board.getSquare(player.getPosition()));
+					turnOver = showDynamicMenu(player, board.getSquare(player.getPosition()));
 				}
 
 				turnCounter++;
+				displayBoardMap(board, players);
 			}
 		} while (turnCounter <= totalTurns);
 
 		System.out.println("Game is over! Final scores and winner: ");
 		Collections.sort(players, new CompareForDeterminingWinner());
 		for (Player player : players) {
-			System.out.println(player.getName()+" Carbon Points: "+player.getCarbonPoints()+" Sustainium Credits: "+player.getCredits());
+			System.out.println(player.getName() + " Carbon Points: " + player.getCarbonPoints()
+					+ " Sustainium Credits: " + player.getCredits());
 		}
 	}
 
@@ -160,56 +168,55 @@ public class GameEngine {
 	 * 
 	 */
 	public static void setNumberOfPlayersAndNames() {
-	    int playerInput;
-	    boolean validInput;
+		int playerInput;
+		boolean validInput;
 
-	    System.out.println("Please enter number of players between 2 and 4:");
+		System.out.println("Please enter number of players between 2 and 4:");
 
-	    do {
-	        playerInput = Integer.parseInt(sc.nextLine());
-	        if (playerInput < 2 || playerInput > 4) {
-	            System.out.println("Please enter a number between 2 and 4.");
-	            validInput = false;
-	        } else {
-	            for (int i = 0; i < playerInput; i++) {
-	                String playerName = validatePlayerName(i + 1);
-	                players.add(new Player(playerName));
-	                System.out.println("Welcome, " + playerName + "!");
-	            }
-	            validInput = true;
-	        }
-	    } while (!validInput);
+		do {
+			playerInput = Integer.parseInt(sc.nextLine());
+			if (playerInput < MINIMUM_PLAYERS_NUMBER || playerInput > MAXIMUM_PLAYERS_NUMBER) {
+				System.out.println("Please enter a number between 2 and 4.");
+				validInput = false;
+			} else {
+				for (int i = 0; i < playerInput; i++) {
+					String playerName = validatePlayerName(i + 1);
+					players.add(new Player(playerName));
+					System.out.println("Welcome, " + playerName + "!");
+				}
+				validInput = true;
+			}
+		} while (!validInput);
 
-	    System.out.println("Number of players: " + players.size());
-	    int playerTally = 1;
-	    for (Player player : players) {
-	        System.out.println("Player " + playerTally + " name: " + player.getName());
-	        playerTally++;
-	    }
+		System.out.println("Number of players: " + players.size());
+		int playerTally = 1;
+		for (Player player : players) {
+			System.out.println("Player " + playerTally + " name: " + player.getName());
+			playerTally++;
+		}
 	}
 
 	/**
 	 * 
 	 */
 	public static String validatePlayerName(int playerNumber) {
-	    String name;
+		String name;
 
-	    while (true) {
-	        System.out.println("Please enter player " + playerNumber + " name (no spaces recommended):");
-	        name = sc.nextLine().trim();
+		while (true) {
+			System.out.println("Please enter player " + playerNumber + " name (no spaces recommended):");
+			name = sc.nextLine().trim();
 
-	        if (usedNames.contains(name)) {
-	            System.out.println("Sorry, that name is already taken. Please choose another.");
-	        } else if (name.isEmpty()) {
-	            System.out.println("Name cannot be empty. Please enter a valid name.");
-	        } else {
-	            usedNames.add(name);
-	            break;
-	        }
-	    }
-	    return name;
+			if (usedNames.contains(name)) {
+				System.out.println("Sorry, that name is already taken. Please choose another.");
+			} else if (name.isEmpty()) {
+				System.out.println("Name cannot be empty. Please enter a valid name.");
+			} else {
+				usedNames.add(name);
+				break;
+			}
+		}
+		return name;
 	}
-
 
 	/**
 	 * 
@@ -220,18 +227,18 @@ public class GameEngine {
 		Set<Integer> rolledValues = new HashSet<>();
 
 		for (Player player : players) {
-		    int totalRoll;
-		    do {
-		        int[] diceRoll = dice.rollDice();
-		        totalRoll = diceRoll[0] + diceRoll[1];
-		    } while (rolledValues.contains(totalRoll)); // Keep rolling if value is already taken
+			int totalRoll;
+			do {
+				int[] diceRoll = dice.rollDice();
+				totalRoll = diceRoll[0] + diceRoll[1];
+			} while (rolledValues.contains(totalRoll)); // Keep rolling if value is already taken
 
-		    rolledValues.add(totalRoll); // Store unique roll
-		    player.setPosition(totalRoll);
-		    
-		    System.out.println("Player " + playerTally + " rolled " + totalRoll);
-		    playerTally++;
-		
+			rolledValues.add(totalRoll); // Store unique roll
+			player.setPosition(totalRoll);
+
+			System.out.println("Player " + playerTally + " rolled " + totalRoll);
+			playerTally++;
+
 		}
 		System.out.println("Turn order is now: ");
 		Collections.sort(players, new CompareValuesForTurnOrder());
@@ -266,112 +273,106 @@ public class GameEngine {
 //			System.out.println("0. Quit Game");
 //		System.out.println("0. Quit");
 //	}
-	
+
 	// Create a class to hold the flags for the turn
 	/**
 	 * 
 	 */
 	class TurnFlags {
-	    boolean canInvestInDevelopment = true;
-	    boolean canAttemptSteal = true;
+		boolean canInvestInDevelopment = true;
+		boolean canAttemptSteal = true;
 	}
 
-	
 	/**
 	 * 
 	 * @param player
 	 * @param currentSquare
 	 */
 	public static boolean showDynamicMenu(Player player, Square currentSquare) {
-	    Map<Integer, Runnable> actionMap = new HashMap<>();
-	    Map<Integer, String> descriptions = new HashMap<>();
-	    int optionNumber = 1;
+		Map<Integer, Runnable> actionMap = new HashMap<>();
+		Map<Integer, String> descriptions = new HashMap<>();
+		int optionNumber = 1;
 
-	 // Boolean flag to check if steal or invest options are available
-	    AtomicBoolean canStealOrInvest = new AtomicBoolean(true);
-	    
-	    // Dynamically add context-based actions:
-	    if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
-	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare));
-	        descriptions.put(optionNumber++, "Buy Area");
-	    }
+		// Boolean flag to check if steal or invest options are available
+		AtomicBoolean canStealOrInvest = new AtomicBoolean(true);
 
-	    if (currentSquare instanceof DevelopableSquare developableSquare
-	            && developableSquare.isOwnedBy(player)
-	            && board.playerOwnsEntireField(player, developableSquare.getFieldType())
-	            && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
-	        actionMap.put(optionNumber, () -> developableSquare.develop(player, board));
-	        descriptions.put(optionNumber++, "Develop Area");
-	    }
+		// Dynamically add context-based actions:
+		if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
+			actionMap.put(optionNumber, () -> player.buyArea(ownableSquare));
+			descriptions.put(optionNumber++, "Buy Area");
+		}
 
-	    // Only show Invest in Development or Steal if both options are available
-	    if (canStealOrInvest.get()) {
-	        if (currentSquare instanceof DevelopableSquare developableSquare
-	                && developableSquare.isOwned()
-	                && !developableSquare.isOwnedBy(player)
-	                && developableSquare.getDevelopmentLevel() > 0) {
-	            actionMap.put(optionNumber, () -> {
-	                player.investInDevelopment(developableSquare);
-	                canStealOrInvest.set(false);  // Disable both actions after one is selected
-	            });
-	            descriptions.put(optionNumber++, "Invest in Development");
-	        }
+		if (currentSquare instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(player)
+				&& board.playerOwnsEntireField(player, developableSquare.getFieldType())
+				&& developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+			actionMap.put(optionNumber, () -> developableSquare.develop(player, board));
+			descriptions.put(optionNumber++, "Develop Area");
+		}
 
-	        if (currentSquare instanceof OwnableSquare ownableSquare
-	                && ownableSquare.isOwned()
-	                && !ownableSquare.isOwnedBy(player)) {
-	            actionMap.put(optionNumber, () -> {
-	                player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
-	                canStealOrInvest.set(false);  // Disable both actions after one is selected
-	            });
-	            descriptions.put(optionNumber++, "Attempt Steal");
-	        }
-	    }
+		// Only show Invest in Development or Steal if both options are available
+		if (canStealOrInvest.get()) {
+			if (currentSquare instanceof DevelopableSquare developableSquare && developableSquare.isOwned()
+					&& !developableSquare.isOwnedBy(player) && developableSquare.getDevelopmentLevel() > 0) {
+				actionMap.put(optionNumber, () -> {
+					player.investInDevelopment(developableSquare);
+					canStealOrInvest.set(false); // Disable both actions after one is selected
+				});
+				descriptions.put(optionNumber++, "Invest in Development");
+			}
 
-	    // Add always-available actions:
-	    actionMap.put(optionNumber, GameEngine::openRulesMenu);
-	    descriptions.put(optionNumber++, "Open Rules");
+			if (currentSquare instanceof OwnableSquare ownableSquare && ownableSquare.isOwned()
+					&& !ownableSquare.isOwnedBy(player)) {
+				actionMap.put(optionNumber, () -> {
+					player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
+					canStealOrInvest.set(false); // Disable both actions after one is selected
+				});
+				descriptions.put(optionNumber++, "Attempt Steal");
+			}
+		}
 
-	    // Add "End Turn" and "Quit Game" options:
-	    actionMap.put(optionNumber, () -> System.out.println(player.getName() + " ended their turn."));
-	    descriptions.put(optionNumber++, "End Turn");
+		// Add always-available actions:
+		actionMap.put(optionNumber, GameEngine::openRulesMenu);
+		descriptions.put(optionNumber++, "Open Rules");
 
-	    actionMap.put(optionNumber, GameEngine::quitGame);
-	    descriptions.put(optionNumber, "Quit Game");
+		// Add "End Turn" and "Quit Game" options:
+		actionMap.put(optionNumber, () -> System.out.println(player.getName() + " ended their turn."));
+		descriptions.put(optionNumber++, "End Turn");
 
-	    // Print the full dynamic menu:
-	    descriptions.forEach((key, desc) -> System.out.println(key + ". " + desc));
+		actionMap.put(optionNumber, GameEngine::quitGame);
+		descriptions.put(optionNumber, "Quit Game");
 
-	    // Handle input:
-	    System.out.print("Enter your choice: ");
-	    int userChoice = Integer.parseInt(sc.nextLine());
+		// Print the full dynamic menu:
+		descriptions.forEach((key, desc) -> System.out.println(key + ". " + desc));
 
-	    Runnable chosenAction = actionMap.get(userChoice);
-	    if (chosenAction != null) {
-	        chosenAction.run();
+		// Handle input:
+		System.out.print("Enter your choice: ");
+		int userChoice = Integer.parseInt(sc.nextLine());
 
-	        // If they picked "End Turn" or "Quit Game," end their turn or game:
-	        String selectedAction = descriptions.get(userChoice);
-	        if (selectedAction.equals("End Turn")) {
-	            return true; // End turn
-	        } else if (selectedAction.equals("Quit Game")) {
-	            System.exit(0); // Quit entire game
-	        }
-	    } else {
-	        System.out.println("Invalid selection.");
-	    }
+		Runnable chosenAction = actionMap.get(userChoice);
+		if (chosenAction != null) {
+			chosenAction.run();
 
-	    return false; // Continue turn if no end/quit triggered
+			// If they picked "End Turn" or "Quit Game," end their turn or game:
+			String selectedAction = descriptions.get(userChoice);
+			if (selectedAction.equals("End Turn")) {
+				return true; // End turn
+			} else if (selectedAction.equals("Quit Game")) {
+				System.exit(0); // Quit entire game
+			}
+		} else {
+			System.out.println("Invalid selection.");
+		}
+
+		return false; // Continue turn if no end/quit triggered
 	}
-	
+
 	/**
 	 * 
 	 */
 	public static void quitGame() {
-	    System.out.println("A player has chosen to quit the game. Ending the game for all players.");
-	    System.exit(0); // Immediately stops execution
+		System.out.println("A player has chosen to quit the game. Ending the game for all players.");
+		System.exit(0); // Immediately stops execution
 	}
-
 
 	// need to implement file reader for reading in of rules
 	/**
@@ -410,6 +411,53 @@ public class GameEngine {
 			default:
 				System.out.println("Invalid selection, please try again.");
 			}
+		}
+	}
+
+	/**
+	 * 
+	 * @param board
+	 * @param players
+	 */
+//	public static void displayBoardMap(Board board, List<Player> players) {
+//		StringBuilder sb = new StringBuilder();
+//		
+//		int index = 1; // first square in map
+//		String ownershipInfo = "";
+//		String developmentInfo = "";
+//		
+//		for(Square square : board.getSquares()) {
+//			sb.append(index++ + ". " + square.getName().getName() + ownershipInfo + developmentInfo);
+//			
+//			// prints owner name if owned
+//			if(square instanceof OwnableSquare ownableSquare) {
+//				if(ownableSquare.isOwned()) {
+//					ownershipInfo = String.format(" (%s) ", ownableSquare.getOwner().getName());
+//				}
+//			}
+//			
+//			// prints development level
+//			if(square instanceof DevelopableSquare developableSquare) {
+//				developmentInfo = String.format(" (Dev level: %d) ", developableSquare.getDevelopmentLevel());
+//			}
+//			
+//			sb.append("\n"); // new line for each square
+//		}
+//		// TypewriterEffect te = new TypewriterEffect();
+//		// te.printWithDelay(sb.toString(), 10);
+//		System.out.println(sb.toString());
+//	}
+//	
+
+	public static void displayBoardMap(Board board, List<Player> players) {
+		for (int pos = 1; pos <= Board.TOTAL_SQUARES; pos++) {
+			Square sq = board.getSquare(pos);
+			String ownerName = (sq instanceof OwnableSquare ownable) && ownable.isOwned() ? ownable.getOwner().getName()
+					: "Unowned";
+			String devLevel = (sq instanceof DevelopableSquare devSq) ? "Dev Level: " + devSq.getDevelopmentLevel()
+					: "";
+			System.out.println(
+					"Square " + pos + ": " + sq.getName().getName() + " | Owner: " + ownerName + " " + devLevel);
 		}
 	}
 
