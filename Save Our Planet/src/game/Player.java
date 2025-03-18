@@ -64,7 +64,7 @@ public class Player implements Actions {
 	 * @return name of Player
 	 */
 	public String getName() {
-		return this.fontColour + this.name + RESET + this.icon;
+		return this.fontColour + this.name + RESET + " " + this.icon;
 	}
 	
 	

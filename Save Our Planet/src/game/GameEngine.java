@@ -11,6 +11,8 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 
+import test.Player;
+
 
 /**
  * @author josh runs game
@@ -210,7 +212,8 @@ public class GameEngine {
 	        } else {
 	            for (int i = 0; i < playerInput; i++) {
 	                String playerName = validatePlayerName(i + 1);
-	                players.add(new Player(playerName));
+	                Player player = new Player(playerName);
+	                players.add(player);
 	                System.out.println("Welcome, " + playerName + "!");
 	                choosePlayerFontColour(player);
 	                choosePlayerIcon(player);
@@ -290,7 +293,7 @@ public class GameEngine {
 	    }
 	    
 	    player.setFontColour(colourCode);
-	    System.out.println(colourCode + "You've selected " + colourCode + colourName + RESET + "!");
+	    System.out.println("You've selected " + colourCode + colourName + RESET + " !");
 	    
 	    return colourCode;
 	
