@@ -169,6 +169,43 @@ public class Player implements Actions {
 	public void decreaseCarbonPoints(int amount) {
 		carbonPoints.deduct(amount);
 	}
+	
+	private boolean hasDevelopedThisTurn = false;
+	private boolean hasInvestedOrStolenThisTurn = false;
+
+	/**
+	 * 
+	 * @return
+	 */
+	public boolean hasDevelopedThisTurn() {
+		return hasDevelopedThisTurn;
+	}
+
+	public void setHasDevelopedThisTurn(boolean hasDeveloped) {
+		this.hasDevelopedThisTurn = hasDeveloped;
+	}
+
+	/**
+	 * @return the hasInvestedOrStolenThisTurn
+	 */
+	public boolean isHasInvestedOrStolenThisTurn() {
+		return hasInvestedOrStolenThisTurn;
+	}
+
+	/**
+	 * @param hasInvestedOrStolenThisTurn the hasInvestedOrStolenThisTurn to set
+	 */
+	public void setHasInvestedOrStolenThisTurn(boolean hasInvestedOrStolenThisTurn) {
+		this.hasInvestedOrStolenThisTurn = hasInvestedOrStolenThisTurn;
+	}
+
+	/**
+	 * Reset at the start of each turn
+	 */
+	public void resetTurn() {
+		this.hasDevelopedThisTurn = false; // 
+		this.hasInvestedOrStolenThisTurn = false;
+	}
 
 	/**
 	 * Player takes a turn.
@@ -184,8 +221,8 @@ public class Player implements Actions {
 		int[] rollResult = dice.rollDice(); // Roll the dice
 		int totalRoll = rollResult[0] + rollResult[1];
 
-		System.out.println(this.getName() + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ", that's "
-				+ totalRoll + ".");
+		System.out.println(
+				name + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ", that's " + totalRoll + ".");
 
 		board.movePlayer(this, totalRoll); // Move player on the board
 	}
@@ -204,7 +241,8 @@ public class Player implements Actions {
 			this.spendSustainiumCredits(square.getCostToBuy());
 			// set Owner
 			square.setOwner(this);
-			System.out.println(this.getName() + " bought " + square.getName().getName());
+			System.out.println(this.name + " bought " + square.getName().getName());
+
 		} else {// else - credits not enough
 			System.out.println("Sorry, not enough credits, cannot buy.");
 		}
@@ -271,7 +309,7 @@ public class Player implements Actions {
 			this.decreaseCarbonPoints(square.getInvestmentCarbonPointDeduction());
 
 			System.out.println(
-					this.getName() + " invested " + investmentAmount + " Sustainium credits in " + square.getName());
+					this.name + " invested " + investmentAmount + " Sustainium credits in " + square.getName());
 			System.out.println(this.getName() + " receives a Carbon point reduction of: "
 					+ square.getInvestmentCarbonPointDeduction());
 			System.out.println(
@@ -314,16 +352,16 @@ public class Player implements Actions {
 						+ target.getName());
 			} else { // owner not enough credits to steal
 				System.out.println("Sorry " + target.getName() + " doesn't have that many Sustainium credits.");
-				System.out.println(this.getName() + " steals " + target.getName() + "'s total balance of "
+				System.out.println(this.name + " steals " + target.getName() + "'s total balance of "
 						+ target.getCredits() + " Sustainium credits.");
-			}
+			} 
 
 		} else { // steal unsuccessful
 			// extracting the normal tax to be paid for that square as a fine
 			// int tax = square.getLandingCost();
 
 			System.out.println("You rolled " + rollTotal + ". Steal unsuccessful.");
-			System.out.println(this.getName() + " must pay " + target.getName() + " a penalty of " + STEAL_PENALTY
+			System.out.println(this.name + " must pay " + target.getName() + " a penalty of " + STEAL_PENALTY
 					+ " Sustainium Credits.");
 
 			if (this.credits.hasEnough(STEAL_PENALTY)) {
@@ -343,6 +381,7 @@ public class Player implements Actions {
 	 * 
 	 * @param owner - Player who owns square landed on.
 	 */
+
 	public void cannotPayCredits(Player owner) {
 		System.out.println(getDisplayName() + " doesn't have enough credits to pay!");
 		System.out.println("You must pay a penalty of " + CANNOT_PAY_TOLL + " Carbon Points.");
@@ -351,6 +390,7 @@ public class Player implements Actions {
 		System.out.println(getDisplayName() + " took on " + CANNOT_PAY_TOLL + " Carbon Points from "
 				+ owner.getDisplayName() + " for failing to pay.");
 	}
+
 
 	/**
 	 * shows player options for font colour
@@ -423,4 +463,5 @@ public class Player implements Actions {
 		}
 
 	}
+
 }

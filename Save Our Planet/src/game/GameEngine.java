@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
+
 
 /**
  * @author josh runs game
@@ -67,7 +67,7 @@ public class GameEngine {
 				while (!turnOver) {
 					turnOver = showDynamicMenu(player, board.getSquare(player.getPosition()));
 				}
-
+				player.resetTurn(); // Call this at the start of the player's turn
 				turnCounter++;
 				displayBoardMap(board, players);
 			}
@@ -89,7 +89,6 @@ public class GameEngine {
 		boolean validInput;
 
 		System.out.println("Please enter number of players between 2 and 4:");
-
 		do {
 			playerInput = Integer.parseInt(sc.nextLine());
 			if (playerInput < MINIMUM_PLAYERS_NUMBER || playerInput > MAXIMUM_PLAYERS_NUMBER) {
@@ -209,42 +208,54 @@ public class GameEngine {
 		Map<Integer, String> descriptions = new HashMap<>();
 		int optionNumber = 1;
 
-		// Boolean flag to check if steal or invest options are available
-		AtomicBoolean canStealOrInvest = new AtomicBoolean(true);
+	    // Dynamically add context-based actions:
+	    if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
+	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare));
+	        descriptions.put(optionNumber++, "Buy Area");
+	    }
+	    
+	    if (currentSquare instanceof DevelopableSquare developableSquare
+	            && developableSquare.isOwnedBy(player)
+	            && board.playerOwnsEntireField(player, developableSquare.getFieldType())
+	            && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
 
-		// Dynamically add context-based actions:
-		if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
-			actionMap.put(optionNumber, () -> player.buyArea(ownableSquare));
-			descriptions.put(optionNumber++, "Buy Area");
-		}
+	        // Only allow developing if the player hasn't developed this turn
+	        if (!player.hasDevelopedThisTurn()) {
+	            actionMap.put(optionNumber, () -> {
+	                developableSquare.develop(player, board);
+	                player.setHasDevelopedThisTurn(true); // Prevent further development this turn
+	                System.out.println("Development successful!");
+	            });
+	            descriptions.put(optionNumber++, "Develop Area");
+	        }
+	    }
 
-		if (currentSquare instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(player)
-				&& board.playerOwnsEntireField(player, developableSquare.getFieldType())
-				&& developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
-			actionMap.put(optionNumber, () -> developableSquare.develop(player, board));
-			descriptions.put(optionNumber++, "Develop Area");
-		}
+	    // Only show Invest in Development or Steal if both options are available
+	    
+	    if (!player.isHasInvestedOrStolenThisTurn()) { // Only show options if neither has been used
+	        if (currentSquare instanceof DevelopableSquare developableSquare
+	                && developableSquare.isOwned()
+	                && !developableSquare.isOwnedBy(player)
+	                && developableSquare.getDevelopmentLevel() > 0) {
+	            actionMap.put(optionNumber, () -> {
+	                player.investInDevelopment(developableSquare);
+	                player.setHasInvestedOrStolenThisTurn(true); // Disable both actions
+	                System.out.println("You have invested in development. This action is now locked for this turn.");
+	            });
+	            descriptions.put(optionNumber++, "Invest in Development");
+	        }
 
-		// Only show Invest in Development or Steal if both options are available
-		if (canStealOrInvest.get()) {
-			if (currentSquare instanceof DevelopableSquare developableSquare && developableSquare.isOwned()
-					&& !developableSquare.isOwnedBy(player) && developableSquare.getDevelopmentLevel() > 0) {
-				actionMap.put(optionNumber, () -> {
-					player.investInDevelopment(developableSquare);
-					canStealOrInvest.set(false); // Disable both actions after one is selected
-				});
-				descriptions.put(optionNumber++, "Invest in Development");
-			}
-
-			if (currentSquare instanceof OwnableSquare ownableSquare && ownableSquare.isOwned()
-					&& !ownableSquare.isOwnedBy(player)) {
-				actionMap.put(optionNumber, () -> {
-					player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
-					canStealOrInvest.set(false); // Disable both actions after one is selected
-				});
-				descriptions.put(optionNumber++, "Attempt Steal");
-			}
-		}
+	        if (currentSquare instanceof OwnableSquare ownableSquare
+	                && ownableSquare.isOwned()
+	                && !ownableSquare.isOwnedBy(player)) {
+	            actionMap.put(optionNumber, () -> {
+	                player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
+	                player.setHasInvestedOrStolenThisTurn(true); // Disable both actions
+	                System.out.println("You attempted a steal. This action is now locked for this turn.");
+	            });
+	            descriptions.put(optionNumber++, "Attempt Steal");
+	        }
+	    }
 
 		// Add always-available actions:
 		actionMap.put(optionNumber, GameEngine::openRulesMenu);

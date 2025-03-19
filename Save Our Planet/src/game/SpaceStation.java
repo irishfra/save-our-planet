@@ -23,8 +23,7 @@ public class SpaceStation extends DevelopableSquare {
 	public SpaceStation(SquareName name) {
 		super(name, SPACE_STATION_COST);
 	}
-
-
+	
 	/**
 	 * 
 	 */
