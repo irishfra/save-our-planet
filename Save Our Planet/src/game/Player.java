@@ -222,7 +222,7 @@ public class Player implements Actions {
 		int totalRoll = rollResult[0] + rollResult[1];
 
 		System.out.println(
-				this.getDisplayName() + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ", that's " + totalRoll + ".");
+				this.getDisplayName() + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ": that's " + totalRoll + ".");
 
 		board.movePlayer(this, totalRoll); // Move player on the board
 	}
@@ -234,7 +234,7 @@ public class Player implements Actions {
 	 * @param square - the square the player wants to buy.
 	 */
 	@Override
-	public void buyArea(OwnableSquare square) { // square will be passed in is specific e.g. Spaceship
+	public void buyArea(OwnableSquare square, Board board) { // square will be passed in is specific e.g. Spaceship
 
 		if (this.credits.hasEnough(square.getCostToBuy()) && !square.isOwned()) {
 			// updating Sustainium credits
@@ -243,6 +243,13 @@ public class Player implements Actions {
 			square.setOwner(this);
 			System.out.println(this.getDisplayName() + " bought " + square.getName().getName());
 
+			// if the square is an area, and the Player now owns the entire field
+			if(square instanceof DevelopableSquare devSquare) {
+				if(board.playerOwnsEntireField(this, devSquare.getFieldType())) {
+					System.out.println(this.getDisplayName() + " now owns the entire " + devSquare.getFieldType().getName() + " field!");
+				}
+			}
+			
 		} else {// else - credits not enough
 			System.out.println("Sorry, not enough credits, cannot buy.");
 		}

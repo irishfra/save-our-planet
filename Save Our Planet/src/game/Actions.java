@@ -19,7 +19,7 @@ public interface Actions {
 	 * allow a player to buy a square
 	 * @param square square to be offered for purchase
 	 */
-	void buyArea(OwnableSquare square);
+	void buyArea(OwnableSquare square, Board board);
 	
 	/**
 	 * allow a player to invest in another player's square

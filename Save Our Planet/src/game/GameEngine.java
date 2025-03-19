@@ -167,28 +167,6 @@ public class GameEngine {
 		}
 	}
 
-//	/**
-//	 * 
-//	 * @param availableActions
-//	 */
-//	public static void displayTurnMenu(Set<Integer> availableActions) {
-//		if (availableActions.contains(1))
-//			System.out.println("1. Buy Square");
-//		if (availableActions.contains(2))
-//			System.out.println("2. Develop");
-//		if (availableActions.contains(3))
-//			System.out.println("3. Invest");
-//		if (availableActions.contains(4))
-//			System.out.println("4. Attempt Steal");
-//		if (availableActions.contains(5))
-//			System.out.println("5. Trade");
-//		if (availableActions.contains(6))
-//			System.out.println("6. Open Rules");
-//		if (availableActions.contains(0))
-//			System.out.println("0. Quit Game");
-//		System.out.println("0. Quit");
-//	}
-
 	// Create a class to hold the flags for the turn
 	/**
 	 * 
@@ -210,7 +188,7 @@ public class GameEngine {
 
 	    // Dynamically add context-based actions:
 	    if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
-	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare));
+	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare, board));
 	        descriptions.put(optionNumber++, "Buy Area");
 	    }
 	    

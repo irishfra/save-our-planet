@@ -61,7 +61,6 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
     protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
     
-    protected List<String> developmentNames;
     
     //public SquareName squareName;
     
@@ -77,6 +76,9 @@ public abstract class DevelopableSquare extends OwnableSquare {
     
 	// instance variables
 	private int developmentLevel;
+	protected List<String> developmentNames;
+	protected FieldType field;
+	
 	
 	/**
 	 * @param name
@@ -134,7 +136,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
                     player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
                     String newName = getDevelopmentName(developmentLevel); // Get next level name
 
-                    System.out.println(player.getName() + " developed " + this.getName().getFormattedName() + " from Level " +
+                    System.out.println(player.getDisplayName() + " developed " + this.getName().getFormattedName() + " from Level " +
                         (developmentLevel - 1) + " (" + prevName + ") to Level " +
                         developmentLevel + " (" + newName + ").");
                 } else {

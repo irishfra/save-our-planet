@@ -203,7 +203,6 @@ public class Board {
 		}
 
 		// Step 4: If we reach here, the player owns ALL squares in the field
-		System.out.println(player.getName() + " owns the entire " + field.getName() + " field!");
 		return true;
 	}
 	
