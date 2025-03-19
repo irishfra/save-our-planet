@@ -3,6 +3,8 @@
  */
 package game;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -15,7 +17,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	/**
 	 * All areas start at a base development level of 0.
 	 */
-	protected static final int BASE_DEVELOPMENT_LEVEL = 0;
+	protected static final int BASE_DEVELOPMENT_LEVEL = 1;
 	
 	/**
 	 * The maximum specified development level that all areas can reach is 4.
@@ -59,6 +61,10 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
     protected static final double[] DEVELOPMENT_COST_MULTIPLIERS = {1.5, 2.0, 2.5, 4.0};
     
+    protected List<String> developmentNames;
+    
+    //public SquareName squareName;
+    
     /**
      * Global variable: map to store the development names and their respective levels
      * for each of the respective subclasses.
@@ -66,7 +72,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
      * @return
      */
     public abstract Map<Integer, String> getDevelopmentNames();
-	
+    
+    
     
 	// instance variables
 	private int developmentLevel;
@@ -78,7 +85,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public DevelopableSquare(SquareName name, int costToBuy) {
 		super(name, costToBuy);
-		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
+		this.developmentLevel = 1; // default to start with
+		this.developmentNames = new ArrayList<>();
 	}
 	
     public String getDevelopmentName() {
@@ -88,6 +96,24 @@ public abstract class DevelopableSquare extends OwnableSquare {
     public int getDevelopmentCost() {
         if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL) return -1; // No further development
         return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel]);
+    }
+    
+    public void setDevelopmentNames(String... names) {
+    	this.developmentNames = List.of(names);
+    	}
+    
+    public String getDevelopmentName(int level) {
+        if (level >= 0 && level < developmentNames.size()) {
+            return developmentNames.get(level);
+        }
+        return "Unknown Development";
+    }
+    
+    public void printDevelopmentInfo() {
+    	System.out.println("Development Levels for "+ getName() + ":");
+    	for (int i = 0; i < developmentNames.size(); i++) {
+			System.out.println("Level "+ (i+1)+ ": "+ developmentNames.get(i));
+		}
     }
 
     /**
@@ -101,10 +127,17 @@ public abstract class DevelopableSquare extends OwnableSquare {
     	} else {
             if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
                 if (player.getCredits() >= this.getDevelopmentCost()) {
+                	String prevName = getDevelopmentName(developmentLevel);
+                	
                     player.spendSustainiumCredits(this.getDevelopmentCost());
                     this.developmentLevel++;
                     player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-                    System.out.println(player.getName() + " developed " + this.getName() + " to " + this.developmentLevel);
+
+                    String newName = getDevelopmentName(developmentLevel); // Get next level name
+
+                    System.out.println(player.getName() + " developed " + this.getName().getFormattedName() + " from Level " +
+                        (developmentLevel - 1) + " (" + prevName + ") to Level " +
+                        developmentLevel + " (" + newName + ").");
                 } else {
                     System.out.println("Not enough credits to develop.");
                 }
