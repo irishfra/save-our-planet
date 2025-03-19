@@ -133,6 +133,7 @@ public class Player implements Actions {
 	 * and passes this value to another method to move the Player the corresponding number of spaces.
 	 */
 	public void takeTurn(Board board, Dice dice) {
+		 this.displayPlayerInfo(board);	//displays player info at start of the turn
 		System.out.println(this.getName() + " is currently on " + board.getSquare(position).getName().getFormattedName() + ".");
 		
 	    int[] rollResult = dice.rollDice(); // Roll the dice
@@ -305,6 +306,47 @@ public class Player implements Actions {
 		owner.decreaseCarbonPoints(amount);
 		System.out.println(this.name + "took on " + amount + " " + resource.getClass().getSimpleName() +
 				" from " + owner.getName() + " for not paying up!");
+	}
+	
+	
+	/**
+	 * Displays the current player's information, including their credits, carbon points, position,
+	 * and a list of owned squares with their development levels and names.
+	 * 
+	 * @param board
+	 */
+	public void displayPlayerInfo(Board board) {
+		// Display player's basic information
+	    System.out.println("--- Player Info ---");
+	    System.out.println("Credits: " + this.getCredits());
+	    System.out.println("Carbon Points: " + this.getCarbonPoints());
+	    System.out.println("Position: " + this.getPosition());
+
+	    // Display owned squares, their development levels, and development names
+	    System.out.println("Owned Squares:");
+	    boolean hasOwnedSquares = false;
+	    for (Square square : board.getSquares()) {
+	    	
+	    	// Check if the square is ownable and owned by the current player
+	        if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(this)) {
+	            String developmentLevel = "N/A";	// Default development level for non-developable squares
+	            String developmentName = "N/A";		// Default development name for non-developable squares
+	            
+	         // If the square is developable, retrieve its development level and name
+	            if (square instanceof DevelopableSquare developableSquare) {
+	                developmentLevel = String.valueOf(developableSquare.getDevelopmentLevel());
+	                developmentName = developableSquare.getDevelopmentName(); // Get development name
+	            }
+	            // Display the square's name, cost, development level, and development name
+	            System.out.println("- " + ownableSquare.getName().getName() + " (Cost: " + ownableSquare.getCostToBuy() + 
+	            		", Development Level: "+ developmentLevel + ", Development Name: " + developmentName + ")");
+	            hasOwnedSquares = true;
+	        }
+	    }
+	    // If the player owns no squares, display "None"
+	    if (!hasOwnedSquares) {
+	        System.out.println("None");
+	    }
 	}
 	
 }

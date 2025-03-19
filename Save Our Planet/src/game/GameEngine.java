@@ -52,7 +52,7 @@ public class GameEngine {
 					System.out.println("You're out of turns!");
 					break;
 				}
-				System.out.println("It is " + player.getName() + "'s turn!");
+				System.out.println("\nIt is " + player.getName() + "'s turn!");
 
 				// takes a turn
 				player.takeTurn(board, dice);
@@ -309,6 +309,10 @@ public class GameEngine {
 	    actionMap.put(optionNumber, GameEngine::openRulesMenu);
 	    descriptions.put(optionNumber++, "Open Rules");
 
+	    // Add "Display All Players' Info" option:
+	    actionMap.put(optionNumber, () -> displayAllPlayersInfo(board));
+	    descriptions.put(optionNumber++, "Display All Players' Info");
+	    
 	    // Add "End Turn" and "Quit Game" options:
 	    actionMap.put(optionNumber, () -> System.out.println(player.getName() + " ended their turn."));
 	    descriptions.put(optionNumber++, "End Turn");
@@ -388,6 +392,21 @@ public class GameEngine {
 				System.out.println("Invalid selection, please try again.");
 			}
 		}
+	}
+	
+	/**
+	 * needed for displaying the players info to the menu from the plauer info displayed start of each turn
+	 * @param board
+	 */
+	public static void displayAllPlayersInfo(Board board) {
+	    System.out.println("\n=== All Players' Information ===");
+	    for (Player player : players) {
+	    	
+	        System.out.println("=== Player: " + player.getName() + " ==="); // Add player's name here
+	        player.displayPlayerInfo(board);
+	        
+	        System.out.println("-----------------------------"); // Separator between players
+	    }
 	}
 
 }
