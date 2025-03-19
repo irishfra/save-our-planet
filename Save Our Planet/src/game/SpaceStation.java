@@ -38,21 +38,16 @@ public class SpaceStation extends DevelopableSquare {
 	        // board.promptBuySquare(player, this); // Move buy logic to GameBoard
 	        return;
 	    }
-
-	    // If square is owned by another player
-	    if (!isOwnedBy(player)) {
-	        System.out.println("This square is owned by " + getOwner().getName());
-	        
-	        if (this.getDevelopmentLevel() == BASE_DEVELOPMENT_LEVEL) {
-	            int tax = getLandingCost();
-	            player.payTax(this, tax);
-	        } else {
-	            System.out.println("Development level: " + this.getDevelopmentLevel());
-	            // board.promptLandingDecision(player, this); // Move user choices elsewhere
-	        }
-	    } else {
-	        System.out.println(player.getName() + " owns this square.");
-	    }
+		// If square is owned by another player - MUST ALWAYS PAY TAX
+		if (!isOwnedBy(player)) {
+			System.out.println("This square is owned by " + getOwner().getName() + "");
+			int tax = this.getDevelopmentCost();
+			player.payTax(this, tax);
+		//If landing Player is Owner
+		} else {
+			System.out.println("This is your own square (" + player.getName() + ").");
+		}
+	    
 	}
 
 	@Override

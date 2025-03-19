@@ -4,7 +4,7 @@ package game;
  * Represents a Player of the game.
  * @author shann
  */
-public class Player implements Actions { //shannon testing
+public class Player implements Actions { 
 	
 	// constants
 	
@@ -169,7 +169,7 @@ public class Player implements Actions { //shannon testing
 	 * and must pay tax to Owner.
 	 * If they have enough Sustainium credits to pay tax, credits are deducted from current Player
 	 * and same amount added to Owner.
-	 * If they do not have enough Sustainium credits, a Carbon points toll is payed instead. Current
+	 * If they do not have enough Sustainium credits, a Carbon points toll is paid instead. Current
 	 * Player gains Carbon points and Owner's Carbon points are decreased equivalently.
 	 * 
 	 * @param square - the Square that is landed on
@@ -230,13 +230,15 @@ public class Player implements Actions { //shannon testing
 	}
 
 	/**
+	 * (NB: Player will land on a Owned (not by them) Space and pay tax, then has option to steal or invest).
+	 * 
 	 * Player attempts to Steal Sustainium credits from Owner of space they have landed on by rolling dice.
 	 * 
 	 * If successful, credits are transferred.
      * If Owner does not have enough credits to be stolen, their total balance is stolen.
      * 
-	 * If Steal is unsuccessful, a penalty and tax are paid. 
-	 * If the current player cannot afford the penalty, method is invoked to pay a Carbon points toll.
+	 * If Steal is unsuccessful, a penalty is paid. 
+	 * If the current player cannot afford this, method is invoked to pay a Carbon points toll.
 	 *
 	 * @param target - the Player targeted for the steal.
 	 * @param tax the tax to be paid on a failed steal.
@@ -266,8 +268,6 @@ public class Player implements Actions { //shannon testing
 			}
 			
 		} else { //steal unsuccessful
-			// extracting the normal tax to be paid for that square as a fine
-			//int tax = square.getLandingCost();
 			
 			System.out.println("You rolled " + rollTotal + ". Steal unsuccessful.");
 			System.out.println(this.name + " must pay " + target.getName() + " a penalty of " + STEAL_PENALTY
@@ -306,6 +306,26 @@ public class Player implements Actions { //shannon testing
 		System.out.println(this.name + "took on " + amount + " " + resource.getClass().getSimpleName() +
 				" from " + owner.getName() + " for not paying up!");
 	}
+
+	//if the above doesn't work this is the original:
+	//i think it has to be specific cause of the increaseCarbonPoints and decreaseCarbonPointsMethods called
+
+	/**
+	//  * If current Player needs to pay another Player Sustainium credits but they do not have enough, 
+	//  * a Carbon points toll is payed instead. Current Player gains Carbon points and Owner's 
+	//  * Carbon points are decreased equivalently.
+	//  * 
+	//  * @param owner - Player who owns square landed on.
+	//  */
+	// public void cannotPay(Player owner) {
+		
+	// 	System.out.println(this.name + " doesn't have enough credits to pay!");
+	// 	System.out.println("Punishment is toll of " + CANNOT_PAY_TOLL + " Carbon points."); 
+	// 	this.increaseCarbonPoints(CANNOT_PAY_TOLL);
+	// 	owner.decreaseCarbonPoints(CANNOT_PAY_TOLL);
+	// 	System.out.println(this.name + "gained " + CANNOT_PAY_TOLL + " Carbon points :(");
+	// 	System.out.println(owner.getName() + "lost " + CANNOT_PAY_TOLL + " Carbon points :)");
+	// }
 	
 }
 
