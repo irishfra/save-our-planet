@@ -177,7 +177,7 @@ public class Player implements Actions {
 	    int[] rollResult = dice.rollDice(); // Roll the dice
 	    int totalRoll = rollResult[0] + rollResult[1];
 
-	    System.out.println(name + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ", that's " + totalRoll + ".");
+	    System.out.println(this.getName() + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ", that's " + totalRoll + ".");
 
 	    board.movePlayer(this, totalRoll); // Move player on the board
 	}
@@ -197,7 +197,7 @@ public class Player implements Actions {
 				this.spendSustainiumCredits(square.getCostToBuy());	
 				//set Owner
 				square.setOwner(this);
-				System.out.println(this.name + " bought " + square.getName().getName());
+				System.out.println(this.getName() + " bought " + square.getName().getName());
 			} else {//else - credits not enough
 				System.out.println("Sorry, not enough credits, cannot buy.");
 			}
@@ -260,8 +260,8 @@ public class Player implements Actions {
 	        // Player benefits from a CP discount
 	        this.decreaseCarbonPoints(square.getInvestmentCarbonPointDeduction());
 
-	        System.out.println(name + " invested " + investmentAmount + " Sustainium credits in " + square.getName());
-	        System.out.println(name + " receives a Carbon point reduction of: " + square.getInvestmentCarbonPointDeduction());
+	        System.out.println(this.getName() + " invested " + investmentAmount + " Sustainium credits in " + square.getName());
+	        System.out.println(this.getName() + " receives a Carbon point reduction of: " + square.getInvestmentCarbonPointDeduction());
 	        System.out.println("Owner of square, " + owner.getName() + ", received " + investmentAmount + " Sustainium credits.");
 	    } else {
 	        System.out.println("Sorry, not enough credits, cannot invest.");
@@ -296,11 +296,11 @@ public class Player implements Actions {
 			if (target.credits.hasEnough(STEAL_CREDITS)) {//if owner enough credits to steal
 				this.earnSustainiumCredits(STEAL_CREDITS);
 				target.spendSustainiumCredits(STEAL_CREDITS);
-				System.out.println(this.name + " successfully stole " + STEAL_CREDITS 
+				System.out.println(this.getName() + " successfully stole " + STEAL_CREDITS 
 						+ " Sustainium credits from " + target.getName());
 			} else { //owner not enough credits to steal
 				System.out.println("Sorry " + target.getName() +" doesn't have that many Sustainium credits.");
-				System.out.println(this.name + " steals "+ target.getName() + "'s total balance of " 
+				System.out.println(this.getName() + " steals "+ target.getName() + "'s total balance of " 
 				+ target.getCredits() + " Sustainium credits.");
 			}
 			
@@ -309,7 +309,7 @@ public class Player implements Actions {
 			//int tax = square.getLandingCost();
 			
 			System.out.println("You rolled " + rollTotal + ". Steal unsuccessful.");
-			System.out.println(this.name + " must pay " + target.getName() + " a penalty of " + STEAL_PENALTY
+			System.out.println(this.getName() + " must pay " + target.getName() + " a penalty of " + STEAL_PENALTY
 					 + " Sustainium Credits.");
 			
 			if (this.credits.hasEnough(STEAL_PENALTY)) {
@@ -338,11 +338,11 @@ public class Player implements Actions {
 	 * look at it again later :)
 	 */
 	public void cannotPay(Player owner, Resource resource, int amount) {
-		System.out.println(this.name + " doesn't have enough credits to pay!");
+		System.out.println(this.getName() + " doesn't have enough credits to pay!");
 		System.out.println("Punishment is toll of " + amount + " " + resource.getClass().getSimpleName()); 
 		this.increaseCarbonPoints(amount);
 		owner.decreaseCarbonPoints(amount);
-		System.out.println(this.name + "took on " + amount + " " + resource.getClass().getSimpleName() +
+		System.out.println(this.getName() + "took on " + amount + " " + resource.getClass().getSimpleName() +
 				" from " + owner.getName() + " for not paying up!");
 	}
 	

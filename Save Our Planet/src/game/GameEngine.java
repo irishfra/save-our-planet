@@ -309,7 +309,7 @@ public class GameEngine {
 	    System.out.println("1. Rocket " + ROCKET);
 	    System.out.println("2. Alien " + ALIEN);
 	    System.out.println("3. Spaceship " + SPACESHIP);
-	    System.out.println("4. Planet " + COMET);
+	    System.out.println("4. Comet " + COMET);
 
 	    int iconChoice = Integer.parseInt(sc.nextLine());
 	    
