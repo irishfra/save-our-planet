@@ -17,6 +17,44 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @author josh runs game
  */
 public class GameEngine {
+	
+	/**
+	 * constant for player font colour pink
+	 */
+	public static final String PINK = "\u001B[38;5;213m"; 
+	/**
+	 * constant for player font colour yellow
+	 */
+	public static final String YELLOW = "\u001B[33m";
+	/**
+	 * constant for player font colour orange
+	 */
+	public static final String ORANGE = "\u001B[38;5;214m";
+	/**
+	 * constant for player font colour green
+	 */
+	public static final String GREEN = "\u001B[32m";
+	/**
+	 * constant for player font colour reset to white
+	 */
+	public static final String RESET = "\u001B[0m";
+	
+	/**
+	 * constant for rocket icon
+	 */
+	public static final String ROCKET = "\uD83D\uDE80";
+	/**
+	 * constant for alien icon
+	 */
+	public static final String ALIEN = "\uD83D\uDC7D";
+	/**
+	 * constant for spaceship icon
+	 */
+	public static final String SPACESHIP = "\uD83D\uDE80";
+	/**
+	 * constant for planet icon
+	 */
+	public static final String COMET = "\u2604\uFE0F";
 
 	/**
 	 * 
@@ -134,6 +172,95 @@ public class GameEngine {
 			}
 		}
 		return name;
+	}
+	
+	/**
+	 * shows player options for font colour 
+	 * @param player
+	 */
+	public static String choosePlayerFontColour(Player player) {
+		
+		System.out.println("Please choose font colour for " + player.getName()+ ":");
+		System.out.println("1. Pink");
+	    System.out.println("2. Yellow");
+	    System.out.println("3. Orange");
+	    System.out.println("4. Green");
+
+	    int colourChoice = Integer.parseInt(sc.nextLine());
+	    
+	    String colourCode = "";
+	    String colourName = "";
+
+	    // Assign color based on choice
+	    switch (colourChoice) {
+	        case 1:
+	        	colourCode = PINK;
+	        	colourName = "Pink";
+	            break;
+	        case 2:
+	            colourCode = YELLOW;
+	            colourName = "Yellow";
+	            break;
+	        case 3:
+	            colourCode = ORANGE;
+	            colourName = "Orange";
+	            break;
+	        case 4:
+	            colourCode = GREEN;
+	            colourName = "Green";
+	            break;
+	        default:
+	        	System.out.println("Invalid choice, please try again.");
+                break;
+	    }
+	    
+	    player.setFontColour(colourCode);
+	    System.out.println("You've selected " + colourCode + colourName + RESET + " !");
+	    
+	    return colourCode;
+	
+	}
+	
+	/**
+	 * shows player options for icon
+	 * @param player
+	 */
+	public static String choosePlayerIcon(Player player) {
+		
+		System.out.println("Please select Unicode icon for " + player.getName() + ":");
+	    System.out.println("1. Rocket " + ROCKET);
+	    System.out.println("2. Alien " + ALIEN);
+	    System.out.println("3. Spaceship " + SPACESHIP);
+	    System.out.println("4. Comet " + COMET);
+
+	    int iconChoice = Integer.parseInt(sc.nextLine());
+	    
+	    String iconCode = "";
+
+	    // Assign icon based on choice
+	    switch (iconChoice) {
+	        case 1:
+	        	iconCode = ROCKET;
+	            break;
+	        case 2:
+	        	iconCode = ALIEN;
+	            break;
+	        case 3:
+	        	iconCode = SPACESHIP;
+	            break;
+	        case 4:
+	        	iconCode = COMET;
+	            break;
+	        default:
+	        	iconCode = "";
+	            break;
+	    }
+
+	    player.setIcon(iconCode);
+	    System.out.println("Let's play " + player.getName() + "!");
+	    
+		return iconCode;
+		
 	}
 
 	/**
