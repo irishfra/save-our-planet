@@ -4,13 +4,13 @@
 package game;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 
 /**
@@ -59,7 +59,7 @@ public class GameEngine {
 				player.takeTurn(board, dice);
 
 				boolean turnOver = false;
-				Set<Integer> availableActions = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5, 6, 7));
+				// Set<Integer> availableActions = new HashSet<>(Arrays.asList(1, 2, 3, 4, 5, 6, 7));
 				// Player starts with all actions
 
 				// print tax they need to pay if necessary
@@ -267,6 +267,16 @@ public class GameEngine {
 //		System.out.println("0. Quit");
 //	}
 	
+	// Create a class to hold the flags for the turn
+	/**
+	 * 
+	 */
+	class TurnFlags {
+	    boolean canInvestInDevelopment = true;
+	    boolean canAttemptSteal = true;
+	}
+
+	
 	/**
 	 * 
 	 * @param player
@@ -277,6 +287,9 @@ public class GameEngine {
 	    Map<Integer, String> descriptions = new HashMap<>();
 	    int optionNumber = 1;
 
+	 // Boolean flag to check if steal or invest options are available
+	    AtomicBoolean canStealOrInvest = new AtomicBoolean(true);
+	    
 	    // Dynamically add context-based actions:
 	    if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
 	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare));
@@ -291,19 +304,28 @@ public class GameEngine {
 	        descriptions.put(optionNumber++, "Develop Area");
 	    }
 
-	    if (currentSquare instanceof DevelopableSquare developableSquare
-	            && developableSquare.isOwned()
-	            && !developableSquare.isOwnedBy(player)
-	            && developableSquare.getDevelopmentLevel() > 0) {
-	        actionMap.put(optionNumber, () -> player.investInDevelopment(developableSquare));
-	        descriptions.put(optionNumber++, "Invest in Development");
-	    }
+	    // Only show Invest in Development or Steal if both options are available
+	    if (canStealOrInvest.get()) {
+	        if (currentSquare instanceof DevelopableSquare developableSquare
+	                && developableSquare.isOwned()
+	                && !developableSquare.isOwnedBy(player)
+	                && developableSquare.getDevelopmentLevel() > 0) {
+	            actionMap.put(optionNumber, () -> {
+	                player.investInDevelopment(developableSquare);
+	                canStealOrInvest.set(false);  // Disable both actions after one is selected
+	            });
+	            descriptions.put(optionNumber++, "Invest in Development");
+	        }
 
-	    if (currentSquare instanceof OwnableSquare ownableSquare
-	            && ownableSquare.isOwned()
-	            && !ownableSquare.isOwnedBy(player)) {
-	        actionMap.put(optionNumber, () -> player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice));
-	        descriptions.put(optionNumber++, "Attempt Steal");
+	        if (currentSquare instanceof OwnableSquare ownableSquare
+	                && ownableSquare.isOwned()
+	                && !ownableSquare.isOwnedBy(player)) {
+	            actionMap.put(optionNumber, () -> {
+	                player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
+	                canStealOrInvest.set(false);  // Disable both actions after one is selected
+	            });
+	            descriptions.put(optionNumber++, "Attempt Steal");
+	        }
 	    }
 
 	    // Add always-available actions:

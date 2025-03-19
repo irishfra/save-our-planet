@@ -56,16 +56,17 @@ public abstract class OwnableSquare extends Square {
 	public int getCostToBuy() {
 		return costToBuy;
 	}
- 
+
 	/**
 	 * @param costToBuy the costToBuy to set
 	 */
 	public void setCostToBuy(int costToBuy) {
 		this.costToBuy = costToBuy;
 	}
-	
+
 	/**
 	 * Validates whether the specified Player is the owner of a given square or not.
+	 * 
 	 * @param player
 	 * @return
 	 */
@@ -74,12 +75,12 @@ public abstract class OwnableSquare extends Square {
 	}
 
 	/**
-	 * Handles the message displayed to tell the Players whether this Square is owned,
-	 * and if already owned by someone else, automatically forces the Player to pay tax
-	 * or fine them for not being able to pay.
+	 * Handles the message displayed to tell the Players whether this Square is
+	 * owned, and if already owned by someone else, automatically forces the Player
+	 * to pay tax or fine them for not being able to pay.
 	 */
 	public abstract void onLanding(Player player, Board board);
-	
+
 	/**
 	 * 
 	 * @return
@@ -87,4 +88,4 @@ public abstract class OwnableSquare extends Square {
 	public int getLandingCost() {
 		return (int) (this.getCostToBuy() * LANDING_COST_MULTIPLIER);
 	}
-	}
+}

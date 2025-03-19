@@ -267,15 +267,15 @@ public class Player implements Actions { //shannon testing
 			
 		} else { //steal unsuccessful
 			// extracting the normal tax to be paid for that square as a fine
-			int tax = square.getLandingCost();
+			//int tax = square.getLandingCost();
 			
 			System.out.println("You rolled " + rollTotal + ". Steal unsuccessful.");
 			System.out.println(this.name + " must pay " + target.getName() + " a penalty of " + STEAL_PENALTY
-					+ " Sustanium credits, as well as the normal tax of " + tax + " Sustainium Credits.");
+					 + " Sustainium Credits.");
 			
-			if (this.credits.hasEnough(STEAL_PENALTY + tax)) {
-				this.spendSustainiumCredits(STEAL_PENALTY + tax);
-				target.earnSustainiumCredits(STEAL_PENALTY + tax);
+			if (this.credits.hasEnough(STEAL_PENALTY)) {
+				this.spendSustainiumCredits(STEAL_PENALTY);
+				target.earnSustainiumCredits(STEAL_PENALTY);
 				System.out.println("Payment of penalty complete.");
 			} else {
 			this.cannotPay(target, carbonPoints, CANNOT_PAY_TOLL);
