@@ -78,7 +78,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public DevelopableSquare(SquareName name, int costToBuy) {
 		super(name, costToBuy);
-		this.developmentLevel = 1; // default to start with
+		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
 	}
 	
     public String getDevelopmentName() {

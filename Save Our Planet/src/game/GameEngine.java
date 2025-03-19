@@ -44,8 +44,7 @@ public class GameEngine {
 
 		establishTurnOrder();
 
-		board.setUpBoard();
-
+		
 		do {
 
 			for (Player player : players) {
