@@ -29,7 +29,7 @@ public class VolcanicMoon extends DevelopableSquare {
 	 */
 	@Override
 	public void onLanding(Player player, Board board) {
-	    System.out.println(player.getName() + " landed on " + this.getName().getOnLandingMessage());
+	    System.out.println(player.getDisplayName() + " landed on " + this.getName().getOnLandingMessage());
 
 	    // If square is unowned
 	    if (!isOwned()) {
@@ -40,7 +40,7 @@ public class VolcanicMoon extends DevelopableSquare {
 
 	    // If square is owned by another player
 	    if (!isOwnedBy(player)) {
-	        System.out.println("This square is owned by " + getOwner().getName());
+	        System.out.println("This square is owned by " + getOwner().getDisplayName());
 	        
 	        if (this.getDevelopmentLevel() == BASE_DEVELOPMENT_LEVEL) {
 	            int tax = getLandingCost();
@@ -50,7 +50,7 @@ public class VolcanicMoon extends DevelopableSquare {
 	            // board.promptLandingDecision(player, this); // Move user choices elsewhere
 	        }
 	    } else {
-	        System.out.println(player.getName() + " owns this square.");
+	        System.out.println(player.getDisplayName() + " owns this square.");
 	    }
 	}
 
