@@ -17,44 +17,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @author josh runs game
  */
 public class GameEngine {
-	
-	/**
-	 * constant for player font colour pink
-	 */
-	public static final String PINK = "\u001B[38;5;213m"; 
-	/**
-	 * constant for player font colour yellow
-	 */
-	public static final String YELLOW = "\u001B[33m";
-	/**
-	 * constant for player font colour orange
-	 */
-	public static final String ORANGE = "\u001B[38;5;214m";
-	/**
-	 * constant for player font colour green
-	 */
-	public static final String GREEN = "\u001B[32m";
-	/**
-	 * constant for player font colour reset to white
-	 */
-	public static final String RESET = "\u001B[0m";
-	
-	/**
-	 * constant for rocket icon
-	 */
-	public static final String ROCKET = "\uD83D\uDE80";
-	/**
-	 * constant for alien icon
-	 */
-	public static final String ALIEN = "\uD83D\uDC7D";
-	/**
-	 * constant for spaceship icon
-	 */
-	public static final String SPACESHIP = "\uD83D\uDE80";
-	/**
-	 * constant for planet icon
-	 */
-	public static final String COMET = "\u2604\uFE0F";
 
 	/**
 	 * 
@@ -69,7 +31,6 @@ public class GameEngine {
 
 	public static ArrayList<Player> players = new ArrayList<Player>();
 	public static Dice dice = new Dice();
-	public static Player player;
 	public static Board board = new Board();
 	public static Scanner sc = new Scanner(System.in);
 
@@ -78,7 +39,7 @@ public class GameEngine {
 	 */
 	public static void main(String[] args) {
 
-		System.out.println("Welcome to the game!");
+		System.out.println("Welcome to Save Our Planet!");
 
 		setNumberOfPlayersAndNames();
 
@@ -94,7 +55,7 @@ public class GameEngine {
 					System.out.println("You're out of turns!");
 					break;
 				}
-				System.out.println("It is " + player.getName() + "'s turn!");
+				System.out.println("It is " + player.getDisplayName() + "'s turn!");
 
 				displayBoardMap(board, players);
 
@@ -137,8 +98,11 @@ public class GameEngine {
 			} else {
 				for (int i = 0; i < playerInput; i++) {
 					String playerName = validatePlayerName(i + 1);
-					players.add(new Player(playerName));
-					System.out.println("Welcome, " + playerName + "!");
+					Player player = new Player(playerName);
+					player.choosePlayerFontColour();
+					player.choosePlayerIcon();
+					players.add(player);
+					System.out.println("Welcome, " + player.getDisplayName() + "!");
 				}
 				validInput = true;
 			}
@@ -147,7 +111,7 @@ public class GameEngine {
 		System.out.println("Number of players: " + players.size());
 		int playerTally = 1;
 		for (Player player : players) {
-			System.out.println("Player " + playerTally + " name: " + player.getName());
+			System.out.println("Player " + playerTally + " name: " + player.getDisplayName());
 			playerTally++;
 		}
 	}
@@ -174,94 +138,6 @@ public class GameEngine {
 		return name;
 	}
 	
-	/**
-	 * shows player options for font colour 
-	 * @param player
-	 */
-	public static String choosePlayerFontColour(Player player) {
-		
-		System.out.println("Please choose font colour for " + player.getName()+ ":");
-		System.out.println("1. Pink");
-	    System.out.println("2. Yellow");
-	    System.out.println("3. Orange");
-	    System.out.println("4. Green");
-
-	    int colourChoice = Integer.parseInt(sc.nextLine());
-	    
-	    String colourCode = "";
-	    String colourName = "";
-
-	    // Assign color based on choice
-	    switch (colourChoice) {
-	        case 1:
-	        	colourCode = PINK;
-	        	colourName = "Pink";
-	            break;
-	        case 2:
-	            colourCode = YELLOW;
-	            colourName = "Yellow";
-	            break;
-	        case 3:
-	            colourCode = ORANGE;
-	            colourName = "Orange";
-	            break;
-	        case 4:
-	            colourCode = GREEN;
-	            colourName = "Green";
-	            break;
-	        default:
-	        	System.out.println("Invalid choice, please try again.");
-                break;
-	    }
-	    
-	    player.setFontColour(colourCode);
-	    System.out.println("You've selected " + colourCode + colourName + RESET + " !");
-	    
-	    return colourCode;
-	
-	}
-	
-	/**
-	 * shows player options for icon
-	 * @param player
-	 */
-	public static String choosePlayerIcon(Player player) {
-		
-		System.out.println("Please select Unicode icon for " + player.getName() + ":");
-	    System.out.println("1. Rocket " + ROCKET);
-	    System.out.println("2. Alien " + ALIEN);
-	    System.out.println("3. Spaceship " + SPACESHIP);
-	    System.out.println("4. Comet " + COMET);
-
-	    int iconChoice = Integer.parseInt(sc.nextLine());
-	    
-	    String iconCode = "";
-
-	    // Assign icon based on choice
-	    switch (iconChoice) {
-	        case 1:
-	        	iconCode = ROCKET;
-	            break;
-	        case 2:
-	        	iconCode = ALIEN;
-	            break;
-	        case 3:
-	        	iconCode = SPACESHIP;
-	            break;
-	        case 4:
-	        	iconCode = COMET;
-	            break;
-	        default:
-	        	iconCode = "";
-	            break;
-	    }
-
-	    player.setIcon(iconCode);
-	    System.out.println("Let's play " + player.getName() + "!");
-	    
-		return iconCode;
-		
-	}
 
 	/**
 	 * 
@@ -288,12 +164,7 @@ public class GameEngine {
 		System.out.println("Turn order is now: ");
 		Collections.sort(players, new CompareValuesForTurnOrder());
 		for (Player player : players) {
-			System.out.println(player.getName());
-
-		}
-		// resetting each player back to 0
-		for (Player player : players) {
-			player.setPosition(1);
+			System.out.println(player.getDisplayName());
 		}
 	}
 
@@ -497,13 +368,52 @@ public class GameEngine {
 	public static void displayBoardMap(Board board, List<Player> players) {
 		for (int pos = 1; pos <= Board.TOTAL_SQUARES; pos++) {
 			Square sq = board.getSquare(pos);
-			String ownerName = (sq instanceof OwnableSquare ownable) && ownable.isOwned() ? ownable.getOwner().getName()
-					: "Unowned";
-			String devLevel = (sq instanceof DevelopableSquare devSq) ? "Dev Level: " + devSq.getDevelopmentLevel()
-					: "";
-			System.out.println(
-					"Square " + pos + ": " + sq.getName().getName() + " | Owner: " + ownerName + " " + devLevel);
+
+			// Start by building the output line with the square name:
+			StringBuilder line = new StringBuilder();
+			line.append(pos).append(". ").append(sq.getName().getName());
+
+			// If it's an OwnableSquare, display ownership
+			if (sq instanceof OwnableSquare ownable) {
+				String ownerName = ownable.isOwned() ? ownable.getOwner().getDisplayName() : "Unowned";
+				line.append(" | ").append(ownerName);
+			}
+
+			// If it's a DevelopableSquare, display dev level
+			if (sq instanceof DevelopableSquare devSq) {
+				if(devSq.getDevelopmentLevel() == DevelopableSquare.BASE_DEVELOPMENT_LEVEL) {
+					line.append("");
+				} else {
+					line.append(" | Dev Level: ").append(devSq.getDevelopmentLevel());
+				}
+			}
+
+			System.out.println(line.toString());
 		}
+	}
+	
+	/**
+	 * 
+	 * @param message
+	 * @param min
+	 * @param max
+	 * @param sc
+	 * @return
+	 */
+	public static int promptForValidInt(String message, int min, int max, Scanner sc) {
+	    while (true) {
+	        System.out.println(message);
+	        try {
+	            int input = Integer.parseInt(sc.nextLine());
+	            if (input >= min && input <= max) {
+	                return input;
+	            } else {
+	                System.out.println("Please enter a number between " + min + " and " + max + ".");
+	            }
+	        } catch (NumberFormatException e) {
+	            System.out.println("Invalid input. Please enter a number.");
+	        }
+	    }
 	}
 
 }
