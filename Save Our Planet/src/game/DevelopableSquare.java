@@ -132,7 +132,6 @@ public abstract class DevelopableSquare extends OwnableSquare {
                     player.spendSustainiumCredits(this.getDevelopmentCost());
                     this.developmentLevel++;
                     player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-
                     String newName = getDevelopmentName(developmentLevel); // Get next level name
 
                     System.out.println(player.getName() + " developed " + this.getName().getFormattedName() + " from Level " +
