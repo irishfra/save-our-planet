@@ -3,6 +3,8 @@
  */
 package game;
 
+import java.util.Scanner;
+
 /**
  * 
  */
@@ -88,4 +90,77 @@ public abstract class OwnableSquare extends Square {
 	public int getLandingCost() {
 		return (int) (this.getCostToBuy() * LANDING_COST_MULTIPLIER);
 	}
+
+/**
+ * Method to be called when a Player wants to sell their square to another Player.
+ * Both Players must agree on the sale, and the buyer must have enough credits to complete it.
+ * 
+ * @param square - The square being sold.
+ * @param buyer  - The Player attempting to buy the square.
+ */
+public void resell(OwnableSquare square, Player buyer) {
+
+    // Get cost of square
+    int squareValue = square.getDevelopmentLevelCost();
+
+    // Get current owner
+    Player currentOwner = square.getOwner();
+
+    boolean validOption = false;
+
+    // Try-with-resources for automatic closing of Scanner
+    try (Scanner scanner = new Scanner(System.in)) {
+        do {
+            System.out.printf("The cost of this square, %s, is %d Sustainium credits.%n", square.getName(), squareValue);
+
+            // Get buyer's decision
+            System.out.printf("%s, would you still like to buy this square?%nEnter \"yes\" or \"no\" then press enter: ", buyer.getName());
+            String buyerDecision = scanner.nextLine().trim().toLowerCase();
+
+            // Get seller's decision
+            System.out.printf("%s, would you still like to sell this square?%nEnter \"yes\" or \"no\" then press enter: ", currentOwner.getName());
+            String sellerDecision = scanner.nextLine().trim().toLowerCase();
+
+            // Process decisions
+            if (buyerDecision.equals("yes") && sellerDecision.equals("yes")) {
+				
+                if (buyer.getCredits().hasEnough(squareValue)) {
+                    System.out.println("Sale going ahead...");
+
+                    // Payment
+                    buyer.spendSustainiumCredits(squareValue);
+                    currentOwner.earnSustainiumCredits(squareValue);
+
+                    // Change ownership
+                    square.setOwner(buyer);
+
+                    System.out.printf("Sale complete. %s now owns %s.%n", buyer.getName(), square.getName());
+
+                } else {
+                    System.out.printf("Sorry, %s does not have enough credits. Cannot buy.%n", buyer.getName());
+                }
+                validOption = true;
+
+            } else if (buyerDecision.equals("no") && sellerDecision.equals("yes")) {
+                System.out.printf("Sorry, %s has changed their mind and no longer wants to buy.%n", buyer.getName());
+                validOption = true;
+
+            } else if (buyerDecision.equals("yes") && sellerDecision.equals("no")) {
+                System.out.printf("Sorry, %s has changed their mind and no longer wants to sell.%n", currentOwner.getName());
+                validOption = true;
+
+            } else if (buyerDecision.equals("no") && sellerDecision.equals("no")) {
+                System.out.println("Looks like you both changed your minds. No sale.");
+                validOption = true;
+
+            } else {
+                System.out.println("Invalid options. Please choose \"yes\" or \"no\".");
+            }
+
+        } while (!validOption);
+    }
+}
+
+
+
 }
