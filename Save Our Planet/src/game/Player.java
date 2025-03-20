@@ -389,7 +389,7 @@ public class Player implements Actions {
 			}
 
 			System.out.println(this.getDisplayName() + " must also pay a Carbon points tax for reckless resource syphoning.");
-			System.out.println(this.getDisplayName + " gains " + STEAL_CARBON_TAX + " Carbon points.");
+			System.out.println(this.getDisplayName() + " gains " + STEAL_CARBON_TAX + " Carbon points.");
 			this.increaseCarbonPoints(STEAL_CARBON_TAX);
 		}
 	}
