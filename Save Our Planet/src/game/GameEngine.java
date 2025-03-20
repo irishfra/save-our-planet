@@ -79,7 +79,7 @@ public class GameEngine {
 		if (turnCounter >= totalTurns) {
 			System.out.println("You're out of turns!");
 		}
-		quitGame();
+		quitGame(null);
 	}
 
 	/**
@@ -257,8 +257,7 @@ public class GameEngine {
 	    actionMap.put(optionNumber, () -> {
 	        String userChoice = promptYesNo("Are you sure you want to quit?");
 	        if (userChoice.equals("yes")) {
-	            System.out.println("A player has chosen to quit the game. Ending the game for all players.");
-	            quitGame();
+	            quitGame(player);
 	        } else {
 	            System.out.println("Quit canceled. Returning to game.");
 	           // showDynamicMenu(player, currentSquare); // Re-show menu
@@ -298,9 +297,30 @@ public class GameEngine {
 	/**
 	 * 
 	 */
-	public static void quitGame() {
-		System.out.println("A player has chosen to quit the game. Ending the game for all players.");
+	public static void quitGame(Player quitter) {
+		
+		// If quittingPlayer is not null, remove them from the game
+	    if (quitter != null) {
+	        System.out.println(quitter.getDisplayName() + " has chosen to quit the game ending the game for all players.");
+	        players.remove(quitter);
+	    }
+
+	    // If no players are left, end the game immediately
+	    if (players.isEmpty()) {
+	        System.out.println("All players have quit. No winner.");
+	        System.exit(0);
+	    }
+		
+		System.out.println("Game is over! Final scores and winner: ");
+		
+		Collections.sort(players, new CompareForDeterminingWinner());
+		
+		Player winner = players.get(0);
+			
+		AsciiDisplay.displayWinner(winner);
+		
 		System.exit(0); // Immediately stops execution
+		
 	}
 
 	// need to implement file reader for reading in of rules
