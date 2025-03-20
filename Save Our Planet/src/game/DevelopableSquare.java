@@ -81,6 +81,11 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		if (devNames == null || devNames.isEmpty()) {
 			return ""; // no development name; nothing returned
 		}
+		
+	    if (developmentLevel <= 0 || developmentLevel > devNames.size()) {
+	        return "Unknown Development Level";
+	    }
+	    
 		return developmentLevel == BASE_DEVELOPMENT_LEVEL ? UNDEVELOPED_SQUARE_NAME
 				: this.getName().getDevelopmentNames().get(developmentLevel - 1);
 	}
