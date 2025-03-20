@@ -17,7 +17,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	/**
 	 * All areas start at a base development level of 0.
 	 */
-	protected static final int BASE_DEVELOPMENT_LEVEL = 1;
+	protected static final int BASE_DEVELOPMENT_LEVEL = 0;
 
 	/**
 	 * The maximum specified development level that all areas can reach is 4.
@@ -73,7 +73,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public DevelopableSquare(SquareName name, int costToBuy) {
 		super(name, costToBuy);
-		this.developmentLevel = 1; // default to start with
+		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
 	}
 
 	public String getDevelopmentName() {
@@ -82,11 +82,9 @@ public abstract class DevelopableSquare extends OwnableSquare {
 			return ""; // no development name; nothing returned
 		}
 		return developmentLevel == BASE_DEVELOPMENT_LEVEL ? UNDEVELOPED_SQUARE_NAME
-				: this.getName().getDevelopmentNames().get(developmentLevel);
+				: this.getName().getDevelopmentNames().get(developmentLevel - 1);
 	}
 	
-	
-
 	public int getDevelopmentCost() {
 		if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL)
 			return -1; // No further development
@@ -95,13 +93,6 @@ public abstract class DevelopableSquare extends OwnableSquare {
 
 	public void setDevelopmentNames(String... names) {
 		this.developmentNames = List.of(names);
-	}
-
-	public String getDevelopmentName(int level) {
-		if (level >= 0 && level < developmentNames.size()) {
-			return developmentNames.get(level);
-		}
-		return "Unknown Development";
 	}
 
 	public void printDevelopmentInfo() {
@@ -122,12 +113,12 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		} else {
 			if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
 				if (player.getCredits() >= this.getDevelopmentCost()) {
-					String prevName = getDevelopmentName(developmentLevel);
+					String prevName = getDevelopmentName();
 
 					player.spendSustainiumCredits(this.getDevelopmentCost());
 					this.developmentLevel++;
 					player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-					String newName = getDevelopmentName(developmentLevel); // Get next level name
+					String newName = getDevelopmentName(); // Get next level name
 
 					System.out.println(player.getDisplayName() + " developed " + this.getName().getFormattedName()
 							+ " from Level " + (developmentLevel - 1) + " (" + prevName + ") to Level "

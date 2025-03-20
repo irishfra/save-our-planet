@@ -415,7 +415,7 @@ public class Player implements Actions {
 		message.append("1. Pink\n");
 		message.append("2. Yellow\n");
 		message.append("3. Orange\n");
-		message.append("4. Green\n");
+		message.append("4. Green");
 
 		int choice = GameEngine.promptForValidInt(message.toString(), 1, 4, GameEngine.sc);
 
@@ -450,7 +450,7 @@ public class Player implements Actions {
 		message.append("1. Rocket " + PlayerIcon.ROCKET.getIconCode() + "\n");
 		message.append("2. Alien " + PlayerIcon.ALIEN.getIconCode() + "\n");
 		message.append("3. Star " + PlayerIcon.STAR.getIconCode() + "\n");
-		message.append("4. Comet " + PlayerIcon.COMET.getIconCode() + "\n");
+		message.append("4. Comet " + PlayerIcon.COMET.getIconCode());
 
 		int choice = GameEngine.promptForValidInt(message.toString(), 1, 4, GameEngine.sc);
 
