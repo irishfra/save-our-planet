@@ -38,6 +38,11 @@ public class Player implements Actions {
 	public static final int STEAL_CARBON_TAX = 50;
 
 	/**
+	 * Percentage of Player's total squares' value to reduce Carbon points by.
+	 */
+	public static final double START_PERCENTAGE_CP_DEDUCTION = 0.05; //NEEDS ADJUSTED
+
+	/**
 	 * Default Square position at which all Players begin the game.
 	 */
 	public static final int STARTING_POSITION = 1;
@@ -525,6 +530,32 @@ public class Player implements Actions {
 	    if (!hasOwnedSquares) {
 	        System.out.println("None");
 	    }
+	}
+
+	/**
+	 * Giving a Player a Carbon point reduction when they pass Start Square.
+	 * Value is calculated as a percentage of the total value of all their owned fields.
+	 */
+	public void passStartCarbonPointsReduction() {
+		// Variable to hold total value of all owned squares
+		double totalValue = 0;
+		
+		//Checking each square on board to see which ones Player owns.
+		for (Square square : board.getSquares()) {
+			if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(this)) {
+				// Add the square's total development value
+				totalValue += ownableSquare.getTotalDevelopmentValue(); //previously named getDevelopmentLevelCost()
+			}
+		}
+	
+		// Calculate carbon points reduction as a percentage of the total value
+		int carbonPointsReduction = (int)(totalValue * START_PERCENTAGE_CP_DEDUCTION);
+		// Update the player's carbon points
+		this.decreaseCarbonPoints(carbonPointsReduction);
+	
+		// Notify the player
+		System.out.println(this.getDisplayName() + ", your carbon points have been reduced by " 
+			+ carbonPointsReduction + " points :) \nNew balance: " + this.carbonPoints + " Carbon points.");
 	}
 	
 }

@@ -153,6 +153,8 @@ public class Board {
 	 */
 	public void passStart(Player player) {
 		player.earnSustainiumCredits(StartSquare.PASSING_START_REWARD);
+		//Do we need a MESSAGE here for "hey you passed go & got these credits"??
+		player.passStartCarbonPointsReduction(); //carbon points reduction on passing go
 	}
 
 	/**
@@ -207,3 +209,4 @@ public class Board {
 	}
 
 }
+
