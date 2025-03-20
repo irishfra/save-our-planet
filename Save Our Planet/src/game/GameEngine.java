@@ -13,6 +13,7 @@ import java.util.Scanner;
 import java.util.Set;
 
 
+
 /**
  * @author josh runs game
  */
@@ -55,7 +56,7 @@ public class GameEngine {
 				// map of board and updates is displayed at the start of each turn
 				displayBoardMap(board, players);
 
-				System.out.println("It is " + player.getDisplayName() + "'s turn!");
+				System.out.println("\nIt is " + player.getDisplayName() + "'s turn!");
 
 				// takes a turn
 				player.takeTurn(board, dice);
@@ -243,6 +244,10 @@ public class GameEngine {
 		// Add always-available actions:
 		actionMap.put(optionNumber, GameEngine::openRulesMenu);
 		descriptions.put(optionNumber++, "Open Rules");
+		
+		// Add "Display All Players' Info" option:
+	    actionMap.put(optionNumber, () -> displayAllPlayersInfo(board));
+	    descriptions.put(optionNumber++, "Display All Players' Info");
 
 		// Add "End Turn" and "Quit Game" options:
 		actionMap.put(optionNumber, () -> System.out.println(player.getName() + " ended their turn."));
@@ -289,39 +294,48 @@ public class GameEngine {
 	 * 
 	 */
 	public static void openRulesMenu() {
+	    System.out.println("... Rules Menu ...");
+	    System.out.println("1. General Game Rules");
+	    System.out.println("2. Property & Development Rules");
+	    System.out.println("3. Trading Rules");
+	    System.out.println("4. Stealing Rules");
+	    System.out.println("0. Go Back to Main Menu");
 
-		boolean readingRules = true;
+	    int ruleChoice = Integer.parseInt(sc.nextLine());
 
-		while (readingRules) {
-			System.out.println("Rules Menu:");
-			System.out.println("1. General Game Rules");
-			System.out.println("2. Property & Development Rules");
-			System.out.println("3. Trading Rules");
-			System.out.println("4. Stealing Rules");
-			System.out.println("0. Go Back to Main Menu");
-
-			int ruleChoice = sc.nextInt();
-
-			switch (ruleChoice) {
-			case 1:
-				System.out.println("General Game Rules: [Insert Rules Here]");
-				break;
-			case 2:
-				System.out.println("Property & Development Rules: [Insert Rules Here]");
-				break;
-			case 3:
-				System.out.println("Trading Rules: [Insert Rules Here]");
-				break;
-			case 4:
-				System.out.println("Stealing Rules: [Insert Rules Here]");
-				break;
-			case 0:
-				readingRules = false;
-				break;
-			default:
-				System.out.println("Invalid selection, please try again.");
-			}
-		}
+	    switch (ruleChoice) {
+	        case 1:
+	            System.out.println(GameRules.GENERAL_RULES);
+	            break;
+	        case 2:
+	            System.out.println(GameRules.PROPERTY_RULES);
+	            break;
+	        case 3:
+	            System.out.println(GameRules.TRADING_RULES);
+	            break;
+	        case 4:
+	            System.out.println(GameRules.STEALING_RULES);
+	            break;
+	        case 0:
+	            break; // Go back to the main menu
+	        default:
+	            System.out.println("Invalid selection, please try again.");
+	    }
+	}
+	
+	/**
+	 * needed for displaying the players info to the menu from the player info displayed start of each turn
+	 * @param board
+	 */
+	public static void displayAllPlayersInfo(Board board) {
+	    System.out.println("\n=== All Players' Information ===");
+	    for (Player player : players) {
+	    	
+	        System.out.println("=== Player: " + player.getDisplayName() + " ==="); // Add player's name here
+	        player.displayPlayerInfo(board);
+	        
+	        System.out.println("-----------------------------"); // Separator between players
+	    }
 	}
 
 	/**

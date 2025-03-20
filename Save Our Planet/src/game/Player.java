@@ -256,21 +256,12 @@ public class Player implements Actions {
 	}
 
 	/**
-<<<<<<< HEAD
-	 * Method for when a Player lands on a square owned by someone else and must pay
-	 * tax to Owner. If they have enough Sustainium credits to pay tax, credits are
-	 * deducted from current Player and same amount added to Owner. If they do not
-	 * have enough Sustainium credits, a Carbon points toll is payed instead.
-	 * Current Player gains Carbon points and Owner's Carbon points are decreased
-	 * equivalently.
-=======
 	 * Method for when a Player lands on a square owned by someone else 
 	 * and must pay tax to Owner.
 	 * If they have enough Sustainium credits to pay tax, credits are deducted from current Player
 	 * and same amount added to Owner.
 	 * If they do not have enough Sustainium credits, a Carbon points toll is paid instead. Current
 	 * Player gains Carbon points and Owner's Carbon points are decreased equivalently.
->>>>>>> refs/remotes/origin/player
 	 * 
 	 * @param square - the Square that is landed on
 	 * @param amount - the calculated tax (handled in OwnableSquare) which is paid
@@ -482,6 +473,47 @@ public class Player implements Actions {
 
 		}
 
+	}
+	
+	
+	/**
+	 * Displays the current player's information, including their credits, carbon points, position,
+	 * and a list of owned squares with their development levels and names.
+	 * 
+	 * @param board
+	 */
+	public void displayPlayerInfo(Board board) {
+		// Display player's basic information
+	    System.out.println("--- Player Info ---");
+	    System.out.println("Credits: " + this.getCredits());
+	    System.out.println("Carbon Points: " + this.getCarbonPoints());
+	    System.out.println("Position: " + this.getPosition());
+
+	    // Display owned squares, their development levels, and development names
+	    System.out.println("Owned Squares:");
+	    boolean hasOwnedSquares = false;
+	    for (Square square : board.getSquares()) {
+	    	
+	    	// Check if the square is ownable and owned by the current player
+	        if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(this)) {
+	            String developmentLevel = "N/A";	// Default development level for non-developable squares
+	            String developmentName = "N/A";		// Default development name for non-developable squares
+	            
+	         // If the square is developable, retrieve its development level and name
+	            if (square instanceof DevelopableSquare developableSquare) {
+	                developmentLevel = String.valueOf(developableSquare.getDevelopmentLevel());
+	                developmentName = developableSquare.getDevelopmentName(); // Get development name
+	            }
+	            // Display the square's name, cost, development level, and development name
+	            System.out.println("- " + ownableSquare.getName().getName() + " (Cost: " + ownableSquare.getCostToBuy() + 
+	            		", Development Level: "+ developmentLevel + ", Development Name: " + developmentName + ")");
+	            hasOwnedSquares = true;
+	        }
+	    }
+	    // If the player owns no squares, display "None"
+	    if (!hasOwnedSquares) {
+	        System.out.println("None");
+	    }
 	}
 	
 }
