@@ -288,8 +288,8 @@ public class Player implements Actions {
 		if (this.credits.hasEnough(amount)) {
 			this.spendSustainiumCredits(amount);
 			owner.earnSustainiumCredits(amount);
-			System.out.println(this.getDisplayName() + " landed on " + square.getName().getName() + " owned by "
-					+ owner.getDisplayName() + " and paid " + amount + " credits in fees.");
+			System.out.println(this.getDisplayName() + " paid "
+					+ owner.getDisplayName() + amount + " Sustainium Credits in tax.");
 		} else {
 			cannotPayCredits(owner);
 		}

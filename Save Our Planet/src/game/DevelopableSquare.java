@@ -212,7 +212,32 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * 
 	 */
 	@Override
-	public abstract void onLanding(Player player, Board board);
+	public void onLanding(Player player, Board board) {
+		System.out.println(player.getDisplayName() + " landed on " + this.getName().getOnLandingMessage());
+
+		// If square is not owned
+		if (!isOwned()) {
+			System.out.println("This area is unowned and can be bought for " + this.getCostToBuy() + " credits.");
+			// board.promptBuySquare(player, this); // Move buy logic to GameBoard
+			return;
+		}
+
+		// If square is owned by another player, tax is automatically paid
+		if (!isOwnedBy(player)) {
+			System.out.println("This square is owned by " + getOwner().getDisplayName());
+
+			// if not undeveloped, the development level is printed
+			if (this.getDevelopmentLevel() != BASE_DEVELOPMENT_LEVEL) {
+				System.out.println("Development level: " + this.getDevelopmentLevel());
+			}
+			
+			// tax is ALWAYS paid first
+			player.payTax(this, this.getLandingCost());
+
+		} else { // the Player owns this square themselves
+			System.out.println("You own this square, " + player.getDisplayName() + ".");
+		}
+	}
 	
 	public abstract FieldType getFieldType(); // Each subclass defines its type
 

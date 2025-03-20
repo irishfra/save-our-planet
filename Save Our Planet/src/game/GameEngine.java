@@ -49,15 +49,13 @@ public class GameEngine {
 		establishTurnOrder();
 
 		do {
-
+				
 			for (Player player : players) {
-				if (turnCounter >= totalTurns) {
-					System.out.println("You're out of turns!");
-					break;
-				}
-				System.out.println("It is " + player.getDisplayName() + "'s turn!");
-
+				
+				// map of board and updates is displayed at the start of each turn
 				displayBoardMap(board, players);
+
+				System.out.println("It is " + player.getDisplayName() + "'s turn!");
 
 				// takes a turn
 				player.takeTurn(board, dice);
@@ -69,9 +67,16 @@ public class GameEngine {
 				}
 				player.resetTurn(); // Call this at the start of the player's turn
 				turnCounter++;
-				displayBoardMap(board, players);
+				
+				// displays board and updates at the start of each turn
+				//displayBoardMap(board, players);
 			}
 		} while (turnCounter <= totalTurns);
+		
+		// tells players if and when they run out of turns
+		if (turnCounter >= totalTurns) {
+			System.out.println("You're out of turns!");
+		}
 
 		System.out.println("Game is over! Final scores and winner: ");
 		Collections.sort(players, new CompareForDeterminingWinner());
@@ -154,7 +159,7 @@ public class GameEngine {
 			} while (rolledValues.contains(totalRoll)); // Keep rolling if value is already taken
 
 			rolledValues.add(totalRoll); // Store unique roll
-			player.setPosition(totalRoll);
+			// player.setPosition(totalRoll); was setting players to the position of their roll???
 
 			System.out.println("Player " + playerTally + " rolled " + totalRoll);
 			playerTally++;
@@ -355,11 +360,13 @@ public class GameEngine {
 //	
 
 	public static void displayBoardMap(Board board, List<Player> players) {
+		StringBuilder line = new StringBuilder();
+		line.append("----- Map of Board -----\n");
+		
 		for (int pos = 1; pos <= Board.TOTAL_SQUARES; pos++) {
 			Square sq = board.getSquare(pos);
 
 			// Start by building the output line with the square name:
-			StringBuilder line = new StringBuilder();
 			line.append(pos).append(". ").append(sq.getName().getName());
 
 			// If it's an OwnableSquare, display ownership
@@ -376,9 +383,10 @@ public class GameEngine {
 					line.append(" | Dev Level: ").append(devSq.getDevelopmentLevel());
 				}
 			}
-
-			System.out.println(line.toString());
+			line.append("\n");
 		}
+		line.append("-------------------------");
+		System.out.println(line.toString());
 	}
 	
 	/**
@@ -402,6 +410,41 @@ public class GameEngine {
 	        } catch (NumberFormatException e) {
 	            System.out.println("Invalid input. Please enter a number.");
 	        }
+	    }
+	}
+	
+	public static void tradeSquare(OwnableSquare square, Player seller, Player buyer) {
+	    int squareValue = (square instanceof DevelopableSquare devSquare) 
+	                        ? devSquare.getDevelopmentLevelCost() 
+	                        : square.getCostToBuy();
+
+	    System.out.printf("%nThe cost of %s is %d credits.%n", square.getName(), squareValue);
+
+	    String buyerDecision = promptYesNo(buyer.getDisplayName() + ", would you like to buy this square?");
+	    String sellerDecision = promptYesNo(seller.getDisplayName() + ", do you agree to sell this square?");
+
+	    if (buyerDecision.equals("yes") && sellerDecision.equals("yes")) {
+	        if (buyer.getCredits() >= squareValue) {
+	            buyer.spendSustainiumCredits(squareValue);
+	            seller.earnSustainiumCredits(squareValue);
+	            square.setOwner(buyer);
+	            System.out.printf("%nTrade complete! %s now owns %s.%n", buyer.getDisplayName(), square.getName());
+	        } else {
+	            System.out.println(buyer.getDisplayName() + " does not have enough credits.");
+	        }
+	    } else {
+	        System.out.println("Trade cancelled by one or both parties.");
+	    }
+	}
+
+	private static String promptYesNo(String message) {
+	    while (true) {
+	        System.out.println(message + " (yes/no): ");
+	        String input = sc.nextLine().trim().toLowerCase();
+	        if (input.equals("yes") || input.equals("no")) {
+	            return input;
+	        }
+	        System.out.println("Invalid input, please enter 'yes' or 'no'.");
 	    }
 	}
 
