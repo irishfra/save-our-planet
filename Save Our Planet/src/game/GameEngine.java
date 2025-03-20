@@ -371,7 +371,7 @@ public class GameEngine {
 
 			// If it's an OwnableSquare, display ownership
 			if (sq instanceof OwnableSquare ownable) {
-				String ownerName = ownable.isOwned() ? ownable.getOwner().getDisplayName() : "Unowned";
+				String ownerName = ownable.isOwned() ? ownable.getOwner().getDisplayName() : "UNOWNED";
 				line.append(" | ").append(ownerName);
 			}
 
@@ -413,7 +413,7 @@ public class GameEngine {
 	    }
 	}
 	
-	public static void tradeSquare(OwnableSquare square, Player seller, Player buyer) {
+	public static void resellSquare(OwnableSquare square, Player seller, Player buyer) {
 	    int squareValue = (square instanceof DevelopableSquare devSquare) 
 	                        ? devSquare.getDevelopmentLevelCost() 
 	                        : square.getCostToBuy();
