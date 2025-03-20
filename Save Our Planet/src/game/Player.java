@@ -33,6 +33,11 @@ public class Player implements Actions {
 	public static final int STEAL_PENALTY = 50;
 
 	/**
+	 * Amount of Carbon points a Player gains if Steal is unsuccessful.
+	 */
+	public static final int STEAL_CARBON_TAX = 50;
+
+	/**
 	 * Default Square position at which all Players begin the game.
 	 */
 	public static final int STARTING_POSITION = 1;
@@ -334,7 +339,7 @@ public class Player implements Actions {
 	 * If successful, credits are transferred. If Owner does not have enough credits
 	 * to be stolen, their total balance is stolen.
 	 * 
-	 * If Steal is unsuccessful, a penalty and tax are paid. If the current player
+	 * If Steal is unsuccessful, a Sustainium credits penalty and Carbon points tax are paid. If the current player
 	 * cannot afford the penalty, method is invoked to pay a Carbon points toll.
 
 	 * If Steal is unsuccessful, a penalty is paid. 
@@ -382,6 +387,10 @@ public class Player implements Actions {
 			} else {
 				this.cannotPayCredits(target);
 			}
+
+			System.out.println(this.getDisplayName() + " must also pay a Carbon points tax for reckless resource syphoning.");
+			System.out.println(this.getDisplayName + " gains " + STEAL_CARBON_TAX + " Carbon points.");
+			this.increaseCarbonPoints(STEAL_CARBON_TAX);
 		}
 	}
 
