@@ -52,6 +52,7 @@ public class GameEngine {
 		do {
 				
 			for (Player player : players) {
+				System.out.println(); // new line for spacing
 				
 				// map of board and updates is displayed at the start of each turn
 				displayBoardMap(board, players);

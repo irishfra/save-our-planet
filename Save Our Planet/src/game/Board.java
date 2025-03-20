@@ -55,51 +55,25 @@ public class Board {
 
 		// SQUARES 2, 3, 4 - PLANET AREAS
 		
-		Planet windPlanet = new Planet(SquareName.PLANET_1);
-		windPlanet.setDevelopmentNames("Basic Turbine", "Efficient Wind Turbine", "Wind Farm", "Cyclone Core Plant");
-		squares.add(windPlanet);
-		
-		Planet miningPlanet = new Planet(SquareName.PLANET_2);
-		miningPlanet.setDevelopmentNames("Small Lithium Mining Operation", "Improved Lithium Mining Facility", "Advanced Lithium Extraction", "Eco Core Extraction");
-		squares.add(miningPlanet);
-		
-		Planet hydroPlanet = new Planet(SquareName.PLANET_3);
-		hydroPlanet.setDevelopmentNames("Water Mill", "Hydro Plant", "Hydro Facility", "Ocean Force Generator");
-		squares.add(hydroPlanet);
+		squares.add(new Planet(SquareName.PLANET_1));
+		squares.add(new Planet(SquareName.PLANET_2));
+		squares.add(new Planet(SquareName.PLANET_3));
 
 		// SQUARES 5, 6 - SPACESHIP AREAS
-		Spaceship bioOrganic = new Spaceship(SquareName.SPACESHIP_1);
-		bioOrganic.setDevelopmentNames("Seed Nursery", "Cross-Species Genetics", "Bio-Harvest Hub", "Terra Bloom");
-		squares.add(bioOrganic);
-		
-		Spaceship fusionCore = new Spaceship(SquareName.SPACESHIP_2);
-		fusionCore.setDevelopmentNames("Plasma Flow Stabiliser", "Core Rebuild", "Stellar Fusion List", "Novacore Powerplant");
-		squares.add(fusionCore);
+		squares.add(new Spaceship(SquareName.SPACESHIP_1));
+		squares.add(new Spaceship(SquareName.SPACESHIP_2));
 
 		// SQUARE 7 - BLANK SQUARE
 		squares.add(new BlankSquare()); // name handled in class itself
 
 		// SQUARES 8, 9, 10 - SPACE STATION AREAS
-		SpaceStation researchInno = new SpaceStation(SquareName.SPACE_STATION_1);
-		researchInno.setDevelopmentNames("Green Nano-Tech Lab", "AI Climate Control Centre", "Quantum Resource Synthesiser", "Future Energy Nexus");
-		squares.add(researchInno);
-		
-		SpaceStation solar = new SpaceStation(SquareName.SPACE_STATION_2);
-		solar.setDevelopmentNames("Solar Panels", "Energy Storage Batteries", "Solar Flare Management System", "Solar Energy Command Hub");
-		squares.add(solar);
-		
-		SpaceStation eco = new SpaceStation(SquareName.SPACE_STATION_3);
-		eco.setDevelopmentNames("Hydroponic Farms", "Atmospheric Regulator", "Zero Waste Processing Lab", "Sustainable Ecosphere Complex");
-		squares.add(eco);
+		squares.add(new SpaceStation(SquareName.SPACE_STATION_1));
+		squares.add(new SpaceStation(SquareName.SPACE_STATION_2));
+		squares.add(new SpaceStation(SquareName.SPACE_STATION_3));
 
 		// SQUARES 11, 12 - VOLCANIC MOON AREAS
-		VolcanicMoon inferna = new VolcanicMoon(SquareName.VOLCANIC_MOON_1);
-		inferna.setDevelopmentNames("Pyrovolt Reactor", "Volcanic Engine", "Sulphur Vent Harvestor", "Molten Grid Array");
-		squares.add(inferna);
-		
-		VolcanicMoon magma = new VolcanicMoon(SquareName.VOLCANIC_MOON_2);
-		magma.setDevelopmentNames("Steam Vent Trap", "Deep Core Tap", "Lava Flow Generator", "Magma Core Matrix");
-		squares.add(magma);
+		squares.add(new VolcanicMoon(SquareName.VOLCANIC_MOON_1));
+		squares.add(new VolcanicMoon(SquareName.VOLCANIC_MOON_2));
 	}
 
 	/**

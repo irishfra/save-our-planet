@@ -23,12 +23,6 @@ public class VolcanicMoon extends DevelopableSquare {
 	public VolcanicMoon(SquareName name) {
 		super(name, VOLCANIC_MOON_COST);
 	}
-
-	@Override
-	public Map<Integer, String> getDevelopmentNames() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
     @Override
     public FieldType getFieldType() {

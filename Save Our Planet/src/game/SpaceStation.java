@@ -22,12 +22,6 @@ public class SpaceStation extends DevelopableSquare {
 	public SpaceStation(SquareName name) {
 		super(name, SPACE_STATION_COST);
 	}
-
-	@Override
-	public Map<Integer, String> getDevelopmentNames() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
     @Override
     public FieldType getFieldType() {

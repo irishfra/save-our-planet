@@ -498,14 +498,16 @@ public class Player implements Actions {
 	        if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(this)) {
 	            String developmentLevel = "N/A";	// Default development level for non-developable squares
 	            String developmentName = "N/A";		// Default development name for non-developable squares
+	            String currentValue = "N/A"; 		// Default value for an owned square
 	            
 	         // If the square is developable, retrieve its development level and name
 	            if (square instanceof DevelopableSquare developableSquare) {
 	                developmentLevel = String.valueOf(developableSquare.getDevelopmentLevel());
 	                developmentName = developableSquare.getDevelopmentName(); // Get development name
+	                currentValue = String.valueOf(developableSquare.getDevelopmentLevelCost()); // its total value
 	            }
 	            // Display the square's name, cost, development level, and development name
-	            System.out.println("- " + ownableSquare.getName().getName() + " (Cost: " + ownableSquare.getCostToBuy() + 
+	            System.out.println("- " + ownableSquare.getName().getName() + " (Value: " + currentValue + 
 	            		", Development Level: "+ developmentLevel + ", Development Name: " + developmentName + ")");
 	            hasOwnedSquares = true;
 	        }

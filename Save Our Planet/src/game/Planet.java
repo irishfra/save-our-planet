@@ -22,12 +22,6 @@ public class Planet extends DevelopableSquare {
 	public Planet(SquareName name) {
 		super(name, PLANET_COST);
 	}
-
-	@Override
-	public Map<Integer, String> getDevelopmentNames() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
     @Override
     public FieldType getFieldType() {

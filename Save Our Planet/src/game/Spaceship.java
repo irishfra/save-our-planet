@@ -23,12 +23,6 @@ public class Spaceship extends DevelopableSquare {
 	}
 
 	@Override
-	public Map<Integer, String> getDevelopmentNames() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public FieldType getFieldType() {
 		return FieldType.SPACESHIP;
 	}
