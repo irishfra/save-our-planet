@@ -311,12 +311,21 @@ public class GameEngine {
 	        System.exit(0);
 	    }
 		
-		System.out.println("Game is over! Final scores and winner: ");
+		System.out.println("GAME IS OVER!");
 		
+		// Sort players by their final scores
 		Collections.sort(players, new CompareForDeterminingWinner());
+
+		//Print out all player's final scores (only 1 line each so max 4 lines - I think it would be nice to see as a Player)
+		System.out.println("Final scores:");
+		System.out.println("---------------------------------------------------------");
+		for (Player player : players) {
+			System.out.println(player.getName() + " - Carbon Points: " + player.getCarbonPoints()
+				+ ", Sustainium Credits: " + player.getCredits() + "\n");
+		}
 		
+		// Ouput winner 
 		Player winner = players.get(0);
-			
 		AsciiDisplay.displayWinner(winner);
 		
 		System.exit(0); // Immediately stops execution

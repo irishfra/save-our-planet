@@ -181,8 +181,9 @@ public class Player implements Actions {
 
 		// Check if carbon points hit 0 (Player wins!)
 		if (carbonPoints.getBalance() == 0) {
+			System.out.println(this.getDisplayName() + " has reached 0 Carbon Points! 🎉");
 			// Trigger game-ending logic
-			GameEngine.endGameWhen0CarbonPointsReached(this);
+			GameEngine.quitGame(null);
 		}
 	}
 	
