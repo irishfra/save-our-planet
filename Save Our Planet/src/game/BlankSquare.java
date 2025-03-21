@@ -20,7 +20,7 @@ public class BlankSquare extends Square {
 	 */
 	@Override
 	public void onLanding(Player player, Board board) {
-	    System.out.println(player.getDisplayName() + " landed on " + this.getName().getOnLandingMessage());
+	    System.out.println(player.getDisplayName() + " landed on " + this.getName().getDefaultOnLandingMessage());
 	}
 
 }

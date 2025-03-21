@@ -93,6 +93,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel]);
 	}
 
+	
 	public void setDevelopmentNames(String... names) {
 		this.developmentNames = List.of(names);
 	}
@@ -215,8 +216,10 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	@Override
 	public void onLanding(Player player, Board board) {
-		System.out.println(player.getDisplayName() + " landed on " + this.getName().getOnLandingMessage());
-
+	    String landingMessage = this.getName().getOnLandingMessageForLevel(this.getDevelopmentLevel());
+	    System.out.println(player.getDisplayName() + " landed on " + this.getName().getFormattedName() + ".");
+	    System.out.println(landingMessage);
+	    
 		// If square is not owned
 		if (!isOwned()) {
 			System.out.println("This area is unowned and can be bought for " + this.getCostToBuy() + " credits.");

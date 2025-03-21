@@ -430,7 +430,7 @@ public class GameEngine {
 	
 	public static void resellSquare(OwnableSquare square, Player seller, Player buyer) {
 	    int squareValue = (square instanceof DevelopableSquare devSquare) 
-	                        ? devSquare.getDevelopmentLevelCost() 
+	                        ? devSquare.getTotalDevelopmentValue() 
 	                        : square.getCostToBuy();
 
 	    System.out.printf("%nThe cost of %s is %d credits.%n", square.getName(), squareValue);
