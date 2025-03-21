@@ -18,6 +18,14 @@ import java.util.Set;
  * @author josh runs game
  */
 public class GameEngine {
+	
+	/**
+	 * Typewriter effect to print selected text in the game with a delay such that
+	 * it is easy to follow.
+	 */
+	public static final TypewriterEffect typewriter = new TypewriterEffect();
+	
+	public static final int DEFAULT_TEXT_DELAY_SPEED = 20;
 
 	/**
 	 * 
@@ -40,7 +48,7 @@ public class GameEngine {
 	 */
 	public static void main(String[] args) {
 
-		System.out.println("Welcome to Save Our Planet!");
+		typewriter.printWithDelay("Welcome to Save Our Planet!", DEFAULT_TEXT_DELAY_SPEED);
 
 		setNumberOfPlayersAndNames();
 
@@ -57,7 +65,7 @@ public class GameEngine {
 				// map of board and updates is displayed at the start of each turn
 				displayBoardMap(board, players);
 
-				System.out.println("\nIt is " + player.getDisplayName() + "'s turn!");
+				typewriter.printWithDelay("\nIt is " + player.getDisplayName() + "'s turn!", DEFAULT_TEXT_DELAY_SPEED);
 
 				// takes a turn
 				player.takeTurn(board, dice);
@@ -77,7 +85,7 @@ public class GameEngine {
 		
 		// tells players if and when they run out of turns
 		if (turnCounter >= totalTurns) {
-			System.out.println("You're out of turns!");
+			typewriter.printWithDelay("You're out of turns!", DEFAULT_TEXT_DELAY_SPEED);
 		}
 
 		System.out.println("Game is over! Final scores and winner: ");
@@ -94,12 +102,12 @@ public class GameEngine {
 	public static void setNumberOfPlayersAndNames() {
 		int playerInput;
 		boolean validInput;
-
-		System.out.println("Please enter number of players between 2 and 4:");
+		
+		typewriter.printWithDelay("Please enter number of players between 2 and 4:", DEFAULT_TEXT_DELAY_SPEED);
 		do {
 			playerInput = Integer.parseInt(sc.nextLine());
 			if (playerInput < MINIMUM_PLAYERS_NUMBER || playerInput > MAXIMUM_PLAYERS_NUMBER) {
-				System.out.println("Please enter a number between 2 and 4.");
+				typewriter.printWithDelay("Please enter a number between 2 and 4.", DEFAULT_TEXT_DELAY_SPEED);
 				validInput = false;
 			} else {
 				for (int i = 0; i < playerInput; i++) {
@@ -108,16 +116,16 @@ public class GameEngine {
 					player.choosePlayerFontColour();
 					player.choosePlayerIcon();
 					players.add(player);
-					System.out.println("Welcome, " + player.getDisplayName() + "!");
+					typewriter.printWithDelay("Welcome, " + player.getDisplayName() + "!", DEFAULT_TEXT_DELAY_SPEED);
 				}
 				validInput = true;
 			}
 		} while (!validInput);
 
-		System.out.println("Number of players: " + players.size());
+		typewriter.printWithDelay("Number of players: " + players.size(), DEFAULT_TEXT_DELAY_SPEED);
 		int playerTally = 1;
 		for (Player player : players) {
-			System.out.println("Player " + playerTally + " name: " + player.getDisplayName());
+			typewriter.printWithDelay("Player " + playerTally + " name: " + player.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
 			playerTally++;
 		}
 	}
@@ -129,13 +137,13 @@ public class GameEngine {
 		String name;
 
 		while (true) {
-			System.out.println("Please enter player " + playerNumber + " name (no spaces recommended):");
+			typewriter.printWithDelay("Please enter player " + playerNumber + " name (no spaces recommended):", DEFAULT_TEXT_DELAY_SPEED);
 			name = sc.nextLine().trim();
 
 			if (usedNames.contains(name)) {
-				System.out.println("Sorry, that name is already taken. Please choose another.");
+				typewriter.printWithDelay("Sorry, that name is already taken. Please choose another.", DEFAULT_TEXT_DELAY_SPEED);
 			} else if (name.isEmpty()) {
-				System.out.println("Name cannot be empty. Please enter a valid name.");
+				typewriter.printWithDelay("Name cannot be empty. Please enter a valid name.", DEFAULT_TEXT_DELAY_SPEED);
 			} else {
 				usedNames.add(name);
 				break;
@@ -163,14 +171,14 @@ public class GameEngine {
 			rolledValues.add(totalRoll); // Store unique roll
 			// player.setPosition(totalRoll); was setting players to the position of their roll???
 
-			System.out.println("Player " + playerTally + " rolled " + totalRoll);
+			typewriter.printWithDelay("Player " + playerTally + " rolled " + totalRoll, DEFAULT_TEXT_DELAY_SPEED);
 			playerTally++;
 
 		}
-		System.out.println("Turn order is now: ");
+		typewriter.printWithDelay("Turn order is now: ", DEFAULT_TEXT_DELAY_SPEED);
 		Collections.sort(players, new CompareValuesForTurnOrder());
 		for (Player player : players) {
-			System.out.println(player.getDisplayName());
+			typewriter.printWithDelay(player.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
@@ -209,7 +217,7 @@ public class GameEngine {
 	            actionMap.put(optionNumber, () -> {
 	                developableSquare.develop(player, board);
 	                player.setHasDevelopedThisTurn(true); // Prevent further development this turn
-	                System.out.println("Development successful!");
+	                typewriter.printWithDelay("Development successful!", DEFAULT_TEXT_DELAY_SPEED);
 	            });
 	            descriptions.put(optionNumber++, "Develop Area");
 	        }
@@ -225,7 +233,7 @@ public class GameEngine {
 	            actionMap.put(optionNumber, () -> {
 	                player.investInDevelopment(developableSquare);
 	                player.setHasInvestedOrStolenThisTurn(true); // Disable both actions
-	                System.out.println("You have invested in development. This action is now locked for this turn.");
+	                typewriter.printWithDelay("You have invested in development. This action is now locked for this turn.", DEFAULT_TEXT_DELAY_SPEED);
 	            });
 	            descriptions.put(optionNumber++, "Invest in Development");
 	        }
@@ -236,7 +244,7 @@ public class GameEngine {
 	            actionMap.put(optionNumber, () -> {
 	                player.attemptSteal(ownableSquare.getOwner(), ownableSquare, dice);
 	                player.setHasInvestedOrStolenThisTurn(true); // Disable both actions
-	                System.out.println("You attempted a steal. This action is now locked for this turn.");
+	                typewriter.printWithDelay("You attempted a steal. This action is now locked for this turn.", DEFAULT_TEXT_DELAY_SPEED);
 	            });
 	            descriptions.put(optionNumber++, "Attempt Steal");
 	        }
@@ -251,7 +259,7 @@ public class GameEngine {
 	    descriptions.put(optionNumber++, "Display All Players' Info");
 
 		// Add "End Turn" and "Quit Game" options:
-		actionMap.put(optionNumber, () -> System.out.println(player.getName() + " ended their turn."));
+		actionMap.put(optionNumber, () -> typewriter.printWithDelay(player.getName() + " ended their turn.", DEFAULT_TEXT_DELAY_SPEED));
 		descriptions.put(optionNumber++, "End Turn");
 
 		actionMap.put(optionNumber, GameEngine::quitGame);
@@ -261,7 +269,7 @@ public class GameEngine {
 		descriptions.forEach((key, desc) -> System.out.println(key + ". " + desc));
 
 		// Handle input:
-		System.out.print("Enter your choice: ");
+		typewriter.printWithDelay("Enter your choice: ", DEFAULT_TEXT_DELAY_SPEED);
 		int userChoice = Integer.parseInt(sc.nextLine());
 
 		Runnable chosenAction = actionMap.get(userChoice);
@@ -286,7 +294,7 @@ public class GameEngine {
 	 * 
 	 */
 	public static void quitGame() {
-		System.out.println("A player has chosen to quit the game. Ending the game for all players.");
+		typewriter.printWithDelay("A player has chosen to quit the game. Ending the game for all players.", DEFAULT_TEXT_DELAY_SPEED);
 		System.exit(0); // Immediately stops execution
 	}
 
@@ -320,7 +328,7 @@ public class GameEngine {
 	        case 0:
 	            break; // Go back to the main menu
 	        default:
-	            System.out.println("Invalid selection, please try again.");
+	        	typewriter.printWithDelay("Invalid selection, please try again.", DEFAULT_TEXT_DELAY_SPEED);
 	    }
 	}
 	
@@ -329,13 +337,12 @@ public class GameEngine {
 	 * @param board
 	 */
 	public static void displayAllPlayersInfo(Board board) {
-	    System.out.println("\n=== All Players' Information ===");
+		typewriter.printWithDelay("\n=== All Players' Information ===", DEFAULT_TEXT_DELAY_SPEED);
 	    for (Player player : players) {
-	    	
-	        System.out.println("=== Player: " + player.getDisplayName() + " ==="); // Add player's name here
+	    	typewriter.printWithDelay("=== Player: " + player.getDisplayName() + " ===", DEFAULT_TEXT_DELAY_SPEED);
 	        player.displayPlayerInfo(board);
-	        
-	        System.out.println("-----------------------------"); // Separator between players
+	        // Separator between players
+	        typewriter.printWithDelay("-----------------------------", DEFAULT_TEXT_DELAY_SPEED);
 	    }
 	}
 
@@ -414,16 +421,16 @@ public class GameEngine {
 	 */
 	public static int promptForValidInt(String message, int min, int max, Scanner sc) {
 	    while (true) {
-	        System.out.println(message);
+	    	typewriter.printWithDelay(message, DEFAULT_TEXT_DELAY_SPEED);
 	        try {
 	            int input = Integer.parseInt(sc.nextLine());
 	            if (input >= min && input <= max) {
 	                return input;
 	            } else {
-	                System.out.println("Please enter a number between " + min + " and " + max + ".");
+	            	typewriter.printWithDelay("Please enter a number between " + min + " and " + max + ".", DEFAULT_TEXT_DELAY_SPEED);
 	            }
 	        } catch (NumberFormatException e) {
-	            System.out.println("Invalid input. Please enter a number.");
+	        	typewriter.printWithDelay("Invalid input. Please enter a number.", DEFAULT_TEXT_DELAY_SPEED);
 	        }
 	    }
 	}
@@ -454,12 +461,12 @@ public class GameEngine {
 
 	private static String promptYesNo(String message) {
 	    while (true) {
-	        System.out.println(message + " (yes/no): ");
+	    	typewriter.printWithDelay(message + " (yes/no): ", DEFAULT_TEXT_DELAY_SPEED);
 	        String input = sc.nextLine().trim().toLowerCase();
 	        if (input.equals("yes") || input.equals("no")) {
 	            return input;
 	        }
-	        System.out.println("Invalid input, please enter 'yes' or 'no'.");
+	        typewriter.printWithDelay("Invalid input, please enter 'yes' or 'no'.", DEFAULT_TEXT_DELAY_SPEED);
 	    }
 	}
 

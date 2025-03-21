@@ -19,6 +19,10 @@ public class Board {
 	 * Set total number of squares that make up the board.
 	 */
 	public static final int TOTAL_SQUARES = 12;
+	
+	public static final TypewriterEffect typewriter = GameEngine.typewriter;
+	
+	public static final int DEFAULT_TEXT_DELAY_SPEED = GameEngine.DEFAULT_TEXT_DELAY_SPEED;
 
 	private List<Square> squares;
 
@@ -153,7 +157,7 @@ public class Board {
 	 */
 	public void passStart(Player player) {
 		player.earnSustainiumCredits(StartSquare.PASSING_START_REWARD);
-		System.out.println(player.getDisplayName() + " earned Credits while visiting HQ");
+		typewriter.printWithDelay(player.getDisplayName() + " earned Credits while visiting HQ", DEFAULT_TEXT_DELAY_SPEED);
 	}
 
 	/**
