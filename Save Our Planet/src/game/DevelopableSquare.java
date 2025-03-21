@@ -126,6 +126,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 					System.out.println(player.getDisplayName() + " developed " + this.getName().getFormattedName()
 							+ " from Level " + (developmentLevel - 1) + " (" + prevName + ") to Level "
 							+ developmentLevel + " (" + newName + ").");
+					System.out.println(player.getDisplayName() + " also lost " + this.getDevelopmentCarbonPointDeduction()
+							+ " Carbon Points for establishing this new development!");
 				} else {
 					System.out.println("Not enough credits to develop.");
 				}
