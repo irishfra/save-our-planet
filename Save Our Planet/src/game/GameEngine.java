@@ -78,8 +78,8 @@ public class GameEngine {
 		// tells players if and when they run out of turns
 		if (turnCounter >= totalTurns) {
 			System.out.println("You're out of turns!");
-			displayFinalScores(); //trigger final display screen
 		}
+		quitGame(null);
 	}
 
 	/**
@@ -87,25 +87,29 @@ public class GameEngine {
 	 */
 	public static void setNumberOfPlayersAndNames() {
 		int playerInput;
-		boolean validInput;
+		boolean validInput = false;
 
 		System.out.println("Please enter number of players between 2 and 4:");
 		do {
-			playerInput = Integer.parseInt(sc.nextLine());
-			if (playerInput < MINIMUM_PLAYERS_NUMBER || playerInput > MAXIMUM_PLAYERS_NUMBER) {
-				System.out.println("Please enter a number between 2 and 4.");
-				validInput = false;
-			} else {
-				for (int i = 0; i < playerInput; i++) {
-					String playerName = validatePlayerName(i + 1);
-					Player player = new Player(playerName);
-					player.choosePlayerFontColour();
-					player.choosePlayerIcon();
-					players.add(player);
-					System.out.println("Welcome, " + player.getDisplayName() + "!");
+			try {
+				playerInput = Integer.parseInt(sc.nextLine());
+				if (playerInput < MINIMUM_PLAYERS_NUMBER || playerInput > MAXIMUM_PLAYERS_NUMBER) {
+					System.out.println("Please enter a number between 2 and 4.");
+					validInput = false;
+				} else {
+					for (int i = 0; i < playerInput; i++) {
+						String playerName = validatePlayerName(i + 1);
+						Player player = new Player(playerName);
+						player.choosePlayerFontColour();
+						player.choosePlayerIcon();
+						players.add(player);
+						System.out.println("Welcome, " + player.getDisplayName() + "!");
+					}
+					validInput = true;
 				}
-				validInput = true;
-			}
+			} catch (NumberFormatException e) {
+	            System.out.println("Invalid input. Please enter a valid number between 2 and 4.");
+	        }
 		} while (!validInput);
 
 		System.out.println("Number of players: " + players.size());
@@ -115,6 +119,7 @@ public class GameEngine {
 			playerTally++;
 		}
 	}
+
 
 	/**
 	 * 
@@ -248,40 +253,74 @@ public class GameEngine {
 		actionMap.put(optionNumber, () -> System.out.println(player.getName() + " ended their turn."));
 		descriptions.put(optionNumber++, "End Turn");
 
-		actionMap.put(optionNumber, GameEngine::quitGame);
-		descriptions.put(optionNumber, "Quit Game");
+		// Add "Quit Game" option with confirmation
+	    actionMap.put(optionNumber, () -> {
+	        String userChoice = promptYesNo("Are you sure you want to quit?");
+	        if (userChoice.equals("yes")) {
+	            quitGame(player);
+	        } else {
+	            System.out.println("Quit canceled. Returning to game.");
+	           // showDynamicMenu(player, currentSquare); // Re-show menu
+	        }
+	    });
+	    descriptions.put(optionNumber, "Quit Game");
 
-		// Print the full dynamic menu:
-		descriptions.forEach((key, desc) -> System.out.println(key + ". " + desc));
+	 // Ensure the menu keeps running until a valid selection is made
+	    while (true) {
+	        // Print the full dynamic menu:
+	        descriptions.forEach((key, desc) -> System.out.println(key + ". " + desc));
 
-		// Handle input:
-		System.out.print("Enter your choice: ");
-		int userChoice = Integer.parseInt(sc.nextLine());
+	        // Handle input:
+	        System.out.print("Enter your choice: ");
+	        try {
+	            int userChoice = Integer.parseInt(sc.nextLine().trim());
 
-		Runnable chosenAction = actionMap.get(userChoice);
-		if (chosenAction != null) {
-			chosenAction.run();
+	            Runnable chosenAction = actionMap.get(userChoice);
+	            if (chosenAction != null) {
+	                chosenAction.run();
 
-			// If they picked "End Turn" or "Quit Game," end their turn or game:
-			String selectedAction = descriptions.get(userChoice);
-			if (selectedAction.equals("End Turn")) {
-				return true; // End turn
-			} else if (selectedAction.equals("Quit Game")) {
-				System.exit(0); // Quit entire game
-			}
-		} else {
-			System.out.println("Invalid selection.");
-		}
-
-		return false; // Continue turn if no end/quit triggered
+	                // If they picked "End Turn," return true
+	                String selectedAction = descriptions.get(userChoice);
+	                if (selectedAction.equals("End Turn")) {
+	                    return true; // End turn
+	                }
+	                return false; // Continue turn for other actions
+	            } else {
+	                System.out.println("Invalid selection. Please try again.");
+	            }
+	        } catch (NumberFormatException e) {
+	            System.out.println("Invalid input. Please enter a number.");
+	        }
+	    }
 	}
 
 	/**
 	 * 
 	 */
-	public static void quitGame() {
-		System.out.println("A player has chosen to quit the game. Ending the game for all players.");
+	public static void quitGame(Player quitter) {
+		
+		// If quittingPlayer is not null, remove them from the game
+	    if (quitter != null) {
+	        System.out.println(quitter.getDisplayName() + " has chosen to quit the game ending the game for all players.");
+	        players.remove(quitter);
+	    }
+
+	    // If no players are left, end the game immediately
+	    if (players.isEmpty()) {
+	        System.out.println("All players have quit. No winner.");
+	        System.exit(0);
+	    }
+		
+		System.out.println("Game is over! Final scores and winner: ");
+		
+		Collections.sort(players, new CompareForDeterminingWinner());
+		
+		Player winner = players.get(0);
+			
+		AsciiDisplay.displayWinner(winner);
+		
 		System.exit(0); // Immediately stops execution
+		
 	}
 
 	// need to implement file reader for reading in of rules
@@ -456,43 +495,5 @@ public class GameEngine {
 	        System.out.println("Invalid input, please enter 'yes' or 'no'.");
 	    }
 	}
-
-/**
- * Method invoked when a Player reaches 0 Carbon points. 
- * They win game and game ends.
- *
- * @param winner The player who won.
- */
-public static void endGameWhen0CarbonPointsReached(Player winner) {
-	System.out.println(winner.getDisplayName() + " has reached 0 Carbon Points and wins the game! 🎉");
-	displayFinalScores();
-}
-
-/**
- * Displays the final scores of all players, sorted by their Carbon Points 
- * and then Sustainium Credits if tied.
- */
-public static void displayFinalScores() {
-
-	System.out.println("GAME IS OVER!");
-
-    // Sort players by their final scores
-    Collections.sort(players, new CompareForDeterminingWinner());
-
-    System.out.println("Final scores:");
-	System.out.println("---------------------------------------------------------");
-    for (Player player : players) {
-        System.out.println(player.getName() + " - Carbon Points: " + player.getCarbonPoints()
-            + ", Sustainium Credits: " + player.getCredits() + "\n");
-    }
-
-	// Highlight the winner (first in the sorted list) with ASCII art
-    Player winner = players.get(0);
-    System.out.println("\n🎉 Congratulations to the winner: " + winner.getDisplayName() + " 🎉");
-    AsciiDisplay.displayWinner(winner);
-
-	System.exit(0); // Immediately stops execution
-}
-
 
 }
