@@ -112,29 +112,29 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param player
 	 */
 	public void develop(Player player, Board board) {
-		if (!board.playerOwnsEntireField(player, this.getFieldType())) {
-			System.out.println("Cannot be developed.");
-			return;
-		} else {
-			if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
-				if (player.getCredits() >= this.getDevelopmentCost()) {
-					String prevName = getDevelopmentName();
+	    if (!board.playerOwnsEntireField(player, this.getFieldType())) {
+	        System.out.println("Cannot be developed.");
+	        return;
+	    } else {
+	        if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
+	            if (player.getCredits() >= this.getDevelopmentCost()) {
+	                String prevName = getDevelopmentName();
 
-					player.spendSustainiumCredits(this.getDevelopmentCost());
-					this.developmentLevel++;
-					player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-					String newName = getDevelopmentName(); // Get next level name
+	                player.spendSustainiumCredits(this.getDevelopmentCost());
+	                this.developmentLevel++;
+	                player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
+	                String newName = getDevelopmentName(); // Get next level name
 
-					System.out.println(player.getDisplayName() + " developed " + this.getName().getFormattedName()
-							+ " from Level " + (developmentLevel - 1) + " (" + prevName + ") to Level "
-							+ developmentLevel + " (" + newName + ").");
-				} else {
-					System.out.println("Not enough credits to develop.");
-				}
-			} else {
-				System.out.println("Max development reached.");
-			}
-		}
+	                System.out.println(player.getDisplayName() + " developed " + this.getName().getFormattedName()
+	                        + " from Level " + (developmentLevel - 1) + " (" + prevName + ") to Level "
+	                        + developmentLevel + " (" + newName + ").");
+	            } else {
+	                System.out.println("Not enough credits to develop.");
+	            }
+	        } else {
+	            System.out.println("Max development reached.");
+	        }
+	    }
 	}
 
 	/**
@@ -233,4 +233,13 @@ public abstract class DevelopableSquare extends OwnableSquare {
 
 	public abstract FieldType getFieldType(); // Each subclass defines its type
 
+	/**
+	 * 
+	 * @return
+	 */
+	public List<String> getDevelopmentNames() {
+	    return this.developmentNames;
+	}
 }
+
+
