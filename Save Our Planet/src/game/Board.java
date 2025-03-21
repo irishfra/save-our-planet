@@ -153,6 +153,7 @@ public class Board {
 	 */
 	public void passStart(Player player) {
 		player.earnSustainiumCredits(StartSquare.PASSING_START_REWARD);
+		System.out.println(player.getDisplayName() + " earned Credits while visiting HQ");
 	}
 
 	/**

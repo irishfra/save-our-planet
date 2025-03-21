@@ -156,6 +156,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * of that area in Sustainium Credits now that it has been developed a
 	 * respective number of times.
 	 * 
+	 * NEEDS FIXED TO REFLECT CUMULATIVE CHANGES.
+	 * 
 	 * @param developmentLevel - current development level
 	 * @return
 	 */
@@ -163,7 +165,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		if (this.developmentLevel == BASE_DEVELOPMENT_LEVEL) {
 			return BASE_COST_TO_BUY;
 		} else {
-			return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel - 1]);
+			return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel - 1]
+					+ BASE_COST_TO_BUY);
 		}
 	}
 
