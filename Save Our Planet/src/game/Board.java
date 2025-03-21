@@ -161,7 +161,7 @@ public class Board {
 		System.out.println(player.getDisplayName() + ", you passed Start and earned " 
         + creditsAwarded + " Sustainium Credits for your conservation efforts!");
 		// Apply carbon points reduction
-		player.passStartCarbonPointsReduction(); //output message is within method
+		player.passStartCarbonPointsReduction(this); //output message is within method
 	}
 
 	/**

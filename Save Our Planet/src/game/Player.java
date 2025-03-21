@@ -543,7 +543,7 @@ public class Player implements Actions {
 	 * Giving a Player a Carbon point reduction when they pass Start Square.
 	 * Value is calculated as a percentage of the total value of all their owned fields.
 	 */
-	public void passStartCarbonPointsReduction() {
+	public void passStartCarbonPointsReduction(Board board) {
 		// Variable to hold total value of all owned squares
 		double totalValue = 0;
 		
