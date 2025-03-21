@@ -147,14 +147,21 @@ public class Board {
 	}
 
 	/**
+	 * Called when a player passes the Start square.
+     * Awards Sustainium Credits and triggers Carbon Points Reduction.
 	 * 
 	 * @param player
 	 * @param board
 	 */
 	public void passStart(Player player) {
-		player.earnSustainiumCredits(StartSquare.PASSING_START_REWARD);
-		//Do we need a MESSAGE here for "hey you passed go & got these credits"??
-		player.passStartCarbonPointsReduction(); //carbon points reduction on passing go
+		// Award Sustainium credits
+		int creditsAwarded = StartSquare.PASSING_START_REWARD;
+        player.earnSustainiumCredits(creditsAwarded);
+		// Notify the player about the awarded credits
+		System.out.println(player.getDisplayName() + ", you passed Start and earned " 
+        + creditsAwarded + " Sustainium Credits for your conservation efforts!");
+		// Apply carbon points reduction
+		player.passStartCarbonPointsReduction(); //output message is within method
 	}
 
 	/**
