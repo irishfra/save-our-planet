@@ -25,7 +25,7 @@ public class GameEngine {
 	 */
 	public static final TypewriterEffect typewriter = new TypewriterEffect();
 	
-	public static final int DEFAULT_TEXT_DELAY_SPEED = 20;
+	public static final int DEFAULT_TEXT_DELAY_SPEED = 0; // 20
 
 	/**
 	 * 
@@ -197,6 +197,8 @@ public class GameEngine {
 	 * @param currentSquare
 	 */
 	public static boolean showDynamicMenu(Player player, Square currentSquare) {
+		System.out.println(); // new line for spacing
+		
 		Map<Integer, Runnable> actionMap = new HashMap<>();
 		Map<Integer, String> descriptions = new HashMap<>();
 		int optionNumber = 1;
@@ -259,7 +261,7 @@ public class GameEngine {
 	    descriptions.put(optionNumber++, "Display All Players' Info");
 
 		// Add "End Turn" and "Quit Game" options:
-		actionMap.put(optionNumber, () -> typewriter.printWithDelay(player.getName() + " ended their turn.", DEFAULT_TEXT_DELAY_SPEED));
+		actionMap.put(optionNumber, () -> typewriter.printWithDelay(player.getDisplayName() + " ended their turn.", DEFAULT_TEXT_DELAY_SPEED));
 		descriptions.put(optionNumber++, "End Turn");
 
 		actionMap.put(optionNumber, GameEngine::quitGame);
@@ -286,7 +288,6 @@ public class GameEngine {
 		} else {
 			System.out.println("Invalid selection.");
 		}
-
 		return false; // Continue turn if no end/quit triggered
 	}
 
@@ -303,27 +304,29 @@ public class GameEngine {
 	 * 
 	 */
 	public static void openRulesMenu() {
+		System.out.println(); // new line for spacing
 	    System.out.println("... Rules Menu ...");
 	    System.out.println("1. General Game Rules");
 	    System.out.println("2. Property & Development Rules");
 	    System.out.println("3. Trading Rules");
 	    System.out.println("4. Stealing Rules");
 	    System.out.println("0. Go Back to Main Menu");
+	    System.out.println(); // new line for spacing
 
 	    int ruleChoice = Integer.parseInt(sc.nextLine());
 
 	    switch (ruleChoice) {
 	        case 1:
-	            System.out.println(GameRules.GENERAL_RULES);
+	        	typewriter.printWithDelay(GameRules.GENERAL_RULES, DEFAULT_TEXT_DELAY_SPEED);
 	            break;
 	        case 2:
-	            System.out.println(GameRules.PROPERTY_RULES);
+	        	typewriter.printWithDelay(GameRules.PROPERTY_RULES, DEFAULT_TEXT_DELAY_SPEED);
 	            break;
 	        case 3:
-	            System.out.println(GameRules.TRADING_RULES);
+	        	typewriter.printWithDelay(GameRules.TRADING_RULES, DEFAULT_TEXT_DELAY_SPEED);
 	            break;
 	        case 4:
-	            System.out.println(GameRules.STEALING_RULES);
+	        	typewriter.printWithDelay(GameRules.STEALING_RULES, DEFAULT_TEXT_DELAY_SPEED);
 	            break;
 	        case 0:
 	            break; // Go back to the main menu
@@ -382,6 +385,9 @@ public class GameEngine {
 //	
 
 	public static void displayBoardMap(Board board, List<Player> players) {
+		typewriter.printWithDelay("Displaying board...", DEFAULT_TEXT_DELAY_SPEED);
+		takePrintingBreak(500);
+		
 		StringBuilder line = new StringBuilder();
 		line.append("----- Map of Board -----\n");
 		
@@ -468,6 +474,19 @@ public class GameEngine {
 	        }
 	        typewriter.printWithDelay("Invalid input, please enter 'yes' or 'no'.", DEFAULT_TEXT_DELAY_SPEED);
 	    }
+	}
+	
+	/**
+	 * Takes a break from printing of a specified time to allow Players to adjust
+	 * to typewriter printing mixed in with block printing of maps etc.
+	 * @param delay
+	 */
+	private static void takePrintingBreak(int delay) {
+		try {
+			Thread.sleep(delay);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
 	}
 
 }

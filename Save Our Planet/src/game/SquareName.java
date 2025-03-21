@@ -19,7 +19,7 @@ public enum SquareName {
 	BLANK("Cosmic Void", 
 			Collections.emptyList(), // no dev names
 			true, "This is a dead star, where nothing remains and"
-			+ " nothing happens... You must continue your journey to save your planet"
+			+ " nothing happens...\nYou must continue your journey to save your planet"
 			+ " from the same fate.",
 			Collections.emptyList()),
 	PLANET_1("Wind Planet", 

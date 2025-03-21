@@ -8,6 +8,11 @@ package game;
 public class Player implements Actions {
 
 	// constants
+	
+	public static final TypewriterEffect typewriter = GameEngine.typewriter;
+	
+	public static final int DEFAULT_TEXT_DELAY_SPEED = GameEngine.DEFAULT_TEXT_DELAY_SPEED;
+
 
 	/*
 	 * Carbon points toll to be added to Player's Carbon points balance if they do
@@ -215,14 +220,15 @@ public class Player implements Actions {
 	 * corresponding number of spaces.
 	 */
 	public void takeTurn(Board board, Dice dice) {
-		System.out.println(
-				this.getDisplayName() + " is currently on " + board.getSquare(position).getName().getFormattedName() + ".");
+		typewriter.printWithDelay(this.getDisplayName() + " is currently on " + board.getSquare(position).getName().getFormattedName() + ".",
+				DEFAULT_TEXT_DELAY_SPEED);
 
 		int[] rollResult = dice.rollDice(); // Roll the dice
 		int totalRoll = rollResult[0] + rollResult[1];
 
-		System.out.println(
-				this.getDisplayName() + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ": that's " + totalRoll + ".");
+		typewriter.printWithDelay(
+				this.getDisplayName() + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ": that's " + totalRoll + ".",
+				DEFAULT_TEXT_DELAY_SPEED);
 
 		board.movePlayer(this, totalRoll); // Move player on the board
 	}
@@ -241,17 +247,17 @@ public class Player implements Actions {
 			this.spendSustainiumCredits(square.getCostToBuy());
 			// set Owner
 			square.setOwner(this);
-			System.out.println(this.getDisplayName() + " bought " + square.getName().getName());
+			typewriter.printWithDelay(this.getDisplayName() + " bought " + square.getName().getName(), DEFAULT_TEXT_DELAY_SPEED);
 
 			// if the square is an area, and the Player now owns the entire field
 			if(square instanceof DevelopableSquare devSquare) {
 				if(board.playerOwnsEntireField(this, devSquare.getFieldType())) {
-					System.out.println(this.getDisplayName() + " now owns the entire " + devSquare.getFieldType().getName() + " field!");
+					typewriter.printWithDelay(this.getDisplayName() + " now owns the entire " + devSquare.getFieldType().getName() + " field!", DEFAULT_TEXT_DELAY_SPEED);
 				}
 			}
 			
 		} else {// else - credits not enough
-			System.out.println("Sorry, not enough credits, cannot buy.");
+			typewriter.printWithDelay("Sorry, not enough credits, cannot buy.", DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
@@ -272,15 +278,17 @@ public class Player implements Actions {
 		Player owner = square.getOwner(); // Retrieve owner directly from the square
 
 		if (owner == null) {
-			System.out.println("Error: No owner for this square. No tax to pay.");
+			typewriter.printWithDelay("Error: No owner for this square. No tax to pay.", DEFAULT_TEXT_DELAY_SPEED);
 			return;
 		}
 
 		if (this.credits.hasEnough(amount)) {
 			this.spendSustainiumCredits(amount);
 			owner.earnSustainiumCredits(amount);
-			System.out.println(this.getDisplayName() + " paid "
-					+ owner.getDisplayName() + " " + amount + " Sustainium Credits in tax.");
+			typewriter.printWithDelay(
+					this.getDisplayName() + " paid "
+					+ owner.getDisplayName() + " " + amount + " Sustainium Credits in tax.",
+					DEFAULT_TEXT_DELAY_SPEED);
 		} else {
 			cannotPayCredits(owner);
 		}
@@ -303,7 +311,7 @@ public class Player implements Actions {
 		int investmentAmount = square.getInvestmentCost(); // logic handled externally
 
 		if (owner == null) {
-			System.out.println("Error: No owner for this square. Cannot invest.");
+			typewriter.printWithDelay("Error: No owner for this square. Cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
 			return;
 		}
 
@@ -315,14 +323,17 @@ public class Player implements Actions {
 			// Player benefits from a CP discount
 			this.decreaseCarbonPoints(square.getInvestmentCarbonPointDeduction());
 
-			System.out.println(
-					this.getDisplayName() + " invested " + investmentAmount + " Sustainium credits in " + square.getName().getName());
-			System.out.println(this.getDisplayName() + " receives a Carbon point reduction of: "
-					+ square.getInvestmentCarbonPointDeduction());
-			System.out.println(
-					"Owner of square, " + owner.getDisplayName() + ", received " + investmentAmount + " Sustainium Credits.");
+			typewriter.printWithDelay(
+					this.getDisplayName() + " invested " + investmentAmount + 
+					" Sustainium credits in " + square.getName().getName(),
+					DEFAULT_TEXT_DELAY_SPEED);
+
+			typewriter.printWithDelay(this.getDisplayName() + " receives a Carbon point reduction of: "
+					+ square.getInvestmentCarbonPointDeduction(), DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("Owner of square, " + owner.getDisplayName() + ", received " + investmentAmount + " Sustainium Credits.",
+					DEFAULT_TEXT_DELAY_SPEED);
 		} else {
-			System.out.println("Sorry, not enough credits, cannot invest.");
+			typewriter.printWithDelay("Sorry, not enough credits, cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
@@ -355,30 +366,31 @@ public class Player implements Actions {
 		// checking if steal successful
 		if (rollTotal >= MIN_ROLL_TO_STEAL) {
 
-			System.out.println("You rolled " + rollTotal + ". Steal successful.");
+			typewriter.printWithDelay("You rolled " + rollTotal + ". Steal successful.", DEFAULT_TEXT_DELAY_SPEED);
 
 			if (target.credits.hasEnough(STEAL_CREDITS)) {// if owner enough credits to steal
 				this.earnSustainiumCredits(STEAL_CREDITS);
 				target.spendSustainiumCredits(STEAL_CREDITS);
 
-				System.out.println(this.getDisplayName() + " successfully stole " + STEAL_CREDITS + " Sustainium Credits from "
-						+ target.getDisplayName());
+				typewriter.printWithDelay(this.getDisplayName() + " successfully stole " + STEAL_CREDITS + " Sustainium Credits from "
+						+ target.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
 			} else { // owner not enough credits to steal
-				System.out.println("Sorry " + target.getDisplayName() + " doesn't have that many Sustainium Credits.");
-				System.out.println(this.getDisplayName() + " steals " + target.getDisplayName() + "'s total balance of "
-						+ target.getCredits() + " Sustainium Credits.");
+				typewriter.printWithDelay("Sorry " + target.getDisplayName() + " doesn't have that many Sustainium Credits.", DEFAULT_TEXT_DELAY_SPEED);
+				typewriter.printWithDelay(this.getDisplayName() + " steals " + target.getDisplayName() + "'s total balance of "
+						+ target.getCredits() + " Sustainium Credits.",
+						DEFAULT_TEXT_DELAY_SPEED);
 			} 
 			
 		} else { //steal unsuccessful
-
-			System.out.println("You rolled " + rollTotal + ". Steal unsuccessful.");
-			System.out.println(this.getDisplayName() + " must pay " + target.getDisplayName() + " a penalty of " + STEAL_PENALTY
-					+ " Sustainium Credits.");
-
+			
+			typewriter.printWithDelay("You rolled " + rollTotal + ". Steal unsuccessful.", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay(getDisplayName() + " must pay " + target.getDisplayName() +
+					" amends of " + STEAL_PENALTY
+					+ " Sustainium Credits.", DEFAULT_TEXT_DELAY_SPEED);
 			if (this.credits.hasEnough(STEAL_PENALTY)) {
 				this.spendSustainiumCredits(STEAL_PENALTY);
 				target.earnSustainiumCredits(STEAL_PENALTY);
-				System.out.println("Payment of penalty complete.");
+				typewriter.printWithDelay("Payment of penalty complete.", DEFAULT_TEXT_DELAY_SPEED);
 			} else {
 				this.cannotPayCredits(target);
 			}
@@ -394,12 +406,13 @@ public class Player implements Actions {
 	 */
 
 	public void cannotPayCredits(Player owner) {
-		System.out.println(getDisplayName() + " doesn't have enough credits to pay!");
-		System.out.println("You must take on a penalty of " + CANNOT_PAY_TOLL + " Carbon Points.");
+		typewriter.printWithDelay(getDisplayName() + " doesn't have enough credits to pay!", DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay("You must take on a penalty of " + CANNOT_PAY_TOLL + " Carbon Points.", DEFAULT_TEXT_DELAY_SPEED);
 		this.increaseCarbonPoints(CANNOT_PAY_TOLL);
 		owner.decreaseCarbonPoints(CANNOT_PAY_TOLL);
-		System.out.println(getDisplayName() + " took on " + CANNOT_PAY_TOLL + " Carbon Points from "
-				+ owner.getDisplayName() + " for failing to pay.");
+		typewriter.printWithDelay(getDisplayName() + " took on " + CANNOT_PAY_TOLL + " Carbon Points from "
+				+ owner.getDisplayName() + " for failing to pay.",
+				DEFAULT_TEXT_DELAY_SPEED);
 	}
 
 
@@ -504,7 +517,7 @@ public class Player implements Actions {
 	            if (square instanceof DevelopableSquare developableSquare) {
 	                developmentLevel = String.valueOf(developableSquare.getDevelopmentLevel());
 	                developmentName = developableSquare.getDevelopmentName(); // Get development name
-	                currentValue = String.valueOf(developableSquare.getDevelopmentLevelCost()); // its total value
+	                currentValue = String.valueOf(developableSquare.getTotalDevelopmentValue()); // its total value
 	            }
 	            // Display the square's name, cost, development level, and development name
 	            System.out.println("- " + ownableSquare.getName().getName() + " (Value: " + currentValue + 
