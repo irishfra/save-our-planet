@@ -78,13 +78,7 @@ public class GameEngine {
 		// tells players if and when they run out of turns
 		if (turnCounter >= totalTurns) {
 			System.out.println("You're out of turns!");
-		}
-
-		System.out.println("Game is over! Final scores and winner: ");
-		Collections.sort(players, new CompareForDeterminingWinner());
-		for (Player player : players) {
-			System.out.println(player.getName() + " Carbon Points: " + player.getCarbonPoints()
-					+ " Sustainium Credits: " + player.getCredits());
+			displayFinalScores(); //trigger final display screen
 		}
 	}
 
@@ -462,5 +456,43 @@ public class GameEngine {
 	        System.out.println("Invalid input, please enter 'yes' or 'no'.");
 	    }
 	}
+
+/**
+ * Method invoked when a Player reaches 0 Carbon points. 
+ * They win game and game ends.
+ *
+ * @param winner The player who won.
+ */
+public static void endGameWhen0CarbonPointsReached(Player winner) {
+	System.out.println(winner.getDisplayName() + " has reached 0 Carbon Points and wins the game! 🎉");
+	displayFinalScores();
+}
+
+/**
+ * Displays the final scores of all players, sorted by their Carbon Points 
+ * and then Sustainium Credits if tied.
+ */
+public static void displayFinalScores() {
+
+	System.out.println("GAME IS OVER!");
+
+    // Sort players by their final scores
+    Collections.sort(players, new CompareForDeterminingWinner());
+
+    System.out.println("Final scores:");
+	System.out.println("---------------------------------------------------------");
+    for (Player player : players) {
+        System.out.println(player.getName() + " - Carbon Points: " + player.getCarbonPoints()
+            + ", Sustainium Credits: " + player.getCredits() + "\n");
+    }
+
+	// Highlight the winner (first in the sorted list) with ASCII art
+    Player winner = players.get(0);
+    System.out.println("\n🎉 Congratulations to the winner: " + winner.getDisplayName() + " 🎉");
+    AsciiDisplay.displayWinner(winner);
+
+	System.exit(0); // Immediately stops execution
+}
+
 
 }

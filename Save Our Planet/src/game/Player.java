@@ -178,6 +178,12 @@ public class Player implements Actions {
 	 */
 	public void decreaseCarbonPoints(int amount) {
 		carbonPoints.deduct(amount);
+
+		// Check if carbon points hit 0 (Player wins!)
+		if (carbonPoints.getBalance() == 0) {
+			// Trigger game-ending logic
+			GameEngine.endGameWhen0CarbonPointsReached(this);
+		}
 	}
 	
 	private boolean hasDevelopedThisTurn = false;
