@@ -148,6 +148,9 @@ public class Board {
 			passStart(player);
 		}
 		landedSquare.onLanding(player, this);
+		
+		// displays the player's resources before their turn
+		player.displayPlayerResources();
 	}
 
 	/**

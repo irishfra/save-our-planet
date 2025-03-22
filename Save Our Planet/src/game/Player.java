@@ -531,4 +531,13 @@ public class Player implements Actions {
 	    }
 	}
 	
+	/**
+	 * 
+	 */
+	public void displayPlayerResources() {
+		typewriter.printWithDelay(this.getDisplayName() + ", you have:", DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay(this.getCarbonPoints() + " Carbon Points", DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay(this.getCredits() + " Sustainium Credits", DEFAULT_TEXT_DELAY_SPEED);
+	}
+	
 }

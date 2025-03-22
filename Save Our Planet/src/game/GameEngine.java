@@ -66,7 +66,7 @@ public class GameEngine {
 				displayBoardMap(board, players);
 
 				typewriter.printWithDelay("\nIt is " + player.getDisplayName() + "'s turn!", DEFAULT_TEXT_DELAY_SPEED);
-
+				
 				// takes a turn
 				player.takeTurn(board, dice);
 
@@ -75,6 +75,10 @@ public class GameEngine {
 				while (!turnOver) {
 					turnOver = showDynamicMenu(player, board.getSquare(player.getPosition()));
 				}
+				
+				// shows the player's updated balance of resources after a turn
+				player.displayPlayerResources();
+				
 				player.resetTurn(); // Call this at the start of the player's turn
 				turnCounter++;
 				
