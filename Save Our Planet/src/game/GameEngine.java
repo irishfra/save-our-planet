@@ -224,12 +224,14 @@ public class GameEngine {
 
 			if (!player.hasDevelopedThisTurn()) {
 				// Display development cost, current level, and next level name
-				System.out.println("Development cost: " + developableSquare.getDevelopmentCost() + " credits.");
-				System.out.println("Current development level: " + developableSquare.getDevelopmentLevel());
-				System.out.println("Next development level: "
-						+ developableSquare.getDevelopmentNames().get(developableSquare.getDevelopmentLevel()));
-
-				// Add "Develop Square" option to the menu
+				
+				// DO NOT UNCOMMENT - CURRENTLY BREAKS GAME
+//				System.out.println("Development cost: " + developableSquare.getDevelopmentCost() + " credits.");
+//				System.out.println("Current development level: " + developableSquare.getDevelopmentLevel());
+//				System.out.println("Next development level: "
+//						+ developableSquare.getDevelopmentNames().get(developableSquare.getDevelopmentLevel()));
+//
+//				// Add "Develop Square" option to the menu
 				actionMap.put(optionNumber, () -> {
 					developableSquare.develop(player, board);
 					player.setHasDevelopedThisTurn(true); // Prevent further development this turn
