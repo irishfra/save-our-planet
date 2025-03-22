@@ -35,7 +35,7 @@ public class GameEngine {
 	public static final int MINIMUM_PLAYERS_NUMBER = 2;
 
 	public static final int MAXIMUM_PLAYERS_NUMBER = 4;
-	
+
 	public static final AsciiDisplay ascii = new AsciiDisplay();
 
 	public static ArrayList<Player> players = new ArrayList<Player>();
@@ -107,7 +107,7 @@ public class GameEngine {
 			try {
 				playerInput = Integer.parseInt(sc.nextLine());
 				if (playerInput < MINIMUM_PLAYERS_NUMBER || playerInput > MAXIMUM_PLAYERS_NUMBER) {
-					
+
 					typewriter.printWithDelay("Please enter a number between 2 and 4.", DEFAULT_TEXT_DELAY_SPEED);
 					validInput = false;
 				} else {
@@ -135,7 +135,6 @@ public class GameEngine {
 			playerTally++;
 		}
 	}
-
 
 	/**
 	 * 
@@ -211,59 +210,42 @@ public class GameEngine {
 		Map<Integer, String> descriptions = new HashMap<>();
 		int optionNumber = 1;
 
-	    // Dynamically add context-based actions:
-	    if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
-	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare, board));
-	        descriptions.put(optionNumber++, "Buy Area");
-	    }
-	    
-	    if (playerHasDevelopableSquares(player)) {
-            actionMap.put(optionNumber, () -> developAnySquare(player));
-            descriptions.put(optionNumber++, "Develop Square");
-        }
-	    
-	 // Add "Develop Square" option if the player owns the square and can develop it
-	    if (currentSquare instanceof DevelopableSquare developableSquare
-	            && developableSquare.isOwnedBy(player)
-	            && board.playerOwnsEntireField(player, developableSquare.getFieldType())
-	            && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
-
-	        System.out.println("Player " + player.getDisplayName() + " can develop " + developableSquare.getName().getName());
-
-	        if (!player.hasDevelopedThisTurn()) {
-	            System.out.println("Development cost: " + developableSquare.getDevelopmentCost() + " credits.");
-	            System.out.println("Current development level: " + developableSquare.getDevelopmentLevel());
-
-	            // Add null check for developmentNames
-	            if (developableSquare.getDevelopmentNames() != null && !developableSquare.getDevelopmentNames().isEmpty()) {
-	                System.out.println("Next development level: " + developableSquare.getDevelopmentNames().get(developableSquare.getDevelopmentLevel()+1));
-	            } else {
-	                System.out.println("No further development names available for " + developableSquare.getName().getName());
-	            }
-	            
-	            // Add "Develop Square" option to the menu
-				actionMap.put(optionNumber, () -> {
-					developableSquare.develop(player, board);
-					player.setHasDevelopedThisTurn(true); // Prevent further development this turn
-					typewriter.printWithDelay("Development successful!", DEFAULT_TEXT_DELAY_SPEED);
-				});
-				descriptions.put(optionNumber++, "Develop Square");
-			} else {
-				typewriter.printWithDelay("Player " + player.getDisplayName() + " has already developed a square this turn.", DEFAULT_TEXT_DELAY_SPEED);
-	        }
+		// Dynamically add context-based actions:
+		if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
+			actionMap.put(optionNumber, () -> player.buyArea(ownableSquare, board));
+			descriptions.put(optionNumber++, "Buy Area");
 		}
 
+		// Add "Develop Square" option if the player can make developments - ONCE PER TURN
+		if (playerHasDevelopableSquares(player) && !player.hasDevelopedThisTurn()) {
+			actionMap.put(optionNumber, () -> {
+				
+				boolean developed = developAnySquare(player); // whether player developed or not
+				if (developed) {
+					player.setHasDevelopedThisTurn(true); // disable only when done
+					typewriter.printWithDelay("Development successful! This action is now locked for this turn.", DEFAULT_TEXT_DELAY_SPEED);
+				} else {
+					typewriter.printWithDelay("Development cancelled. You can still choose to develop this turn.", DEFAULT_TEXT_DELAY_SPEED);
+				}
+			});
+			descriptions.put(optionNumber++, "Develop Square");
+		}
+		
 		// Only show Invest in Development or Steal if both options are available
 
 		if (!player.isHasInvestedOrStolenThisTurn()) { // Only show options if neither has been used
 			if (currentSquare instanceof DevelopableSquare developableSquare && developableSquare.isOwned()
 					&& !developableSquare.isOwnedBy(player) && developableSquare.getDevelopmentLevel() > 0) {
 				actionMap.put(optionNumber, () -> {
-					player.investInDevelopment(developableSquare);
-					player.setHasInvestedOrStolenThisTurn(true); // Disable both actions
-					typewriter.printWithDelay(
-							"You have invested in development. This action is now locked for this turn.",
-							DEFAULT_TEXT_DELAY_SPEED);
+					boolean successfulInvestment = player.investInDevelopment(developableSquare);
+					if(successfulInvestment) {
+						player.setHasInvestedOrStolenThisTurn(true); // Disable both actions
+						typewriter.printWithDelay(
+								"You have invested in a development! This action is now locked for this turn.",
+								DEFAULT_TEXT_DELAY_SPEED);
+					} else {
+						typewriter.printWithDelay("The investment did not go ahead.", DEFAULT_TEXT_DELAY_SPEED);
+					}
 				});
 				descriptions.put(optionNumber++, "Invest in Development");
 			}
@@ -279,10 +261,16 @@ public class GameEngine {
 				descriptions.put(optionNumber++, "Attempt Steal");
 			}
 		}
-
+		
+		// Adding the option to resell an owned square to another player
 		if (playerHasOwnedSquares(player)) {
-			actionMap.put(optionNumber, () -> initiateTradeAnySquare(player));
-			descriptions.put(optionNumber++, "Trade Any Square");
+			actionMap.put(optionNumber, () -> {
+				boolean successfulResell = resellAnySquare(player); // whether player developed or not
+				if (successfulResell) { 
+					typewriter.printWithDelay("The exchange was successful!.", DEFAULT_TEXT_DELAY_SPEED);
+				}
+			});
+			descriptions.put(optionNumber++, "Resell Owned Square");
 		}
 
 		// Add always-available actions:
@@ -319,7 +307,7 @@ public class GameEngine {
 			typewriter.printWithDelay("Enter your choice: ", DEFAULT_TEXT_DELAY_SPEED);
 			try {
 				int userChoice = Integer.parseInt(sc.nextLine());
-				
+
 				Runnable chosenAction = actionMap.get(userChoice);
 				if (chosenAction != null) {
 					chosenAction.run();
@@ -346,40 +334,43 @@ public class GameEngine {
 	public static void quitGame(Player quitter) {
 
 		// Notifies everyone that someone has decided to quit
-	    if (quitter != null) {
-	        typewriter.printWithDelay(quitter.getDisplayName() + " has chosen to quit the game, ending the game for all players.",
-	                DEFAULT_TEXT_DELAY_SPEED);
-	    }
+		if (quitter != null) {
+			typewriter.printWithDelay(
+					quitter.getDisplayName() + " has chosen to quit the game, ending the game for all players.",
+					DEFAULT_TEXT_DELAY_SPEED);
+		}
 
-		//If no players are left, end the game immediately
-	    if (players.isEmpty()) {
-	        System.out.println("All players have quit. No winner.");
-	        System.exit(0);
-	    }
+		// If no players are left, end the game immediately
+		if (players.isEmpty()) {
+			System.out.println("All players have quit. No winner.");
+			System.exit(0);
+		}
 
-	    System.out.println("Game is over! Final scores and winner: ");
+		System.out.println("Game is over! Final scores and winner: ");
 
-	    // Sort the players by score
-	    Collections.sort(players, new CompareForDeterminingWinner());
+		// Sort the players by score
+		Collections.sort(players, new CompareForDeterminingWinner());
 
-	    // Remove the quitter if present, then add them at the end
-	    if (quitter != null && players.contains(quitter)) {
-	        players.remove(quitter);
-	        players.add(quitter); // Put the quitter in last place
-	    }
+		// Remove the quitter if present, then add them at the end
+		if (quitter != null && players.contains(quitter)) {
+			players.remove(quitter);
+			players.add(quitter); // Put the quitter in last place
+		}
 
-	    Player winner = players.get(0);
-	    
-		//Print out all player's final scores (only 1 line each so max 4 lines - I think it would be nice to see as a Player)
+		Player winner = players.get(0);
+
+		// Print out all player's final scores (only 1 line each so max 4 lines - I
+		// think it would be nice to see as a Player)
 		System.out.println("Final scores:");
 		System.out.println("---------------------------------------------------------");
 		for (Player player : players) {
 			System.out.println(player.getName() + " - Carbon Points: " + player.getCarbonPoints()
-				+ ", Sustainium Credits: " + player.getCredits() + "\n");
+					+ ", Sustainium Credits: " + player.getCredits() + "\n");
 		}
 
-	    // Print winner ASCII art
-	    typewriter.printWithDelay(ascii.getWinnerArt(winner), DEFAULT_TEXT_DELAY_SPEED);
+		// Print winner ASCII art
+		typewriter.printWithDelay(ascii.getWinnerArt(winner), DEFAULT_TEXT_DELAY_SPEED);
+		System.exit(0); // ends game completely
 	}
 
 	// need to implement file reader for reading in of rules
@@ -534,28 +525,28 @@ public class GameEngine {
 		}
 	}
 
-	public static void resellSquare(OwnableSquare square, Player seller, Player buyer) {
-		int squareValue = (square instanceof DevelopableSquare devSquare) ? devSquare.getTotalDevelopmentValue()
-				: square.getCostToBuy();
-
-		System.out.printf("%nThe cost of %s is %d credits.%n", square.getName(), squareValue);
-
-		String buyerDecision = promptYesNo(buyer.getDisplayName() + ", would you like to buy this square?");
-		String sellerDecision = promptYesNo(seller.getDisplayName() + ", do you agree to sell this square?");
-
-		if (buyerDecision.equals("yes") && sellerDecision.equals("yes")) {
-			if (buyer.getCredits() >= squareValue) {
-				buyer.spendSustainiumCredits(squareValue);
-				seller.earnSustainiumCredits(squareValue);
-				square.setOwner(buyer);
-				System.out.printf("%nTrade complete! %s now owns %s.%n", buyer.getDisplayName(), square.getName());
-			} else {
-				System.out.println(buyer.getDisplayName() + " does not have enough credits.");
-			}
-		} else {
-			System.out.println("Trade cancelled by one or both parties.");
-		}
-	}
+//	public static void resellSquare(OwnableSquare square, Player seller, Player buyer) {
+//		int squareValue = (square instanceof DevelopableSquare devSquare) ? devSquare.getTotalDevelopmentValue()
+//				: square.getCostToBuy();
+//
+//		System.out.printf("%nThe cost of %s is %d credits.%n", square.getName(), squareValue);
+//
+//		String buyerDecision = promptYesNo(buyer.getDisplayName() + ", would you like to buy this square?");
+//		String sellerDecision = promptYesNo(seller.getDisplayName() + ", do you agree to sell this square?");
+//
+//		if (buyerDecision.equals("yes") && sellerDecision.equals("yes")) {
+//			if (buyer.getCredits() >= squareValue) {
+//				buyer.spendSustainiumCredits(squareValue);
+//				seller.earnSustainiumCredits(squareValue);
+//				square.setOwner(buyer);
+//				System.out.printf("%nTrade complete! %s now owns %s.%n", buyer.getDisplayName(), square.getName().getFormattedName());
+//			} else {
+//				System.out.println(buyer.getDisplayName() + " does not have enough credits.");
+//			}
+//		} else {
+//			System.out.println("Trade cancelled by one or both parties.");
+//		}
+//	}
 
 	public static String promptYesNo(String message) {
 		while (true) {
@@ -586,107 +577,93 @@ public class GameEngine {
 	 * 
 	 * @param seller
 	 */
-	public static void initiateTradeAnySquare(Player seller) {
-		System.out.println("\n=== Trade Any Square ===");
-		System.out.println("Select squares to trade (comma-separated numbers):");
+	public static boolean resellAnySquare(Player seller) {
+	    System.out.println("\n=== Resell A Square ===");
+	    
+	    // 1. List owned squares:
+	    List<OwnableSquare> ownedSquares = new ArrayList<>();
+	    int index = 1;
+	    for (Square square : board.getSquares()) {
+	        if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(seller)) {
+	            System.out.println(index + ". " + ownableSquare.getName().getName());
+	            ownedSquares.add(ownableSquare);
+	            index++;
+	        }
+	    }
 
-		// Display all squares owned by the player
-		List<OwnableSquare> ownedSquares = new ArrayList<>();
-		int index = 1;
-		for (Square square : board.getSquares()) {
-			if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(seller)) {
-				System.out.println(index + ". " + ownableSquare.getName().getName());
-				ownedSquares.add(ownableSquare);
-				index++;
-			}
-		}
+	    if (ownedSquares.isEmpty()) {
+	        System.out.println("You don't own any squares to sell.");
+	        return false;
+	    }
+	    System.out.println("0. Cancel");
 
-		if (ownedSquares.isEmpty()) {
-			System.out.println("You don't own any squares to trade.");
-			return;
-		}
+	    // 2. Let the seller choose which square to sell:
+	    int squareChoice = promptForValidInt("Enter the number of the square to sell, or 0 to cancel:", 0, ownedSquares.size(), sc);
+	    if (squareChoice == 0) {
+	        System.out.println("Cancelled resale.");
+	        return false;
+	    }
+	    OwnableSquare chosenSquare = ownedSquares.get(squareChoice - 1);
 
-		// Get the player's choice of squares to trade
-		System.out.print("Enter the numbers of the squares to trade (e.g., 1,2,3): ");
-		String squareChoices = sc.nextLine().trim();
-		String[] choices = squareChoices.split(",");
+	    int squareValue = (chosenSquare instanceof DevelopableSquare devSquare)
+	            ? devSquare.getTotalDevelopmentValue()
+	            : chosenSquare.getCostToBuy();
 
-		List<OwnableSquare> squaresToTrade = new ArrayList<>();
-		for (String choice : choices) {
-			try {
-				int squareChoice = Integer.parseInt(choice.trim()) - 1;
-				if (squareChoice >= 0 && squareChoice < ownedSquares.size()) {
-					squaresToTrade.add(ownedSquares.get(squareChoice));
-				} else {
-					System.out.println("Invalid choice: " + choice);
-					return;
-				}
-			} catch (NumberFormatException e) {
-				System.out.println("Invalid input: " + choice);
-				return;
-			}
-		}
+	    // 3. List potential buyers (exclude seller and filter by credit):
+	    List<Player> potentialBuyers = new ArrayList<>();
+	    int buyerIndex = 1;
+	    System.out.println("\nPotential Buyers:");
+	    for (Player player : players) {
+	        if (!player.equals(seller) && player.getCredits() >= squareValue) {
+	            System.out.println(buyerIndex + ". " + player.getDisplayName() + " (Credits: " + player.getCredits() + ")");
+	            potentialBuyers.add(player);
+	            buyerIndex++;
+	        }
+	    }
+	    if (potentialBuyers.isEmpty()) {
+	        System.out.println("No players have enough credits to buy this square.");
+	        return false;
+	    }
+	    System.out.println("0. Cancel");
 
-		// Get the player's choice of credits to include in the trade
-		int creditsToTrade = promptForValidInt("Enter the number of credits to include in the trade (0 for none):", 0,
-				seller.getCredits(), sc);
+	    // 4. Seller chooses buyer:
+	    int buyerChoice = promptForValidInt("Enter the number of the buyer or 0 to cancel:", 0, potentialBuyers.size(), sc);
+	    if (buyerChoice == 0) {
+	        System.out.println("Cancelled resale.");
+	        return false;
+	    }
+	    Player buyer = potentialBuyers.get(buyerChoice - 1);
 
+	    // 5. Display trade details:
+	    System.out.println("\n=== Trade Proposal ===");
+	    System.out.println("Seller: " + seller.getDisplayName());
+	    System.out.println("Buyer: " + buyer.getDisplayName());
+	    System.out.println("Square: " + chosenSquare.getName().getName());
+	    System.out.println("Cost: " + squareValue + " Sustainium Credits");
 
-		// Select a buyer
-		System.out.println("Select a buyer:");
-		for (int i = 0; i < players.size(); i++) {
-			Player player = players.get(i);
-			if (!player.equals(seller)) {
-				System.out.println((i + 1) + ". " + player.getDisplayName());
-			}
-		}
+	    // 6. Confirmations:
+	    String buyerDecision = promptYesNo(buyer.getDisplayName() + ", do you accept this trade?");
+	    if (!buyerDecision.equals("yes")) {
+	        System.out.println("Trade declined by " + buyer.getDisplayName());
+	        return false;
+	    }
 
-		int buyerChoice = promptForValidInt("Enter the number of the buyer:", 1, players.size(), sc);
-		Player buyer = players.get(buyerChoice - 1);
+	    String sellerDecision = promptYesNo(seller.getDisplayName() + ", do you confirm the trade?");
+	    if (!sellerDecision.equals("yes")) {
+	        System.out.println("Trade cancelled by " + seller.getDisplayName());
+	        return false;
+	    }
 
+	    // 7. Execute trade:
+	    buyer.spendSustainiumCredits(squareValue);
+	    seller.earnSustainiumCredits(squareValue);
+	    chosenSquare.setOwner(buyer);
 
-		// Display trade details to the buyer
-		System.out.println("\n=== Trade Proposal ===");
-		System.out.println("Seller: " + seller.getDisplayName());
-		System.out.println("Buyer: " + buyer.getDisplayName());
-		System.out.println("Squares to trade:");
-		for (OwnableSquare square : squaresToTrade) {
-			System.out.println("- " + square.getName().getName());
-		}
-		if (creditsToTrade > 0) {
-			System.out.println("Credits included in trade: " + creditsToTrade);
-		}
+	    typewriter.printWithDelay(chosenSquare.getName().getName() + " is now owned by " + buyer.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
+	    System.out.println(squareValue + " credits transferred from " + buyer.getDisplayName() + " to " + seller.getDisplayName());
+	    System.out.println("Trade complete!");
 
-		// Ask the buyer to accept or decline the trade
-		String buyerDecision = promptYesNo(buyer.getDisplayName() + ", do you accept this trade?");
-		if (!buyerDecision.equals("yes")) {
-			System.out.println("Trade declined by " + buyer.getDisplayName() + ". Trade canceled.");
-			return;
-		}
-
-		// Confirm trade with the seller
-		String sellerDecision = promptYesNo(seller.getDisplayName() + ", do you confirm this trade?");
-		if (!sellerDecision.equals("yes")) {
-			System.out.println("Trade canceled by " + seller.getDisplayName() + ".");
-			return;
-		}
-
-		// Execute the trade
-		// Transfer squares
-		for (OwnableSquare square : squaresToTrade) {
-			square.setOwner(buyer);
-			System.out.println(square.getName().getName() + " is now owned by " + buyer.getDisplayName());
-		}
-
-		// Transfer credits
-		if (creditsToTrade > 0) {
-			seller.spendSustainiumCredits(creditsToTrade);
-			buyer.earnSustainiumCredits(creditsToTrade);
-			System.out.println(creditsToTrade + " credits transferred from " + seller.getDisplayName() + " to "
-					+ buyer.getDisplayName());
-		}
-
-		System.out.println("Trade complete!");
+	    return true;
 	}
 
 	/**
@@ -709,52 +686,64 @@ public class GameEngine {
 	 * @return
 	 */
 	public static boolean playerHasDevelopableSquares(Player player) {
-	    for (Square square : board.getSquares()) {
-	        if (square instanceof DevelopableSquare developableSquare
-	                && developableSquare.isOwnedBy(player)
-	                && board.playerOwnsEntireField(player, developableSquare.getFieldType())
-	                && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
-	            return true; // Player can develop at least one square
-	        }
-	    }
-	    return false; // Player cannot develop any squares
+		for (Square square : board.getSquares()) {
+			if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(player)
+					&& board.playerOwnsEntireField(player, developableSquare.getFieldType())
+					&& developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+				return true; // Player can develop at least one square
+			}
+		}
+		return false; // Player cannot develop any squares
 	}
-	
+
 	/**
 	 * 
 	 * @param player
 	 */
-	public static void developAnySquare(Player player) {
-	    System.out.println("\n=== Develop Any Square ===");
-	    System.out.println("Select a square to develop:");
+	public static boolean developAnySquare(Player player) {
+		System.out.println("\n=== Develop Any Square ===");
+		System.out.println("Select a square to develop:");
+		System.out.println("0. Cancel");
 
-	    // Display all developable squares owned by the player
-	    List<DevelopableSquare> developableSquares = new ArrayList<>();
-	    int index = 1;
-	    for (Square square : board.getSquares()) {
-	        if (square instanceof DevelopableSquare developableSquare
-	                && developableSquare.isOwnedBy(player)
-	                && board.playerOwnsEntireField(player, developableSquare.getFieldType())
-	                && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
-	            System.out.println(index + ". " + developableSquare.getName().getName() + " (Development Level: " + developableSquare.getDevelopmentLevel() + ")");
-	            developableSquares.add(developableSquare);
-	            index++;
-	        }
-	    }
 
-	    if (developableSquares.isEmpty()) {
-	        System.out.println("You do not own any squares that can be developed.");
-	        return;
-	    }
+		// Display all developable squares owned by the player
+		List<DevelopableSquare> developableSquares = new ArrayList<>();
+		int index = 1;
+		for (Square square : board.getSquares()) {
+			if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(player)
+					&& board.playerOwnsEntireField(player, developableSquare.getFieldType())
+					&& developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+				System.out.println(index + ". " + developableSquare.getName().getName() + " (Current Development Level: "
+						+ developableSquare.getDevelopmentLevel() + ") | Cost to Develop: " + developableSquare.getDevelopmentCost());
+				developableSquares.add(developableSquare);
+				index++;
+			}
+		}
 
-	    // Get the player's choice
-	    int choice = promptForValidInt("Enter the number of the square to develop:", 1, developableSquares.size(), sc);
-	    DevelopableSquare selectedSquare = developableSquares.get(choice - 1);
+		if (developableSquares.isEmpty()) {
+			System.out.println("You do not own any squares that can be developed.");
+			return false; // no development
+		}
 
-	    // Develop the selected square
-	    selectedSquare.develop(player, board);
-	}
+		// Get the player's choice
+		int choice = promptForValidInt("Enter the number of the square to develop, or 0 to cancel:", 0, developableSquares.size(), sc);
+		
+		// allows player to return to the previous menu
+		if (choice == 0) {
+		    return false; // no development
+		};
+		
+		DevelopableSquare selectedSquare = developableSquares.get(choice - 1);
 	
+		// Can ONLY develop if player has sufficient credits
+		if(player.getCredits() >= selectedSquare.getDevelopmentCost()) {
+			// Develop the selected square
+			selectedSquare.develop(player, board);
+			return true; // development took place for this turn
+		} else {
+			typewriter.printWithDelay("You do not have enough credits!", DEFAULT_TEXT_DELAY_SPEED);
+			return false;
+		}
+	}
 
-   
 }
