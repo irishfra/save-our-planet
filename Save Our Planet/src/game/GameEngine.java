@@ -412,6 +412,13 @@ public class GameEngine {
 
 			// Start by building the output line with the square name:
 			line.append(pos).append(". ").append(sq.getName().getName());
+			
+			// displaying field names for those areas whose fields are less clear
+			if(sq instanceof DevelopableSquare devSq) {
+				if(devSq.getFieldType() != FieldType.PLANET) {
+					line.append(" (" + devSq.getFieldType().getName() + ") ");
+				}
+			}
 
 			// If it's an OwnableSquare, display ownership
 			if (sq instanceof OwnableSquare ownable) {
@@ -441,7 +448,7 @@ public class GameEngine {
 	 * @param sc
 	 * @return
 	 */
-	public static int promptForValidInt1(String message, int min, int max, Scanner sc) {
+	public static int promptForValidInt(String message, int min, int max, Scanner sc) {
 	    while (true) {
 	    	typewriter.printWithDelay(message, DEFAULT_TEXT_DELAY_SPEED);
 	        try {
@@ -493,8 +500,6 @@ public class GameEngine {
 	}
 	
 	/**
-<<<<<<< HEAD
-<<<<<<< HEAD
 	 * Takes a break from printing of a specified time to allow Players to adjust
 	 * to typewriter printing mixed in with block printing of maps etc.
 	 * @param delay
@@ -553,7 +558,7 @@ public class GameEngine {
 	    }
 
 	    // Get the player's choice of credits to include in the trade
-	    int creditsToTrade = promptForValidInt1("Enter the number of credits to include in the trade (0 for none):", 0, seller.getCredits(), sc);
+	    int creditsToTrade = promptForValidInt("Enter the number of credits to include in the trade (0 for none):", 0, seller.getCredits(), sc);
 
 	    // Select a buyer
 	    System.out.println("Select a buyer:");
@@ -564,7 +569,7 @@ public class GameEngine {
 	        }
 	    }
 
-	    int buyerChoice = promptForValidInt1("Enter the number of the buyer:", 1, players.size(), sc);
+	    int buyerChoice = promptForValidInt("Enter the number of the buyer:", 1, players.size(), sc);
 	    Player buyer = players.get(buyerChoice - 1);
 
 	    // Display trade details to the buyer
