@@ -480,30 +480,6 @@ public class GameEngine {
 	        System.out.println("Trade cancelled by one or both parties.");
 	    }
 	}
-
-	/**
-	 * 
-	 * @param message
-	 * @param min
-	 * @param max
-	 * @param sc
-	 * @return
-	 */
-	public static int promptForValidInt(String message, int min, int max, Scanner sc) {
-	    while (true) {
-	        System.out.println(message);
-	        try {
-	            int input = Integer.parseInt(sc.nextLine());
-	            if (input >= min && input <= max) {
-	                return input;
-	            } else {
-	                System.out.println("Please enter a number between " + min + " and " + max + ".");
-	            }
-	        } catch (NumberFormatException e) {
-	            System.out.println("Invalid input. Please enter a number.");
-	        }
-	    }
-	}
 	
 	public static String promptYesNo(String message) {
 	    while (true) {
@@ -518,6 +494,7 @@ public class GameEngine {
 	
 	/**
 <<<<<<< HEAD
+<<<<<<< HEAD
 	 * Takes a break from printing of a specified time to allow Players to adjust
 	 * to typewriter printing mixed in with block printing of maps etc.
 	 * @param delay
@@ -528,7 +505,9 @@ public class GameEngine {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-=======
+	}
+		
+	/**
 	 * 
 	 * @param seller
 	 */
@@ -630,6 +609,7 @@ public class GameEngine {
 
 	    System.out.println("Trade complete!");
 	}
+
 	
 	/**
 	 * 
@@ -643,7 +623,6 @@ public class GameEngine {
 	        }
 	    }
 	    return false; // Player owns no squares
->>>>>>> refs/remotes/origin/updatedFRA
 	}
 
 }
