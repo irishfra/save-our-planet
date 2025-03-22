@@ -120,6 +120,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param player
 	 */
 	public void develop(Player player, Board board) {
+		StringBuilder sb = new StringBuilder();
 		
 		// Player cannot develop if they do not own all areas in a field
 		if (!board.playerOwnsEntireField(player, this.getFieldType())) {
@@ -149,14 +150,19 @@ public abstract class DevelopableSquare extends OwnableSquare {
 
 					// Deduct credits and increase development level
 					player.spendSustainiumCredits(this.getDevelopmentCost());
+					
+					sb.append(player.getDisplayName() + " paid " +
+							this.getDevelopmentCost() + " Sustainium Credits to develop "
+							+ this.getName().getFormattedName() + " from Level " + (developmentLevel) + " ("
+							+ prevName);
+					
+					// DEVELOPMENT HAPPENS HERE
 					this.developmentLevel++;
 					player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
 					String newName = getDevelopmentName(); // Get next level name
 
-					typewriter.printWithDelay(player.getDisplayName() + " developed "
-							+ this.getName().getFormattedName() + " from Level " + (developmentLevel - 1) + " ("
-							+ prevName + ") to Level " + developmentLevel + " (" + newName + ").",
-							DEFAULT_TEXT_DELAY_SPEED);
+					sb.append(") to Level " + developmentLevel + " (" + newName + ").");
+					typewriter.printWithDelay(sb.toString(), DEFAULT_TEXT_DELAY_SPEED);
 					typewriter.printWithDelay(
 							player.getDisplayName() + " also lost " + this.getDevelopmentCarbonPointDeduction()
 									+ " Carbon Points for establishing this new development!",

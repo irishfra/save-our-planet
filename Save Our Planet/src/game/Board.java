@@ -180,19 +180,19 @@ public class Board {
 	 */
 	public boolean playerOwnsEntireField(Player player, FieldType field) {
 	    if (!fields.containsKey(field)) {
-	        System.out.println("Field " + field.getName() + " does not exist."); // Debug log
+	        // System.out.println("Field " + field.getName() + " does not exist."); // Debug log
 	        return false;
 	    }
 
 	    List<DevelopableSquare> squaresInField = fields.get(field);
 	    for (DevelopableSquare square : squaresInField) {
 	        if (!square.isOwnedBy(player)) {
-	            System.out.println(player.getName() + " does NOT own " + square.getName().getName()); // Debug log
+	            // System.out.println(player.getName() + " does NOT own " + square.getName().getName()); // Debug log
 	            return false;
 	        }
 	    }
 
-	    System.out.println(player.getName() + " owns the entire " + field.getName() + " field!"); // Debug log
+	    // System.out.println(player.getName() + " owns the entire " + field.getName() + " field!"); // Debug log
 	    return true;
 	}
 	
