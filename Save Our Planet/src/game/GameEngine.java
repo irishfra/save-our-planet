@@ -107,6 +107,7 @@ public class GameEngine {
 			try {
 				playerInput = Integer.parseInt(sc.nextLine());
 				if (playerInput < MINIMUM_PLAYERS_NUMBER || playerInput > MAXIMUM_PLAYERS_NUMBER) {
+					
 					typewriter.printWithDelay("Please enter a number between 2 and 4.", DEFAULT_TEXT_DELAY_SPEED);
 					validInput = false;
 				} else {
@@ -134,6 +135,7 @@ public class GameEngine {
 			playerTally++;
 		}
 	}
+
 
 	/**
 	 * 
@@ -303,7 +305,7 @@ public class GameEngine {
 			typewriter.printWithDelay("Enter your choice: ", DEFAULT_TEXT_DELAY_SPEED);
 			try {
 				int userChoice = Integer.parseInt(sc.nextLine());
-
+				
 				Runnable chosenAction = actionMap.get(userChoice);
 				if (chosenAction != null) {
 					chosenAction.run();
@@ -315,10 +317,10 @@ public class GameEngine {
 					}
 					return false; // Continue turn for other actions
 				} else {
-					System.out.println("Invalid selection. Please try again.");
+					typewriter.printWithDelay("Invalid selection. Please try again.", DEFAULT_TEXT_DELAY_SPEED);
 				}
 			} catch (NumberFormatException e) {
-				System.out.println("Invalid input. Please enter a number.");
+				typewriter.printWithDelay("Invalid input. Please enter a number.", DEFAULT_TEXT_DELAY_SPEED);
 			}
 
 		}
@@ -329,11 +331,13 @@ public class GameEngine {
 	 */
 	public static void quitGame(Player quitter) {
 
+		// Notifies everyone that someone has decided to quit
 	    if (quitter != null) {
 	        typewriter.printWithDelay(quitter.getDisplayName() + " has chosen to quit the game, ending the game for all players.",
 	                DEFAULT_TEXT_DELAY_SPEED);
 	    }
 
+		//If no players are left, end the game immediately
 	    if (players.isEmpty()) {
 	        System.out.println("All players have quit. No winner.");
 	        System.exit(0);
@@ -351,16 +355,17 @@ public class GameEngine {
 	    }
 
 	    Player winner = players.get(0);
+	    
+		//Print out all player's final scores (only 1 line each so max 4 lines - I think it would be nice to see as a Player)
+		System.out.println("Final scores:");
+		System.out.println("---------------------------------------------------------");
+		for (Player player : players) {
+			System.out.println(player.getName() + " - Carbon Points: " + player.getCarbonPoints()
+				+ ", Sustainium Credits: " + player.getCredits() + "\n");
+		}
 
 	    // Print winner ASCII art
-	    typewriter.printWithDelay(ascii.getWinnerArt(winner), 1);
-
-	    typewriter.printWithDelay("Player ranking:", DEFAULT_TEXT_DELAY_SPEED);
-	    for (Player player : players) {
-	        player.displayPlayerInfo(board);
-	    }
-
-	    System.exit(0); // End the program after displaying results
+	    typewriter.printWithDelay(ascii.getWinnerArt(winner), DEFAULT_TEXT_DELAY_SPEED);
 	}
 
 	// need to implement file reader for reading in of rules
