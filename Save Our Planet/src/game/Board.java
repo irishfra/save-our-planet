@@ -19,6 +19,10 @@ public class Board {
 	 * Set total number of squares that make up the board.
 	 */
 	public static final int TOTAL_SQUARES = 12;
+	
+	public static final TypewriterEffect typewriter = GameEngine.typewriter;
+	
+	public static final int DEFAULT_TEXT_DELAY_SPEED = GameEngine.DEFAULT_TEXT_DELAY_SPEED;
 
 	private List<Square> squares;
 
@@ -144,16 +148,28 @@ public class Board {
 			passStart(player);
 		}
 		landedSquare.onLanding(player, this);
+		
+		// displays the player's resources before their turn
+		player.displayPlayerResources();
 	}
 
 	/**
+	 * Called when a player passes the Start square.
+     * Awards Sustainium Credits and triggers Carbon Points Reduction.
 	 * 
 	 * @param player
 	 * @param board
 	 */
 	public void passStart(Player player) {
+		// Awarding SC
 		player.earnSustainiumCredits(StartSquare.PASSING_START_REWARD);
-		System.out.println(player.getDisplayName() + " earned Credits while visiting HQ");
+		
+		// Notifying the Player about these awarded credits
+		typewriter.printWithDelay(player.getDisplayName() + ", you passed Start and earned " 
+        + StartSquare.PASSING_START_REWARD + " Sustainium Credits for your conservation efforts!", DEFAULT_TEXT_DELAY_SPEED);
+		
+		// Applying carbon points reduction
+		player.passStartCarbonPointsReduction(this); //output message is within method
 	}
 
 	/**
@@ -208,3 +224,4 @@ public class Board {
 	}
 
 }
+

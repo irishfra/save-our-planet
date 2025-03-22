@@ -15,6 +15,12 @@ public class TypewriterEffect {
 	 * @param delay
 	 */
     public void printWithDelay(String text, int delay) {
+        // If text contains ANSI escape codes, just print it all at once
+        if (text.contains("\u001B") || text.contains("\033[")) {
+            System.out.println(text);
+            return;
+        }
+        
         for (char c : text.toCharArray()) {
             System.out.print(c);
             try {
