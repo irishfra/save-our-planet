@@ -84,7 +84,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 			return ""; // no development name; nothing returned
 		}
 		
-	    if (developmentLevel <= 0 || developmentLevel > devNames.size()) {
+	    if (developmentLevel < 0 || developmentLevel > devNames.size()) {
 	        return "Unknown Development Level";
 	    }
 	    

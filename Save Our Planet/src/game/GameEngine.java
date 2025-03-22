@@ -23,7 +23,7 @@ public class GameEngine {
 	 */
 	public static final TypewriterEffect typewriter = new TypewriterEffect();
 
-	public static final int DEFAULT_TEXT_DELAY_SPEED = 0; // 20
+	public static final int DEFAULT_TEXT_DELAY_SPEED = 20; // 20
 
 	/**
 	 * 
@@ -35,6 +35,8 @@ public class GameEngine {
 	public static final int MINIMUM_PLAYERS_NUMBER = 2;
 
 	public static final int MAXIMUM_PLAYERS_NUMBER = 4;
+	
+	public static final AsciiDisplay ascii = new AsciiDisplay();
 
 	public static ArrayList<Player> players = new ArrayList<Player>();
 	public static Dice dice = new Dice();
@@ -46,7 +48,7 @@ public class GameEngine {
 	 */
 	public static void main(String[] args) {
 
-		typewriter.printWithDelay("Welcome to Save Our Planet!", DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay(ascii.getWelcomeArt(), 1);
 
 		setNumberOfPlayersAndNames();
 
@@ -328,29 +330,38 @@ public class GameEngine {
 	 */
 	public static void quitGame(Player quitter) {
 
-		// If quittingPlayer is not null, remove them from the game
-		if (quitter != null) {
-			System.out.println(
-					quitter.getDisplayName() + " has chosen to quit the game ending the game for all players.");
-			players.remove(quitter);
-		}
+	    if (quitter != null) {
+	        typewriter.printWithDelay(quitter.getDisplayName() + " has chosen to quit the game, ending the game for all players.",
+	                DEFAULT_TEXT_DELAY_SPEED);
+	    }
 
-		// If no players are left, end the game immediately
-		if (players.isEmpty()) {
-			System.out.println("All players have quit. No winner.");
-			System.exit(0);
-		}
+	    if (players.isEmpty()) {
+	        System.out.println("All players have quit. No winner.");
+	        System.exit(0);
+	    }
 
-		System.out.println("Game is over! Final scores and winner: ");
+	    System.out.println("Game is over! Final scores and winner: ");
 
-		Collections.sort(players, new CompareForDeterminingWinner());
+	    // Sort the players by score
+	    Collections.sort(players, new CompareForDeterminingWinner());
 
-		Player winner = players.get(0);
+	    // Remove the quitter if present, then add them at the end
+	    if (quitter != null && players.contains(quitter)) {
+	        players.remove(quitter);
+	        players.add(quitter); // Put the quitter in last place
+	    }
 
-		AsciiDisplay.displayWinner(winner);
+	    Player winner = players.get(0);
 
-		System.exit(0); // Immediately stops execution
+	    // Print winner ASCII art
+	    typewriter.printWithDelay(ascii.getWinnerArt(winner), 1);
 
+	    typewriter.printWithDelay("Player ranking:", DEFAULT_TEXT_DELAY_SPEED);
+	    for (Player player : players) {
+	        player.displayPlayerInfo(board);
+	    }
+
+	    System.exit(0); // End the program after displaying results
 	}
 
 	// need to implement file reader for reading in of rules

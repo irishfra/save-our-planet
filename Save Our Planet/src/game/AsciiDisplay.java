@@ -10,7 +10,7 @@ public class AsciiDisplay {
 
 
 	// Method to display the welcome screen
-	public static void displayWelcome() {
+	public String getWelcomeArt() {
 	        String welcomeArt = """
 	              .     .       .  *        .       .       .   *        .        .
 	        .       .   *            *        .        *        .       .
@@ -27,11 +27,11 @@ public class AsciiDisplay {
 	        👽 "Greetings, Ambassadors! Get ready for an epic quest to save our universe!" 👽
 	        """;
 
-	        System.out.println(welcomeArt);
+	        return welcomeArt;
 	    }
 
 	    // Method to display the winner screen
-	    public static void displayWinner(Player winner) {
+	    public String getWinnerArt(Player winner) {
 	        String winnerArt = """
 	            
 	                .     .  *        .       .       .   *        .        .
@@ -60,7 +60,7 @@ public class AsciiDisplay {
 	                          GAME OVER.
 	        """;
 
-	        System.out.println(winnerArt);
+	        return winnerArt;
 	    }
 
 
