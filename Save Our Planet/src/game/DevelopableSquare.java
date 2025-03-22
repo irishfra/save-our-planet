@@ -72,8 +72,9 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param isOwned
 	 */
 	public DevelopableSquare(SquareName name, int costToBuy) {
-		super(name, costToBuy);
-		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
+	    super(name, costToBuy);
+	    this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // Start at level 0 (undeveloped).
+	    this.developmentNames = name.getDevelopmentNames(); // Initialize developmentNames
 	}
 
 	public String getDevelopmentName() {
@@ -112,30 +113,34 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param player
 	 */
 	public void develop(Player player, Board board) {
+	    // Check if the player owns the entire field
 	    if (!board.playerOwnsEntireField(player, this.getFieldType())) {
-	        System.out.println("Cannot be developed.");
+	        System.out.println("You do not own all squares in this field. Cannot develop.");
 	        return;
-	    } else {
-	        if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
-	            if (player.getCredits() >= this.getDevelopmentCost()) {
-	                String prevName = getDevelopmentName();
-
-	                player.spendSustainiumCredits(this.getDevelopmentCost());
-	                this.developmentLevel++;
-	                player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-	                String newName = getDevelopmentName(); // Get next level name
-
-	                System.out.println(player.getDisplayName() + " developed " + this.getName().getFormattedName()
-	                        + " from Level " + (developmentLevel - 1) + " (" + prevName + ") to Level "
-	                        + developmentLevel + " (" + newName + ").");
-	            } else {
-	                System.out.println("Not enough credits to develop.");
-	            }
-	        } else {
-	            System.out.println("Max development reached.");
-	        }
 	    }
+
+	    // Check if the square is already at the maximum development level
+	    if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL) {
+	        System.out.println("This square is already fully developed.");
+	        return;
+	    }
+
+	    // Check if the player has enough credits
+	    int developmentCost = this.getDevelopmentCost();
+	    if (player.getCredits() < developmentCost) {
+	        System.out.println("You do not have enough credits to develop this square.");
+	        return;
+	    }
+
+	    // Deduct credits and increase development level
+	    player.spendSustainiumCredits(developmentCost);
+	    this.developmentLevel++;
+	    player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
+
+	    System.out.println(player.getDisplayName() + " developed " + this.getName().getFormattedName()
+	            + " to Level " + developmentLevel + " (" + this.getDevelopmentName() + ").");
 	}
+	    
 
 	/**
 	 * @return the developmentLevel
