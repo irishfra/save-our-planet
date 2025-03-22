@@ -26,7 +26,7 @@ public interface Actions {
 	 * @param square square to be invested in
 	 * @param amount value to be invested
 	 */
-	void investInDevelopment(DevelopableSquare square);
+	boolean investInDevelopment(DevelopableSquare square);
 	
 	/**
 	 * Tax to pay to owner of a square

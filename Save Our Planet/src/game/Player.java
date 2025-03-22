@@ -339,13 +339,13 @@ public class Player implements Actions {
 	 * @param square - square Player has landed on and wants to invest in.
 	 */
 	@Override
-	public void investInDevelopment(DevelopableSquare square) {
+	public boolean investInDevelopment(DevelopableSquare square) {
 		Player owner = square.getOwner(); // Retrieve the owner from the square
 		int investmentAmount = square.getInvestmentCost(); // logic handled externally
 
 		if (owner == null) {
 			typewriter.printWithDelay("Error: No owner for this square. Cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
-			return;
+			return false; // failed investment
 		}
 
 		if (this.credits.hasEnough(investmentAmount)) {
@@ -365,8 +365,10 @@ public class Player implements Actions {
 					+ square.getInvestmentCarbonPointDeduction(), DEFAULT_TEXT_DELAY_SPEED);
 			typewriter.printWithDelay("Owner of square, " + owner.getDisplayName() + ", received " + investmentAmount + " Sustainium Credits.",
 					DEFAULT_TEXT_DELAY_SPEED);
+			return true; // successful investment
 		} else {
 			typewriter.printWithDelay("Sorry, not enough credits, cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
+			return false; // failed investment
 		}
 	}
 
@@ -428,8 +430,8 @@ public class Player implements Actions {
 				this.cannotPayCredits(target);
 			}
 
-			System.out.println(this.getDisplayName() + " must also pay a Carbon points tax for reckless resource syphoning.");
-			System.out.println(this.getDisplayName() + " gains " + STEAL_CARBON_TAX + " Carbon points.");
+			typewriter.printWithDelay(this.getDisplayName() + " must also take on " + STEAL_CARBON_TAX + " Carbon Points from "
+					 + target.getDisplayName() + " for reckless resource siphoning.", DEFAULT_TEXT_DELAY_SPEED);
 			this.increaseCarbonPoints(STEAL_CARBON_TAX);
 		}
 	}
@@ -598,7 +600,7 @@ public class Player implements Actions {
 	
 		// Notify the player
 		System.out.println(this.getDisplayName() + ", your Carbon Points have been reduced by " 
-			+ carbonPointsReduction + " points :) \nNew balance: " + this.carbonPoints + " Carbon Points.");
+			+ carbonPointsReduction + " points!\nNew balance: " + this.getCarbonPoints() + " Carbon Points.");
 	}
 	
 	/**
