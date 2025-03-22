@@ -83,6 +83,11 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		if (devNames == null || devNames.isEmpty()) {
 			return ""; // no development name; nothing returned
 		}
+		
+	    if (developmentLevel <= 0 || developmentLevel > devNames.size()) {
+	        return "Unknown Development Level";
+	    }
+	    
 		return developmentLevel == BASE_DEVELOPMENT_LEVEL ? UNDEVELOPED_SQUARE_NAME
 				: this.getName().getDevelopmentNames().get(developmentLevel - 1);
 	}
@@ -122,10 +127,10 @@ public abstract class DevelopableSquare extends OwnableSquare {
 				if (player.getCredits() >= this.getDevelopmentCost()) {
 					String prevName = getDevelopmentName();
 
-					player.spendSustainiumCredits(this.getDevelopmentCost());
-					this.developmentLevel++;
-					player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-					String newName = getDevelopmentName(); // Get next level name
+	                player.spendSustainiumCredits(this.getDevelopmentCost());
+	                this.developmentLevel++;
+	                player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
+	                String newName = getDevelopmentName(); // Get next level name
 
 					typewriter.printWithDelay(
 							player.getDisplayName() + " developed " + this.getName().getFormattedName()
@@ -255,4 +260,13 @@ public abstract class DevelopableSquare extends OwnableSquare {
 
 	public abstract FieldType getFieldType(); // Each subclass defines its type
 
+	/**
+	 * 
+	 * @return
+	 */
+	public List<String> getDevelopmentNames() {
+	    return this.developmentNames;
+	}
 }
+
+
