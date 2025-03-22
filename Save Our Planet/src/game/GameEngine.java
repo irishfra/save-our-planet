@@ -23,7 +23,7 @@ public class GameEngine {
 	 */
 	public static final TypewriterEffect typewriter = new TypewriterEffect();
 
-	public static final int DEFAULT_TEXT_DELAY_SPEED = 20; // 20
+	public static final int DEFAULT_TEXT_DELAY_SPEED = 0; // 20
 
 	/**
 	 * 
@@ -175,8 +175,7 @@ public class GameEngine {
 			} while (rolledValues.contains(totalRoll)); // Keep rolling if value is already taken
 
 			rolledValues.add(totalRoll); // Store unique roll
-			// player.setPosition(totalRoll); was setting players to the position of their
-			// roll???
+			player.setTurnOrderRoll(totalRoll); // this is what gets compared
 
 			typewriter.printWithDelay("Player " + playerTally + " rolled " + totalRoll, DEFAULT_TEXT_DELAY_SPEED);
 			playerTally++;

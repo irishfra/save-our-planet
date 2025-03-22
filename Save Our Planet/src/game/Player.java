@@ -49,6 +49,7 @@ public class Player implements Actions {
 	private CarbonPoints carbonPoints;
 	private SustainiumCredits credits;
 	private int position;
+	private int turnOrderRoll;
 
 	/**
 	 * Constructor to create a player.
@@ -62,6 +63,21 @@ public class Player implements Actions {
 		this.carbonPoints = new CarbonPoints();
 	}
 
+	/**
+	 * 
+	 * @return
+	 */
+	public int getTurnOrderRoll() {
+	    return turnOrderRoll;
+	}
+
+	/**
+	 * 
+	 * @param roll
+	 */
+	public void setTurnOrderRoll(int roll) {
+	    this.turnOrderRoll = roll;
+	}
 	/**
 	 *
 	 * @return name of Player
