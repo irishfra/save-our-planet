@@ -11,9 +11,9 @@ import java.util.List;
 public abstract class DevelopableSquare extends OwnableSquare {
 
 	// constants
-	
+
 	public static final TypewriterEffect typewriter = GameEngine.typewriter;
-	
+
 	public static final int DEFAULT_TEXT_DELAY_SPEED = GameEngine.DEFAULT_TEXT_DELAY_SPEED;
 
 	/**
@@ -75,7 +75,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	public DevelopableSquare(SquareName name, int costToBuy) {
 		super(name, costToBuy);
-		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // default to start with
+		this.developmentLevel = BASE_DEVELOPMENT_LEVEL; // Start at level 0 (undeveloped).
+		this.developmentNames = name.getDevelopmentNames(); // Initialize developmentNames
 	}
 
 	public String getDevelopmentName() {
@@ -83,17 +84,18 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		if (devNames == null || devNames.isEmpty()) {
 			return ""; // no development name; nothing returned
 		}
-		
-	    if (developmentLevel < BASE_DEVELOPMENT_LEVEL || developmentLevel > devNames.size()) {
-	        return "Unknown Development Level";
-	    }
-	    
+
+		if (developmentLevel < BASE_DEVELOPMENT_LEVEL || developmentLevel > devNames.size()) {
+			return "Unknown Development Level";
+		}
+
 		return developmentLevel == BASE_DEVELOPMENT_LEVEL ? UNDEVELOPED_SQUARE_NAME
 				: this.getName().getDevelopmentNames().get(developmentLevel - 1);
 	}
-	
+
 	/**
 	 * THE COST TO DEVELOP A SQUARE FROM ONE LEVEL TO THE NEXT.
+	 * 
 	 * @return
 	 */
 	public int getDevelopmentCost() {
@@ -102,7 +104,6 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel]);
 	}
 
-	
 	public void setDevelopmentNames(String... names) {
 		this.developmentNames = List.of(names);
 	}
@@ -119,33 +120,48 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @param player
 	 */
 	public void develop(Player player, Board board) {
+		
+		// Player cannot develop if they do not own all areas in a field
 		if (!board.playerOwnsEntireField(player, this.getFieldType())) {
 			typewriter.printWithDelay("Cannot be developed.", DEFAULT_TEXT_DELAY_SPEED);
 			return;
-		} else {
+		}
+
+		// Validate that the player owns all areas in this field to develop
+		if (board.playerOwnsEntireField(player, this.getFieldType())) {
+
+			// Cannot develop if already at the maximum development level
+			if (developmentLevel >= MAXIMUM_DEVELOPMENT_LEVEL) {
+				typewriter.printWithDelay("This area is already fully developed", DEFAULT_TEXT_DELAY_SPEED);
+				return;
+			}
+
+			// Player cannot develop with insufficient credits
+			if (player.getCredits() < this.getDevelopmentCost()) {
+				System.out.println("You do not have enough credits to develop this area.");
+				return;
+			}
+			
+			// If level is less than the max development level, it can still be developed
 			if (developmentLevel < MAXIMUM_DEVELOPMENT_LEVEL) {
 				if (player.getCredits() >= this.getDevelopmentCost()) {
 					String prevName = getDevelopmentName();
 
-	                player.spendSustainiumCredits(this.getDevelopmentCost());
-	                this.developmentLevel++;
-	                player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
-	                String newName = getDevelopmentName(); // Get next level name
+					// Deduct credits and increase development level
+					player.spendSustainiumCredits(this.getDevelopmentCost());
+					this.developmentLevel++;
+					player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
+					String newName = getDevelopmentName(); // Get next level name
 
-					typewriter.printWithDelay(
-							player.getDisplayName() + " developed " + this.getName().getFormattedName()
-							+ " from Level " + (developmentLevel - 1) + " (" + prevName + ") to Level "
-							+ developmentLevel + " (" + newName + ").",
+					typewriter.printWithDelay(player.getDisplayName() + " developed "
+							+ this.getName().getFormattedName() + " from Level " + (developmentLevel - 1) + " ("
+							+ prevName + ") to Level " + developmentLevel + " (" + newName + ").",
 							DEFAULT_TEXT_DELAY_SPEED);
 					typewriter.printWithDelay(
 							player.getDisplayName() + " also lost " + this.getDevelopmentCarbonPointDeduction()
-							+ " Carbon Points for establishing this new development!",
+									+ " Carbon Points for establishing this new development!",
 							DEFAULT_TEXT_DELAY_SPEED);
-				} else {
-					typewriter.printWithDelay("Not enough credits to develop.", DEFAULT_TEXT_DELAY_SPEED);
 				}
-			} else {
-				typewriter.printWithDelay("Max development reached.", DEFAULT_TEXT_DELAY_SPEED);
 			}
 		}
 	}
@@ -174,13 +190,13 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @return
 	 */
 	public int getTotalDevelopmentValue() {
-	    int totalValue = this.getCostToBuy(); // Start with base cost
-	    for (int i = 0; i < developmentLevel - BASE_DEVELOPMENT_LEVEL; i++) {
-	        totalValue += (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[i]);
-	    }
-	    return totalValue;
+		int totalValue = this.getCostToBuy(); // Start with base cost
+		for (int i = 0; i < developmentLevel - BASE_DEVELOPMENT_LEVEL; i++) {
+			totalValue += (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[i]);
+		}
+		return totalValue;
 	}
-	
+
 	/**
 	 * CURRENT COST OF AN AREA BASED ON ITS DEVELOPMENT LEVEL.
 	 */
@@ -190,8 +206,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 		} else {
 			return (int) (this.getCostToBuy() * DEVELOPMENT_COST_MULTIPLIERS[developmentLevel - 1]);
 		}
-	} 
-	
+	}
 
 	/**
 	 * Calculates the cost to invest in another Player's developed area, which in
@@ -231,19 +246,22 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 */
 	@Override
 	public void onLanding(Player player, Board board) {
-	    String landingMessage = this.getName().getOnLandingMessageForLevel(this.getDevelopmentLevel());
-	    typewriter.printWithDelay(player.getDisplayName() + " landed on " + this.getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
-	    typewriter.printWithDelay(landingMessage, DEFAULT_TEXT_DELAY_SPEED);
-	    
+		String landingMessage = this.getName().getOnLandingMessageForLevel(this.getDevelopmentLevel());
+		typewriter.printWithDelay(player.getDisplayName() + " landed on " + this.getName().getFormattedName() + ".",
+				DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay(landingMessage, DEFAULT_TEXT_DELAY_SPEED);
+
 		// If square is not owned
 		if (!isOwned()) {
-			typewriter.printWithDelay("This area is unowned and can be bought for " + this.getCostToBuy() + " credits.", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("This area is unowned and can be bought for " + this.getCostToBuy() + " credits.",
+					DEFAULT_TEXT_DELAY_SPEED);
 			return;
 		}
 
 		// If square is owned by another player, tax is automatically paid
 		if (!isOwnedBy(player)) {
-			typewriter.printWithDelay("This square is owned by " + getOwner().getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("This square is owned by " + getOwner().getDisplayName(),
+					DEFAULT_TEXT_DELAY_SPEED);
 
 			// if not undeveloped, the development level is printed
 			if (this.getDevelopmentLevel() != BASE_DEVELOPMENT_LEVEL) {
@@ -254,7 +272,8 @@ public abstract class DevelopableSquare extends OwnableSquare {
 			player.payTax(this, this.getLandingCost());
 
 		} else { // the Player owns this square themselves
-			typewriter.printWithDelay("You own this square, " + player.getDisplayName() + ".", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("You own this square, " + player.getDisplayName() + ".",
+					DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
@@ -265,8 +284,6 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @return
 	 */
 	public List<String> getDevelopmentNames() {
-	    return this.developmentNames;
+		return this.developmentNames;
 	}
 }
-
-

@@ -211,34 +211,46 @@ public class GameEngine {
 		Map<Integer, String> descriptions = new HashMap<>();
 		int optionNumber = 1;
 
-		// Dynamically add context-based actions:
-		if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
-			actionMap.put(optionNumber, () -> player.buyArea(ownableSquare, board));
-			descriptions.put(optionNumber++, "Buy Area");
-		}
+	    // Dynamically add context-based actions:
+	    if (currentSquare instanceof OwnableSquare ownableSquare && !ownableSquare.isOwned()) {
+	        actionMap.put(optionNumber, () -> player.buyArea(ownableSquare, board));
+	        descriptions.put(optionNumber++, "Buy Area");
+	    }
+	    
+	    if (playerHasDevelopableSquares(player)) {
+            actionMap.put(optionNumber, () -> developAnySquare(player));
+            descriptions.put(optionNumber++, "Develop Square");
+        }
+	    
+	 // Add "Develop Square" option if the player owns the square and can develop it
+	    if (currentSquare instanceof DevelopableSquare developableSquare
+	            && developableSquare.isOwnedBy(player)
+	            && board.playerOwnsEntireField(player, developableSquare.getFieldType())
+	            && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
 
-		// Add "Develop Square" option if the player owns the square and can develop it
-		if (currentSquare instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(player)
-				&& board.playerOwnsEntireField(player, developableSquare.getFieldType())
-				&& developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+	        System.out.println("Player " + player.getDisplayName() + " can develop " + developableSquare.getName().getName());
 
-			if (!player.hasDevelopedThisTurn()) {
-				// Display development cost, current level, and next level name
-				
-				// DO NOT UNCOMMENT - CURRENTLY BREAKS GAME
-//				System.out.println("Development cost: " + developableSquare.getDevelopmentCost() + " credits.");
-//				System.out.println("Current development level: " + developableSquare.getDevelopmentLevel());
-//				System.out.println("Next development level: "
-//						+ developableSquare.getDevelopmentNames().get(developableSquare.getDevelopmentLevel()));
-//
-//				// Add "Develop Square" option to the menu
+	        if (!player.hasDevelopedThisTurn()) {
+	            System.out.println("Development cost: " + developableSquare.getDevelopmentCost() + " credits.");
+	            System.out.println("Current development level: " + developableSquare.getDevelopmentLevel());
+
+	            // Add null check for developmentNames
+	            if (developableSquare.getDevelopmentNames() != null && !developableSquare.getDevelopmentNames().isEmpty()) {
+	                System.out.println("Next development level: " + developableSquare.getDevelopmentNames().get(developableSquare.getDevelopmentLevel()+1));
+	            } else {
+	                System.out.println("No further development names available for " + developableSquare.getName().getName());
+	            }
+	            
+	            // Add "Develop Square" option to the menu
 				actionMap.put(optionNumber, () -> {
 					developableSquare.develop(player, board);
 					player.setHasDevelopedThisTurn(true); // Prevent further development this turn
 					typewriter.printWithDelay("Development successful!", DEFAULT_TEXT_DELAY_SPEED);
 				});
 				descriptions.put(optionNumber++, "Develop Square");
-			}
+			} else {
+				typewriter.printWithDelay("Player " + player.getDisplayName() + " has already developed a square this turn.", DEFAULT_TEXT_DELAY_SPEED);
+	        }
 		}
 
 		// Only show Invest in Development or Steal if both options are available
@@ -619,6 +631,7 @@ public class GameEngine {
 		int creditsToTrade = promptForValidInt("Enter the number of credits to include in the trade (0 for none):", 0,
 				seller.getCredits(), sc);
 
+
 		// Select a buyer
 		System.out.println("Select a buyer:");
 		for (int i = 0; i < players.size(); i++) {
@@ -630,6 +643,7 @@ public class GameEngine {
 
 		int buyerChoice = promptForValidInt("Enter the number of the buyer:", 1, players.size(), sc);
 		Player buyer = players.get(buyerChoice - 1);
+
 
 		// Display trade details to the buyer
 		System.out.println("\n=== Trade Proposal ===");
@@ -689,4 +703,58 @@ public class GameEngine {
 		return false; // Player owns no squares
 	}
 
+	/**
+	 * 
+	 * @param player
+	 * @return
+	 */
+	public static boolean playerHasDevelopableSquares(Player player) {
+	    for (Square square : board.getSquares()) {
+	        if (square instanceof DevelopableSquare developableSquare
+	                && developableSquare.isOwnedBy(player)
+	                && board.playerOwnsEntireField(player, developableSquare.getFieldType())
+	                && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+	            return true; // Player can develop at least one square
+	        }
+	    }
+	    return false; // Player cannot develop any squares
+	}
+	
+	/**
+	 * 
+	 * @param player
+	 */
+	public static void developAnySquare(Player player) {
+	    System.out.println("\n=== Develop Any Square ===");
+	    System.out.println("Select a square to develop:");
+
+	    // Display all developable squares owned by the player
+	    List<DevelopableSquare> developableSquares = new ArrayList<>();
+	    int index = 1;
+	    for (Square square : board.getSquares()) {
+	        if (square instanceof DevelopableSquare developableSquare
+	                && developableSquare.isOwnedBy(player)
+	                && board.playerOwnsEntireField(player, developableSquare.getFieldType())
+	                && developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+	            System.out.println(index + ". " + developableSquare.getName().getName() + " (Development Level: " + developableSquare.getDevelopmentLevel() + ")");
+	            developableSquares.add(developableSquare);
+	            index++;
+	        }
+	    }
+
+	    if (developableSquares.isEmpty()) {
+	        System.out.println("You do not own any squares that can be developed.");
+	        return;
+	    }
+
+	    // Get the player's choice
+	    int choice = promptForValidInt("Enter the number of the square to develop:", 1, developableSquares.size(), sc);
+	    DevelopableSquare selectedSquare = developableSquares.get(choice - 1);
+
+	    // Develop the selected square
+	    selectedSquare.develop(player, board);
+	}
+	
+
+   
 }

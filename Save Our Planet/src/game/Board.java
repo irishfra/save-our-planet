@@ -179,22 +179,21 @@ public class Board {
 	 * @return
 	 */
 	public boolean playerOwnsEntireField(Player player, FieldType field) {
-		if (!fields.containsKey(field))
-			return false; // If the field doesn't exist, return false
+	    if (!fields.containsKey(field)) {
+	        System.out.println("Field " + field.getName() + " does not exist."); // Debug log
+	        return false;
+	    }
 
-		// Step 2: Retrieve the list of DevelopableSquares in this field
-		List<DevelopableSquare> squaresInField = fields.get(field);
+	    List<DevelopableSquare> squaresInField = fields.get(field);
+	    for (DevelopableSquare square : squaresInField) {
+	        if (!square.isOwnedBy(player)) {
+	            System.out.println(player.getName() + " does NOT own " + square.getName().getName()); // Debug log
+	            return false;
+	        }
+	    }
 
-		// Step 3: Iterate over each square and check if the player owns it
-		for (DevelopableSquare square : squaresInField) {
-			if (!square.isOwnedBy(player)) {
-				// System.out.println(player.getName() + " does NOT own " + square.getName());
-				return false; // If even one square is not owned, return false
-			}
-		}
-
-		// Step 4: If we reach here, the player owns ALL squares in the field
-		return true;
+	    System.out.println(player.getName() + " owns the entire " + field.getName() + " field!"); // Debug log
+	    return true;
 	}
 	
 	/**
