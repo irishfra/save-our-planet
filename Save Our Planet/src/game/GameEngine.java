@@ -23,14 +23,14 @@ public class GameEngine {
 	 */
 	public static final TypewriterEffect typewriter = new TypewriterEffect();
 
-	public static final int DEFAULT_TEXT_DELAY_SPEED = 0; // 20
+	public static final int DEFAULT_TEXT_DELAY_SPEED = 10; // 20
 
 	/**
 	 * 
 	 */
 	public static HashSet<String> usedNames = new HashSet<>();
 
-	public static final int TURN_LIMIT_PER_PLAYER = 20;
+	public static final int TURN_LIMIT_PER_PLAYER = 30;
 
 	public static final int MINIMUM_PLAYERS_NUMBER = 2;
 
@@ -51,46 +51,11 @@ public class GameEngine {
 		typewriter.printWithDelay(ascii.getWelcomeArt(), 1);
 
 		setNumberOfPlayersAndNames();
-
-		int turnCounter = 0;
-		int totalTurns = players.size() * TURN_LIMIT_PER_PLAYER;
-
+		
 		establishTurnOrder();
 
-		do {
-
-			for (Player player : players) {
-				System.out.println(); // new line for spacing
-
-				// map of board and updates is displayed at the start of each turn
-				displayBoardMap(board, players);
-
-				typewriter.printWithDelay("\nIt is " + player.getDisplayName() + "'s turn!", DEFAULT_TEXT_DELAY_SPEED);
-
-				// takes a turn
-				player.takeTurn(board, dice);
-
-				boolean turnOver = false;
-
-				while (!turnOver) {
-					turnOver = showDynamicMenu(player, board.getSquare(player.getPosition()));
-				}
-
-				// shows the player's updated balance of resources after a turn
-				player.displayPlayerResources();
-
-				player.resetTurn(); // Call this at the start of the player's turn
-				turnCounter++;
-
-				// displays board and updates at the start of each turn
-				// displayBoardMap(board, players);
-			}
-		} while (turnCounter <= totalTurns);
-
-		// tells players if and when they run out of turns
-		if (turnCounter >= totalTurns) {
-			typewriter.printWithDelay("You're out of turns!", DEFAULT_TEXT_DELAY_SPEED);
-		}
+		playTheGame();
+		
 		quitGame(null);
 	}
 
@@ -127,13 +92,13 @@ public class GameEngine {
 			}
 		} while (!validInput);
 
-		typewriter.printWithDelay("Number of players: " + players.size(), DEFAULT_TEXT_DELAY_SPEED);
-		int playerTally = 1;
-		for (Player player : players) {
-			typewriter.printWithDelay("Player " + playerTally + " name: " + player.getDisplayName(),
-					DEFAULT_TEXT_DELAY_SPEED);
-			playerTally++;
-		}
+//		typewriter.printWithDelay("Number of players: " + players.size(), DEFAULT_TEXT_DELAY_SPEED);
+//		int playerTally = 1;
+//		for (Player player : players) {
+//			typewriter.printWithDelay("Player " + playerTally + " name: " + player.getDisplayName(),
+//					DEFAULT_TEXT_DELAY_SPEED);
+//			playerTally++;
+//		}
 	}
 
 	/**
@@ -165,7 +130,7 @@ public class GameEngine {
 	 */
 	public static void establishTurnOrder() {
 
-		int playerTally = 1;
+//		int playerTally = 1;
 		Set<Integer> rolledValues = new HashSet<>();
 
 		for (Player player : players) {
@@ -178,8 +143,8 @@ public class GameEngine {
 			rolledValues.add(totalRoll); // Store unique roll
 			player.setTurnOrderRoll(totalRoll); // this is what gets compared
 
-			typewriter.printWithDelay("Player " + playerTally + " rolled " + totalRoll, DEFAULT_TEXT_DELAY_SPEED);
-			playerTally++;
+			typewriter.printWithDelay("Player " + player.getDisplayName() + " rolled " + totalRoll, DEFAULT_TEXT_DELAY_SPEED);
+			//playerTally++;
 
 		}
 		typewriter.printWithDelay("Turn order is now: ", DEFAULT_TEXT_DELAY_SPEED);
@@ -198,6 +163,48 @@ public class GameEngine {
 		boolean canAttemptSteal = true;
 	}
 
+	public static void playTheGame() {
+
+		int turnCounter = 1;
+		int totalTurns = players.size() * TURN_LIMIT_PER_PLAYER;
+
+		do {
+
+			for (Player player : players) {
+				System.out.println(); // new line for spacing
+
+				// map of board and updates is displayed at the start of each turn
+				displayBoardMap(board, players);
+
+				typewriter.printWithDelay("\nIt is " + player.getDisplayName() + "'s turn!", DEFAULT_TEXT_DELAY_SPEED);
+				typewriter.printWithDelay("\nTurn "+ turnCounter + " out of "+ TURN_LIMIT_PER_PLAYER , DEFAULT_TEXT_DELAY_SPEED);
+
+				// takes a turn
+				player.takeTurn(board, dice);
+
+				boolean turnOver = false;
+
+				while (!turnOver) {
+					turnOver = showDynamicMenu(player, board.getSquare(player.getPosition()));
+				}
+
+				// shows the player's updated balance of resources after a turn
+				player.displayPlayerResources();
+
+				player.resetTurn(); // Call this at the start of the player's turn
+				turnCounter++;
+
+				// displays board and updates at the start of each turn
+				// displayBoardMap(board, players);
+			}
+		} while (turnCounter <= totalTurns);
+
+		// tells players if and when they run out of turns
+		if (turnCounter >= totalTurns) {
+			typewriter.printWithDelay("You're out of turns!", DEFAULT_TEXT_DELAY_SPEED);
+		}
+	}
+	
 	/**
 	 * 
 	 * @param player
@@ -584,6 +591,7 @@ public class GameEngine {
 	    List<OwnableSquare> ownedSquares = new ArrayList<>();
 	    int index = 1;
 	    for (Square square : board.getSquares()) {
+	    	
 	        if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(seller)) {
 	            System.out.println(index + ". " + ownableSquare.getName().getName());
 	            ownedSquares.add(ownableSquare);

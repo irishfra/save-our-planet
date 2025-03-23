@@ -9,8 +9,8 @@ package game;
 public class Spaceship extends DevelopableSquare {
 
 	// constants
-	private static final double COST_TO_BUY_MULTIPLIER = 0.5;
-	private static final int SPACESHIP_COST = (int) (BASE_COST_TO_BUY * COST_TO_BUY_MULTIPLIER);
+	//private static final double COST_TO_BUY_MULTIPLIER = 0.5;
+	private static final int SPACESHIP_COST = (int) (BASE_COST_TO_BUY * FieldType.SPACESHIP.getCostMultiplier());
 
 	/**
 	 * 

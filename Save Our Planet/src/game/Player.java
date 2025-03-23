@@ -8,11 +8,10 @@ package game;
 public class Player implements Actions {
 
 	// constants
-	
-	public static final TypewriterEffect typewriter = GameEngine.typewriter;
-	
-	public static final int DEFAULT_TEXT_DELAY_SPEED = GameEngine.DEFAULT_TEXT_DELAY_SPEED;
 
+	public static final TypewriterEffect typewriter = GameEngine.typewriter;
+
+	public static final int DEFAULT_TEXT_DELAY_SPEED = GameEngine.DEFAULT_TEXT_DELAY_SPEED;
 
 	/*
 	 * Carbon points toll to be added to Player's Carbon points balance if they do
@@ -24,7 +23,7 @@ public class Player implements Actions {
 	 * Total dice roll a Player must roll to Steal resources from the Owner of a
 	 * space they have landed on.
 	 */
-	public static final int MIN_ROLL_TO_STEAL = 8;
+	public static final int MIN_ROLL_TO_STEAL = 4;
 
 	/**
 	 * Amount of credits Player gets if Steal is successful and Owner has enough to
@@ -45,8 +44,44 @@ public class Player implements Actions {
 	/**
 	 * Percentage of Player's total squares' value to reduce Carbon points by.
 	 */
-	public static final double START_PERCENTAGE_CP_DEDUCTION = 0.05; //NEEDS ADJUSTED
+	//no longer needed 
+	//public static final double START_PERCENTAGE_CP_DEDUCTION = 0.05; // NEEDS ADJUSTED
 
+	/**
+	 * reward for passing start
+	 */
+	public static final int BASE_PASS_START_VALUE = 50;
+	
+	/**
+	 * starting bonus per player's developed area
+	 */
+	public static int BONUS_PER_DEVELOPMENT = 5;
+	
+	/**
+	 * reward for current player
+	 */
+	public static final int SUCCESSFUL_STEAL_PLAYER_CARBON_DECREASE = 30;
+	
+	/**
+	 *penalty for target 
+	 */
+	public static final int SUCCESSFUL_STEAL_TARGET_CARBON_INCREASE = 20;
+	
+	/**
+	 * penalty for current player
+	 */
+	public static final int UNSUCCESSFUL_STEAL_PLAYER_CARBON_INCREASE = 40;
+	
+	/**
+	 * reward for target
+	 */
+	public static final int UNSUCCESSFUL_STEAL_TARGET_CARBON_DECREASE = 10;
+	
+	public static final int CARBON_REDUCTION_PER_DEV_CHEAP = 5;
+	public static final int CARBON_REDUCTION_PER_DEV_MODERATE = 10;
+	public static final int CARBON_REDUCTION_PER_DEV_EXPENSIVE = 15;
+	
+	
 	/**
 	 * Default Square position at which all Players begin the game.
 	 */
@@ -78,7 +113,7 @@ public class Player implements Actions {
 	 * @return
 	 */
 	public int getTurnOrderRoll() {
-	    return turnOrderRoll;
+		return turnOrderRoll;
 	}
 
 	/**
@@ -86,8 +121,9 @@ public class Player implements Actions {
 	 * @param roll
 	 */
 	public void setTurnOrderRoll(int roll) {
-	    this.turnOrderRoll = roll;
+		this.turnOrderRoll = roll;
 	}
+
 	/**
 	 *
 	 * @return name of Player
@@ -207,7 +243,7 @@ public class Player implements Actions {
 			GameEngine.quitGame(null);
 		}
 	}
-	
+
 	private boolean hasDevelopedThisTurn = false;
 	private boolean hasInvestedOrStolenThisTurn = false;
 
@@ -241,7 +277,7 @@ public class Player implements Actions {
 	 * Reset at the start of each turn
 	 */
 	public void resetTurn() {
-		this.hasDevelopedThisTurn = false; // 
+		this.hasDevelopedThisTurn = false; //
 		this.hasInvestedOrStolenThisTurn = false;
 	}
 
@@ -253,15 +289,14 @@ public class Player implements Actions {
 	 * corresponding number of spaces.
 	 */
 	public void takeTurn(Board board, Dice dice) {
-		typewriter.printWithDelay(this.getDisplayName() + " is currently on " + board.getSquare(position).getName().getFormattedName() + ".",
-				DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay(this.getDisplayName() + " is currently on "
+				+ board.getSquare(position).getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
 
 		int[] rollResult = dice.rollDice(); // Roll the dice
 		int totalRoll = rollResult[0] + rollResult[1];
 
-		typewriter.printWithDelay(
-				this.getDisplayName() + " rolled a " + rollResult[0] + " and a " + rollResult[1] + ": that's " + totalRoll + ".",
-				DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay(this.getDisplayName() + " rolled a " + rollResult[0] + " and a " + rollResult[1]
+				+ ": that's " + totalRoll + ".", DEFAULT_TEXT_DELAY_SPEED);
 
 		board.movePlayer(this, totalRoll); // Move player on the board
 	}
@@ -280,27 +315,29 @@ public class Player implements Actions {
 			this.spendSustainiumCredits(square.getCostToBuy());
 			// set Owner
 			square.setOwner(this);
-			typewriter.printWithDelay(this.getDisplayName() + " bought " + square.getName().getName(), DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay(this.getDisplayName() + " bought " + square.getName().getName(),
+					DEFAULT_TEXT_DELAY_SPEED);
 
 			// if the square is an area, and the Player now owns the entire field
-			if(square instanceof DevelopableSquare devSquare) {
-				if(board.playerOwnsEntireField(this, devSquare.getFieldType())) {
-					typewriter.printWithDelay(this.getDisplayName() + " now owns the entire " + devSquare.getFieldType().getName() + " field!", DEFAULT_TEXT_DELAY_SPEED);
+			if (square instanceof DevelopableSquare devSquare) {
+				if (board.playerOwnsEntireField(this, devSquare.getFieldType())) {
+					typewriter.printWithDelay(this.getDisplayName() + " now owns the entire "
+							+ devSquare.getFieldType().getName() + " field!", DEFAULT_TEXT_DELAY_SPEED);
 				}
 			}
-			
+
 		} else {// else - credits not enough
 			typewriter.printWithDelay("Sorry, not enough credits, cannot buy.", DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
 	/**
-	 * Method for when a Player lands on a square owned by someone else 
-	 * and must pay tax to Owner.
-	 * If they have enough Sustainium credits to pay tax, credits are deducted from current Player
-	 * and same amount added to Owner.
-	 * If they do not have enough Sustainium credits, a Carbon points toll is paid instead. Current
-	 * Player gains Carbon points and Owner's Carbon points are decreased equivalently.
+	 * Method for when a Player lands on a square owned by someone else and must pay
+	 * tax to Owner. If they have enough Sustainium credits to pay tax, credits are
+	 * deducted from current Player and same amount added to Owner. If they do not
+	 * have enough Sustainium credits, a Carbon points toll is paid instead. Current
+	 * Player gains Carbon points and Owner's Carbon points are decreased
+	 * equivalently.
 	 * 
 	 * @param square - the Square that is landed on
 	 * @param amount - the calculated tax (handled in OwnableSquare) which is paid
@@ -318,10 +355,8 @@ public class Player implements Actions {
 		if (this.credits.hasEnough(amount)) {
 			this.spendSustainiumCredits(amount);
 			owner.earnSustainiumCredits(amount);
-			typewriter.printWithDelay(
-					this.getDisplayName() + " paid "
-					+ owner.getDisplayName() + " " + amount + " Sustainium Credits in tax.",
-					DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay(this.getDisplayName() + " paid " + owner.getDisplayName() + " " + amount
+					+ " Sustainium Credits in tax.", DEFAULT_TEXT_DELAY_SPEED);
 		} else {
 			cannotPayCredits(owner);
 		}
@@ -341,51 +376,60 @@ public class Player implements Actions {
 	@Override
 	public boolean investInDevelopment(DevelopableSquare square) {
 		Player owner = square.getOwner(); // Retrieve the owner from the square
-		int investmentAmount = square.getInvestmentCost(); // logic handled externally
+
+		// Calculate the investment cost (25% of the tax value)
+		int investmentAmount = (int) (square.getLandingCost() * 0.5);
 
 		if (owner == null) {
 			typewriter.printWithDelay("Error: No owner for this square. Cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
-			return false; // failed investment
+			return false; // Failed investment
 		}
 
 		if (this.credits.hasEnough(investmentAmount)) {
-			// Player spends SC, which are transferred to the owner
+			// Player spends credits, which are transferred to the owner
 			this.spendSustainiumCredits(investmentAmount);
 			owner.earnSustainiumCredits(investmentAmount);
 
-			// Player benefits from a CP discount
-			this.decreaseCarbonPoints(square.getInvestmentCarbonPointDeduction());
+			// Carbon point adjustments for both investor and owner
+			int carbonDeduction = 15; // Fixed carbon deduction for both parties
+			this.decreaseCarbonPoints(carbonDeduction); // Investor loses -15 carbon points
+			owner.decreaseCarbonPoints(carbonDeduction); // Owner loses -15 carbon points
+
+			// Notify the players
+			typewriter.printWithDelay(this.getDisplayName() + " invested " + investmentAmount
+					+ " Sustainium credits in " + square.getName().getName(), DEFAULT_TEXT_DELAY_SPEED);
 
 			typewriter.printWithDelay(
-					this.getDisplayName() + " invested " + investmentAmount + 
-					" Sustainium credits in " + square.getName().getName(),
+					this.getDisplayName() + " receives a Carbon point reduction of: " + carbonDeduction,
 					DEFAULT_TEXT_DELAY_SPEED);
 
-			typewriter.printWithDelay(this.getDisplayName() + " receives a Carbon point reduction of: "
-					+ square.getInvestmentCarbonPointDeduction(), DEFAULT_TEXT_DELAY_SPEED);
-			typewriter.printWithDelay("Owner of square, " + owner.getDisplayName() + ", received " + investmentAmount + " Sustainium Credits.",
+			typewriter.printWithDelay(
+					"Owner of square, " + owner.getDisplayName() + ", received " + investmentAmount
+							+ " Sustainium Credits and also loses " + carbonDeduction + " Carbon Points.",
 					DEFAULT_TEXT_DELAY_SPEED);
-			return true; // successful investment
+
+			return true; // Successful investment
 		} else {
 			typewriter.printWithDelay("Sorry, not enough credits, cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
-			return false; // failed investment
+			return false; // Failed investment
 		}
 	}
 
 	/**
 	 * Player attempts to Steal Sustainium credits from Owner of space they have
-	 * landed on by rolling dice.
-	 * (NB: Player will land on a Owned (not by them) Space and pay tax, then has option to steal or invest).
+	 * landed on by rolling dice. (NB: Player will land on a Owned (not by them)
+	 * Space and pay tax, then has option to steal or invest).
 	 * 
 	 * If successful, credits are transferred. If Owner does not have enough credits
 	 * to be stolen, their total balance is stolen.
 	 * 
-	 * If Steal is unsuccessful, a Sustainium credits penalty and Carbon points tax are paid. If the current player
-	 * cannot afford the penalty, method is invoked to pay a Carbon points toll.
-
-	 * If Steal is unsuccessful, a penalty is paid. 
-	 * If the current player cannot afford this, method is invoked such that they
-	 * take on more Carbon Points as a toll.
+	 * If Steal is unsuccessful, a Sustainium credits penalty and Carbon points tax
+	 * are paid. If the current player cannot afford the penalty, method is invoked
+	 * to pay a Carbon points toll.
+	 * 
+	 * If Steal is unsuccessful, a penalty is paid. If the current player cannot
+	 * afford this, method is invoked such that they take on more Carbon Points as a
+	 * toll.
 	 *
 	 * @param target - the Player targeted for the steal.
 	 * @param tax    the tax to be paid on a failed steal.
@@ -393,46 +437,68 @@ public class Player implements Actions {
 
 	@Override
 	public void attemptSteal(Player target, OwnableSquare square, Dice dice) {
-
 		// Roll the dice and calculate the total rolled
 		int[] diceRolls = dice.rollDice();
 		int rollTotal = diceRolls[0] + diceRolls[1];
 
-		// checking if steal successful
-		if (rollTotal >= MIN_ROLL_TO_STEAL) {
+		// Calculate the tax value (50% of the current development value)
+		int taxValue = square.getLandingCost();
 
+		// Check if steal is successful
+		if (rollTotal >= MIN_ROLL_TO_STEAL) { // Successful steal
 			typewriter.printWithDelay("You rolled " + rollTotal + ". Steal successful.", DEFAULT_TEXT_DELAY_SPEED);
 
-			if (target.credits.hasEnough(STEAL_CREDITS)) {// if owner enough credits to steal
-				this.earnSustainiumCredits(STEAL_CREDITS);
-				target.spendSustainiumCredits(STEAL_CREDITS);
+			// Thief gains 100% of the tax value
+			if (target.getCredits() >= taxValue) {
+				this.earnSustainiumCredits(taxValue);
+				target.spendSustainiumCredits(taxValue);
 
-				typewriter.printWithDelay(this.getDisplayName() + " successfully stole " + STEAL_CREDITS + " Sustainium Credits from "
-						+ target.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
-			} else { // owner not enough credits to steal
-				typewriter.printWithDelay("Sorry " + target.getDisplayName() + " doesn't have that many Sustainium Credits.", DEFAULT_TEXT_DELAY_SPEED);
-				typewriter.printWithDelay(this.getDisplayName() + " steals " + target.getDisplayName() + "'s total balance of "
-						+ target.getCredits() + " Sustainium Credits.",
+				typewriter.printWithDelay(this.getDisplayName() + " successfully stole " + taxValue
+						+ " Sustainium Credits from " + target.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
+			} else { // Owner doesn't have enough credits to steal
+				this.earnSustainiumCredits(target.getCredits());
+				typewriter.printWithDelay("Sorry, " + target.getDisplayName() + " doesn't have enough credits.",
 						DEFAULT_TEXT_DELAY_SPEED);
-			} 
-			
-		} else { //steal unsuccessful
-			
-			typewriter.printWithDelay("You rolled " + rollTotal + ". Steal unsuccessful.", DEFAULT_TEXT_DELAY_SPEED);
-			typewriter.printWithDelay(getDisplayName() + " must pay " + target.getDisplayName() +
-					" amends of " + STEAL_PENALTY
-					+ " Sustainium Credits.", DEFAULT_TEXT_DELAY_SPEED);
-			if (this.credits.hasEnough(STEAL_PENALTY)) {
-				this.spendSustainiumCredits(STEAL_PENALTY);
-				target.earnSustainiumCredits(STEAL_PENALTY);
-				typewriter.printWithDelay("Payment of penalty complete.", DEFAULT_TEXT_DELAY_SPEED);
-			} else {
-				this.cannotPayCredits(target);
+				typewriter.printWithDelay(this.getDisplayName() + " steals " + target.getDisplayName()
+						+ "'s total balance of " + target.getCredits() + " Sustainium Credits.",
+						DEFAULT_TEXT_DELAY_SPEED);
+				target.spendSustainiumCredits(target.getCredits());
 			}
 
-			typewriter.printWithDelay(this.getDisplayName() + " must also take on " + STEAL_CARBON_TAX + " Carbon Points from "
-					 + target.getDisplayName() + " for reckless resource siphoning.", DEFAULT_TEXT_DELAY_SPEED);
-			this.increaseCarbonPoints(STEAL_CARBON_TAX);
+			// Carbon point adjustments for successful steal
+			this.decreaseCarbonPoints(SUCCESSFUL_STEAL_PLAYER_CARBON_DECREASE); // Thief loses -30 carbon points (reward)
+			target.increaseCarbonPoints(SUCCESSFUL_STEAL_TARGET_CARBON_INCREASE); // Owner gains +20 carbon points (penalty)
+
+			typewriter.printWithDelay(this.getDisplayName() + " loses 30 Carbon Points for the successful steal.",
+					DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay(target.getDisplayName() + " gains 20 Carbon Points as a penalty.",
+					DEFAULT_TEXT_DELAY_SPEED);
+
+		} else { // Failed steal
+			typewriter.printWithDelay("You rolled " + rollTotal + ". Steal unsuccessful.", DEFAULT_TEXT_DELAY_SPEED);
+
+			// Thief pays 50% of the tax value to the owner
+			int penalty = (int) (taxValue * 0.5);
+			typewriter.printWithDelay(this.getDisplayName() + " must pay " + target.getDisplayName() + " a penalty of "
+					+ penalty + " Sustainium Credits.", DEFAULT_TEXT_DELAY_SPEED);
+
+			if (this.getCredits() >= penalty) {
+				this.spendSustainiumCredits(penalty);
+				target.earnSustainiumCredits(penalty);
+				typewriter.printWithDelay("Payment of penalty complete.", DEFAULT_TEXT_DELAY_SPEED);
+			} else {
+				this.cannotPayCredits(target); // Handle insufficient credits
+			}
+
+			// Carbon point adjustments for failed steal
+			this.increaseCarbonPoints(UNSUCCESSFUL_STEAL_PLAYER_CARBON_INCREASE); // Thief gains +40 carbon points (penalty)
+			target.decreaseCarbonPoints(UNSUCCESSFUL_STEAL_TARGET_CARBON_DECREASE); // Owner loses -10 carbon points (compensation)
+
+			typewriter.printWithDelay(
+					this.getDisplayName() + " gains 40 Carbon Points as a penalty for the failed steal.",
+					DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay(target.getDisplayName() + " loses 10 Carbon Points as compensation.",
+					DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
@@ -446,14 +512,13 @@ public class Player implements Actions {
 
 	public void cannotPayCredits(Player owner) {
 		typewriter.printWithDelay(getDisplayName() + " doesn't have enough credits to pay!", DEFAULT_TEXT_DELAY_SPEED);
-		typewriter.printWithDelay("You must take on a penalty of " + CANNOT_PAY_TOLL + " Carbon Points.", DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay("You must take on a penalty of " + CANNOT_PAY_TOLL + " Carbon Points.",
+				DEFAULT_TEXT_DELAY_SPEED);
 		this.increaseCarbonPoints(CANNOT_PAY_TOLL);
 		owner.decreaseCarbonPoints(CANNOT_PAY_TOLL);
 		typewriter.printWithDelay(getDisplayName() + " took on " + CANNOT_PAY_TOLL + " Carbon Points from "
-				+ owner.getDisplayName() + " for failing to pay.",
-				DEFAULT_TEXT_DELAY_SPEED);
+				+ owner.getDisplayName() + " for failing to pay.", DEFAULT_TEXT_DELAY_SPEED);
 	}
-
 
 	/**
 	 * shows player options for font colour
@@ -526,83 +591,122 @@ public class Player implements Actions {
 		}
 
 	}
-	
-	
+
 	/**
-	 * Displays the current player's information, including their credits, carbon points, position,
-	 * and a list of owned squares with their development levels and names.
+	 * Displays the current player's information, including their credits, carbon
+	 * points, position, and a list of owned squares with their development levels
+	 * and names.
 	 * 
 	 * @param board
 	 */
 	public void displayPlayerInfo(Board board) {
 		// Display player's basic information
-	    System.out.println("--- Player Info ---");
-	    System.out.println("Credits: " + this.getCredits());
-	    System.out.println("Carbon Points: " + this.getCarbonPoints());
-	    System.out.println("Position: " + this.getPosition());
+		System.out.println("--- Player Info ---");
+		System.out.println("Credits: " + this.getCredits());
+		System.out.println("Carbon Points: " + this.getCarbonPoints());
+		System.out.println("Position: " + this.getPosition());
 
-	    // Display owned squares, their development levels, and development names
-	    System.out.println("Owned Squares:");
-	    boolean hasOwnedSquares = false;
-	    for (Square square : board.getSquares()) {
-	    	
-	    	// Check if the square is ownable and owned by the current player
-	        if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(this)) {
-	            String developmentLevel = "N/A";	// Default development level for non-developable squares
-	            String developmentName = "N/A";		// Default development name for non-developable squares
-	            String currentValue = "N/A"; 		// Default value for an owned square
-	            
-	         // If the square is developable, retrieve its development level and name
-	            if (square instanceof DevelopableSquare developableSquare) {
-	                developmentLevel = String.valueOf(developableSquare.getDevelopmentLevel());
-	                developmentName = developableSquare.getDevelopmentName(); // Get development name
-	                currentValue = String.valueOf(developableSquare.getTotalDevelopmentValue()); // its total value
-	            }
-	            // Display the square's name, cost, development level, and development name
-	            System.out.println("- " + ownableSquare.getName().getName() + " (Value: " + currentValue + 
-	            		", Development Level: "+ developmentLevel + ", Development Name: " + developmentName + ")");
-	            hasOwnedSquares = true;
-	        }
-	    }
-	    // If the player owns no squares, display "None"
-	    if (!hasOwnedSquares) {
-	        System.out.println("None");
-	    }
+		// Display owned squares, their development levels, and development names
+		System.out.println("Owned Squares:");
+		boolean hasOwnedSquares = false;
+		for (Square square : board.getSquares()) {
+
+			// Check if the square is ownable and owned by the current player
+			if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(this)) {
+				String developmentLevel = "N/A"; // Default development level for non-developable squares
+				String developmentName = "N/A"; // Default development name for non-developable squares
+				String currentValue = "N/A"; // Default value for an owned square
+
+				// If the square is developable, retrieve its development level and name
+				if (square instanceof DevelopableSquare developableSquare) {
+					developmentLevel = String.valueOf(developableSquare.getDevelopmentLevel());
+					developmentName = developableSquare.getDevelopmentName(); // Get development name
+					currentValue = String.valueOf(developableSquare.getTotalDevelopmentValue()); // its total value
+				}
+				// Display the square's name, cost, development level, and development name
+				System.out.println("- " + ownableSquare.getName().getName() + " (Value: " + currentValue
+						+ ", Development Level: " + developmentLevel + ", Development Name: " + developmentName + ")");
+				hasOwnedSquares = true;
+			}
+		}
+		// If the player owns no squares, display "None"
+		if (!hasOwnedSquares) {
+			System.out.println("None");
+		}
 	}
 
 	/**
-	 * Giving a Player a Carbon point reduction when they pass Start Square.
-	 * Value is calculated as a percentage of the total value of all their owned fields.
+	 * Giving a Player a Carbon point reduction when they pass Start Square. Value
+	 * is calculated as a percentage of the total value of all their owned fields.
 	 */
 	public void passStartCarbonPointsReduction(Board board) {
-		// Variable to hold total value of all owned squares
-		double totalValue = 0;
-		
-		// Checking each square on board to see which ones Player owns.
+		// Variable to hold total carbon points reduction
+		int totalCarbonReduction = 0;
+
+		// Iterate through each square on the board
 		for (Square square : board.getSquares()) {
-			if (square instanceof OwnableSquare ownableSquare && ownableSquare.isOwnedBy(this)) {
-				// Adds JUST the cost of buying this square
-				totalValue += ownableSquare.getCostToBuy(); 
-			} else {
-				// But if the square is also developable, this calculation is done separately
-				if(square instanceof DevelopableSquare developableSquare &&
-						developableSquare.isOwnedBy(this)) {
-					// total dev value also contains cost to buy
-					totalValue += developableSquare.getTotalDevelopmentValue();
-				}	
+			// Check if the square is owned by the player
+			if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(this)) {
+				// Get the field type of the square
+				FieldType fieldType = developableSquare.getFieldType();
+
+				// Get the development level of the square
+				int developmentLevel = developableSquare.getDevelopmentLevel();
+
+				// Calculate carbon reduction based on field type and development level
+				switch (fieldType) {
+				case SPACESHIP: // Cheap field
+					totalCarbonReduction += 5 * developmentLevel; // -5 per level
+					break;
+				case SPACE_STATION:  // Moderate field
+				case PLANET:// Moderate field
+					totalCarbonReduction += 10 * developmentLevel; // -10 per level
+					break;
+				case VOLCANIC_MOON: // Expensive field
+					totalCarbonReduction += 15 * developmentLevel; // -15 per level
+					break;
+				default:
+					// Handle unexpected field types (if any)
+					break;
+				}
 			}
 		}
-	
-		// Calculate carbon points reduction as a percentage of the total value
-		int carbonPointsReduction = (int)(totalValue * START_PERCENTAGE_CP_DEDUCTION);
+
 		// Update the player's carbon points
-		this.decreaseCarbonPoints(carbonPointsReduction);
-	
+		this.decreaseCarbonPoints(totalCarbonReduction);
+
 		// Notify the player
-		System.out.println(this.getDisplayName() + ", your Carbon Points have been reduced by " 
-			+ carbonPointsReduction + " points!\nNew balance: " + this.getCarbonPoints() + " Carbon Points.");
+		System.out.println(this.getDisplayName() + ", your Carbon Points have been reduced by " + totalCarbonReduction
+				+ " points!\nNew balance: " + this.getCarbonPoints() + " Carbon Points.");
 	}
-	
+
+	public void passStartPassiveIncome(Board board) {
+
+		// Bonus income per developed area (e.g., 10 credits per developed area)
+		//int bonusPerDevelopedArea = 5;
+
+		// Count the number of developed areas the player owns
+		int developedAreasCount = 0;
+		for (Square square : board.getSquares()) {
+			if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(this)) {
+				if (developableSquare.getDevelopmentLevel() > DevelopableSquare.BASE_DEVELOPMENT_LEVEL) {
+					developedAreasCount++;
+				}
+			}
+		}
+
+		// Calculate total passive income
+		int totalPassiveIncome = BASE_PASS_START_VALUE + (BONUS_PER_DEVELOPMENT * developedAreasCount);
+
+		// Add the passive income to the player's credits
+		this.earnSustainiumCredits(totalPassiveIncome);
+
+		// Notify the player
+		typewriter.printWithDelay(this.getDisplayName() + " receives passive income of " + totalPassiveIncome
+				+ " Sustainium Credits (" + BASE_PASS_START_VALUE + " base + " + (BONUS_PER_DEVELOPMENT * developedAreasCount)
+				+ " from " + developedAreasCount + " developed areas).", DEFAULT_TEXT_DELAY_SPEED);
+	}
+
 	/**
 	 * 
 	 */
@@ -611,5 +715,5 @@ public class Player implements Actions {
 		typewriter.printWithDelay(this.getCarbonPoints() + " Carbon Points", DEFAULT_TEXT_DELAY_SPEED);
 		typewriter.printWithDelay(this.getCredits() + " Sustainium Credits", DEFAULT_TEXT_DELAY_SPEED);
 	}
-	
+
 }

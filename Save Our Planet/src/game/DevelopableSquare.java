@@ -30,7 +30,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * The base cost to buy for all squares is 60, which is then passed through
 	 * other multipliers to dynamically determine the final cost.
 	 */
-	protected static final int BASE_COST_TO_BUY = 60;
+	protected static final int BASE_COST_TO_BUY = 40;
 
 	/**
 	 * Multiplier which dictates the small percentage of Carbon Points that a Player
@@ -158,13 +158,16 @@ public abstract class DevelopableSquare extends OwnableSquare {
 					
 					// DEVELOPMENT HAPPENS HERE
 					this.developmentLevel++;
-					player.decreaseCarbonPoints(this.getDevelopmentCarbonPointDeduction());
+					
+					int carbonDepletion = this.getFieldType().getCarbonDepletionPerLevel();
+					player.decreaseCarbonPoints(carbonDepletion);
+					
 					String newName = getDevelopmentName(); // Get next level name
 
 					sb.append(") to Level " + developmentLevel + " (" + newName + ").");
 					typewriter.printWithDelay(sb.toString(), DEFAULT_TEXT_DELAY_SPEED);
 					typewriter.printWithDelay(
-							player.getDisplayName() + " also lost " + this.getDevelopmentCarbonPointDeduction()
+							player.getDisplayName() + " also lost " + carbonDepletion
 									+ " Carbon Points for establishing this new development!",
 							DEFAULT_TEXT_DELAY_SPEED);
 				}

@@ -8,24 +8,27 @@ package game;
  */
 public enum FieldType {
 	
-	PLANET("Planet"),
-	SPACESHIP("Spaceship"),
-	SPACE_STATION("Space Station"),
-	VOLCANIC_MOON("Volcanic Moon")
+	PLANET("Planet", 30, 1.0),
+	SPACESHIP("Spaceship", 20, 0.5),
+	SPACE_STATION("Space Station", 30, 1.0),
+	VOLCANIC_MOON("Volcanic Moon", 50, 2.0)
 	;
 
 	
 	// instance variables
 	private String name;
-	
+	private int carbonDepletionDevelopmentPurchase;
+    private double costMultiplier;
 	
 	/**
 	 * Constructor
 	 * @param name
 	 */
-	private FieldType(String name) {
-		this.name = name;
-	}
+	   private FieldType(String name, int carbonDepletionPerDevelopmentPurchase, double costMultiplier) {
+	        this.name = name;
+	        this.carbonDepletionDevelopmentPurchase = carbonDepletionPerDevelopmentPurchase;
+	        this.costMultiplier = costMultiplier;
+	   }
 
 
 	/**
@@ -35,7 +38,19 @@ public enum FieldType {
 		return name;
 	}
 
+	/**
+     * @return the fixed carbon depletion per development level.
+     */
+    public int getCarbonDepletionPerLevel() {
+        return carbonDepletionDevelopmentPurchase;
+    }
 
+    /**
+     * @return the cost multiplier for this field type.
+     */
+    public double getCostMultiplier() {
+        return costMultiplier;
+    }
 	/**
 	 * @param name the name to set
 	 */

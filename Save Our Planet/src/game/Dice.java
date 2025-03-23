@@ -13,8 +13,8 @@ public class Dice {
     }
  
     public int[] rollDice() {
-        int die1 = random.nextInt(6) + 1;
-        int die2 = random.nextInt(6) + 1;
+        int die1 = random.nextInt(3) + 1;
+        int die2 = random.nextInt(3) + 1;
         return new int[]{die1, die2}; // Return both dice as an array
     }
     
