@@ -675,6 +675,13 @@ public class GameEngine {
 	    System.out.println(squareValue + " credits transferred from " + buyer.getDisplayName() + " to " + seller.getDisplayName());
 	    System.out.println("Trade complete!");
 
+		//Print players resource balance
+		System.out.println();
+		seller.displayPlayerResources();
+		System.out.println();
+		buyer.displayPlayerResources();
+		System.out.println();
+
 	    return true;
 	}
 

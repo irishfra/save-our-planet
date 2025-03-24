@@ -326,6 +326,11 @@ public class Player implements Actions {
 				}
 			}
 
+		//Print players resource balance
+		System.out.println();
+		this.displayPlayerResources();
+		System.out.println();
+
 		} else {// else - credits not enough
 			typewriter.printWithDelay("Sorry, not enough credits, cannot buy.", DEFAULT_TEXT_DELAY_SPEED);
 		}
@@ -357,9 +362,19 @@ public class Player implements Actions {
 			owner.earnSustainiumCredits(amount);
 			typewriter.printWithDelay(this.getDisplayName() + " paid " + owner.getDisplayName() + " " + amount
 					+ " Sustainium Credits in tax.", DEFAULT_TEXT_DELAY_SPEED);
+
+			//Print players resource balance
+			System.out.println();
+			this.displayPlayerResources();
+			System.out.println();
+			owner.displayPlayerResources();
+			System.out.println();
+
 		} else {
 			cannotPayCredits(owner);
 		}
+
+		
 	}
 
 	/**
@@ -408,6 +423,13 @@ public class Player implements Actions {
 							+ " Sustainium Credits and also loses " + carbonDeduction + " Carbon Points.",
 					DEFAULT_TEXT_DELAY_SPEED);
 
+			//Print players resource balance
+			System.out.println();
+			this.displayPlayerResources();
+			System.out.println();
+			owner.displayPlayerResources();
+			System.out.println();
+
 			return true; // Successful investment
 		} else {
 			typewriter.printWithDelay("Sorry, not enough credits, cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
@@ -455,6 +477,7 @@ public class Player implements Actions {
 
 				typewriter.printWithDelay(this.getDisplayName() + " successfully stole " + taxValue
 						+ " Sustainium Credits from " + target.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
+
 			} else { // Owner doesn't have enough credits to steal
 				this.earnSustainiumCredits(target.getCredits());
 				typewriter.printWithDelay("Sorry, " + target.getDisplayName() + " doesn't have enough credits.",
@@ -500,6 +523,13 @@ public class Player implements Actions {
 			typewriter.printWithDelay(target.getDisplayName() + " loses 10 Carbon Points as compensation.",
 					DEFAULT_TEXT_DELAY_SPEED);
 		}
+
+		//Print players resource balance
+		System.out.println();
+		this.displayPlayerResources();
+		System.out.println();
+		target.displayPlayerResources()
+		System.out.println();
 	}
 
 	/**
@@ -518,6 +548,13 @@ public class Player implements Actions {
 		owner.decreaseCarbonPoints(CANNOT_PAY_TOLL);
 		typewriter.printWithDelay(getDisplayName() + " took on " + CANNOT_PAY_TOLL + " Carbon Points from "
 				+ owner.getDisplayName() + " for failing to pay.", DEFAULT_TEXT_DELAY_SPEED);
+
+		//Print players resource balance
+		System.out.println();
+		this.displayPlayerResources();
+		System.out.println();
+		owner.displayPlayerResources();
+		System.out.println();
 	}
 
 	/**
