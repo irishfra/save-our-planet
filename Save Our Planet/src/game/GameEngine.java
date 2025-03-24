@@ -506,29 +506,6 @@ public class GameEngine {
 		}
 	}
 
-//	public static void resellSquare(OwnableSquare square, Player seller, Player buyer) {
-//		int squareValue = (square instanceof DevelopableSquare devSquare) ? devSquare.getTotalDevelopmentValue()
-//				: square.getCostToBuy();
-//
-//		System.out.printf("%nThe cost of %s is %d credits.%n", square.getName(), squareValue);
-//
-//		String buyerDecision = promptYesNo(buyer.getDisplayName() + ", would you like to buy this square?");
-//		String sellerDecision = promptYesNo(seller.getDisplayName() + ", do you agree to sell this square?");
-//
-//		if (buyerDecision.equals("yes") && sellerDecision.equals("yes")) {
-//			if (buyer.getCredits() >= squareValue) {
-//				buyer.spendSustainiumCredits(squareValue);
-//				seller.earnSustainiumCredits(squareValue);
-//				square.setOwner(buyer);
-//				System.out.printf("%nTrade complete! %s now owns %s.%n", buyer.getDisplayName(), square.getName().getFormattedName());
-//			} else {
-//				System.out.println(buyer.getDisplayName() + " does not have enough credits.");
-//			}
-//		} else {
-//			System.out.println("Trade cancelled by one or both parties.");
-//		}
-//	}
-
 	public static String promptYesNo(String message) {
 		while (true) {
 			typewriter.printWithDelay(message + " (yes/no): ", DEFAULT_TEXT_DELAY_SPEED);
@@ -648,7 +625,6 @@ public class GameEngine {
 		//Print players resource balance
 		System.out.println();
 		seller.displayPlayerResources();
-		System.out.println();
 		buyer.displayPlayerResources();
 		System.out.println();
 

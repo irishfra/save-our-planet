@@ -427,7 +427,6 @@ public class Player implements Actions {
 			//Print players resource balance
 			System.out.println();
 			this.displayPlayerResources();
-			System.out.println();
 			owner.displayPlayerResources();
 			System.out.println();
 
@@ -528,7 +527,6 @@ public class Player implements Actions {
 		//Print players resource balance
 		System.out.println();
 		this.displayPlayerResources();
-		System.out.println();
 		target.displayPlayerResources();
 		System.out.println();
 	}
@@ -555,7 +553,7 @@ public class Player implements Actions {
 		System.out.println();
 		this.displayPlayerResources();
 		owner.displayPlayerResources();
-
+		System.out.println();
 	}
 
 	/**
