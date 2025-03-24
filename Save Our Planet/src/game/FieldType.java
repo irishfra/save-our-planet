@@ -8,28 +8,37 @@ package game;
  */
 public enum FieldType {
 	
-	PLANET("Planet", 30, 1.0),
-	SPACESHIP("Spaceship", 20, 0.5),
-	SPACE_STATION("Space Station", 30, 1.0),
-	VOLCANIC_MOON("Volcanic Moon", 50, 2.0)
+	PLANET("Planet", "🪐", 30, 1.0),
+	SPACESHIP("Spaceship", "🛸", 20, 0.5),
+	SPACE_STATION("Space Station", "🛰️", 30, 1.0),
+	VOLCANIC_MOON("Volcanic Moon", "🌋", 50, 2.0)
 	;
 
 	
 	// instance variables
 	private String name;
+	private String fieldEmoji;
 	private int carbonDepletionDevelopmentPurchase;
     private double costMultiplier;
+    
 	
 	/**
 	 * Constructor
 	 * @param name
 	 */
-	   private FieldType(String name, int carbonDepletionPerDevelopmentPurchase, double costMultiplier) {
+	   private FieldType(String name, String fieldEmoji, int carbonDepletionPerDevelopmentPurchase, double costMultiplier) {
 	        this.name = name;
+	        this.fieldEmoji = fieldEmoji;
 	        this.carbonDepletionDevelopmentPurchase = carbonDepletionPerDevelopmentPurchase;
 	        this.costMultiplier = costMultiplier;
 	   }
-
+	   
+	/**
+	 * @return the fieldEmoji
+	 */
+	public String getFieldEmoji() {
+		return fieldEmoji;
+	}
 
 	/**
 	 * @return the name

@@ -436,40 +436,6 @@ public class GameEngine {
 		}
 	}
 
-	/**
-	 * 
-	 * @param board
-	 * @param players
-	 */
-//	public static void displayBoardMap(Board board, List<Player> players) {
-//		StringBuilder sb = new StringBuilder();
-//		
-//		int index = 1; // first square in map
-//		String ownershipInfo = "";
-//		String developmentInfo = "";
-//		
-//		for(Square square : board.getSquares()) {
-//			sb.append(index++ + ". " + square.getName().getName() + ownershipInfo + developmentInfo);
-//			
-//			// prints owner name if owned
-//			if(square instanceof OwnableSquare ownableSquare) {
-//				if(ownableSquare.isOwned()) {
-//					ownershipInfo = String.format(" (%s) ", ownableSquare.getOwner().getName());
-//				}
-//			}
-//			
-//			// prints development level
-//			if(square instanceof DevelopableSquare developableSquare) {
-//				developmentInfo = String.format(" (Dev level: %d) ", developableSquare.getDevelopmentLevel());
-//			}
-//			
-//			sb.append("\n"); // new line for each square
-//		}
-//		// TypewriterEffect te = new TypewriterEffect();
-//		// te.printWithDelay(sb.toString(), 10);
-//		System.out.println(sb.toString());
-//	}
-//	
 
 	public static void displayBoardMap(Board board, List<Player> players) {
 		typewriter.printWithDelay("Displaying board...", DEFAULT_TEXT_DELAY_SPEED);
@@ -484,17 +450,15 @@ public class GameEngine {
 			// Start by building the output line with the square name:
 			line.append(pos).append(". ").append(sq.getName().getName());
 
-			// displaying field names for those areas whose fields are less clear
+			// displaying emojis to indicate the field of each area
 			if (sq instanceof DevelopableSquare devSq) {
-				if (devSq.getFieldType() != FieldType.PLANET) {
-					line.append(" (" + devSq.getFieldType().getName() + ") ");
+					line.append(" " + devSq.getFieldType().getFieldEmoji() + " ");
 				}
-			}
 
 			// If it's an OwnableSquare, display ownership
 			if (sq instanceof OwnableSquare ownable) {
 				String ownerName = ownable.isOwned() ? ownable.getOwner().getDisplayName() : "UNOWNED";
-				line.append(" | ").append(ownerName);
+				line.append(" | Owner: ").append(ownerName);
 			}
 
 			// If it's a DevelopableSquare, display dev level
@@ -507,7 +471,11 @@ public class GameEngine {
 			}
 			line.append("\n");
 		}
-		line.append("-------------------------");
+		line.append("-------------------------\n");
+		line.append(FieldType.PLANET.getFieldEmoji() + " = " + FieldType.PLANET.getName() + "\n");
+		line.append(FieldType.SPACESHIP.getFieldEmoji() + " = " + FieldType.SPACESHIP.getName() + "\n");
+		line.append(FieldType.SPACE_STATION.getFieldEmoji() + " = " + FieldType.SPACE_STATION.getName() + "\n");
+		line.append(FieldType.VOLCANIC_MOON.getFieldEmoji() + " = " + FieldType.VOLCANIC_MOON.getName() + "\n");
 		System.out.println(line.toString());
 	}
 
