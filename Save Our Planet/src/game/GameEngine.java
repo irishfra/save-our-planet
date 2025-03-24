@@ -23,7 +23,7 @@ public class GameEngine {
 	 */
 	public static final TypewriterEffect typewriter = new TypewriterEffect();
 
-	public static final int DEFAULT_TEXT_DELAY_SPEED = 10; // 20
+	public static final int DEFAULT_TEXT_DELAY_SPEED = 0; // 10
 
 	/**
 	 * 
@@ -720,7 +720,9 @@ public class GameEngine {
 		for (Square square : board.getSquares()) {
 			if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(player)
 					&& board.playerOwnsEntireField(player, developableSquare.getFieldType())
-					&& developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL) {
+					&& developableSquare.getDevelopmentLevel() < DevelopableSquare.MAXIMUM_DEVELOPMENT_LEVEL
+					&& board.canDevelopSquareEvenly(developableSquare)) {
+				// then add to the displayed list if all conditions fulfilled
 				System.out.println(index + ". " + developableSquare.getName().getName() + " (Current Development Level: "
 						+ developableSquare.getDevelopmentLevel() + ") | Cost to Develop: " + developableSquare.getDevelopmentCost());
 				developableSquares.add(developableSquare);

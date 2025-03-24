@@ -222,6 +222,33 @@ public class Board {
 	    }
 	    return null;
 	}
+	
+	/**
+	 * Logic to ensure that areas can only be developed one level at a time - i.e., all areas
+	 * in a field must all reach level 1 before they can start being developed to level 2.
+	 * @param square
+	 * @return
+	 */
+	public boolean canDevelopSquareEvenly(DevelopableSquare square) {
+	    // Get all squares in the same field (like all "Planet" squares)
+	    List<DevelopableSquare> fieldSquares = fields.get(square.getFieldType());
+	    
+	    // Get the current development level of the square we're checking
+	    int currentLevel = square.getDevelopmentLevel();
+	    
+	    // Check every other square in that field
+	    for (DevelopableSquare otherSquare : fieldSquares) {
+	        // If ANY other square has a development level lower than this square's level,
+	        // it means we cannot develop this one yet (we need to "even out" development)
+	        if (otherSquare.getDevelopmentLevel() < currentLevel) {
+	            return false; // can't develop this square yet
+	        }
+	    }
+	    
+	    // If we finish the loop and haven't returned false, 
+	    // it means all other squares are at least at the same level; can develop!
+	    return true;
+	}
 
 }
 
