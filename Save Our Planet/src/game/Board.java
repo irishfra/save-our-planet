@@ -162,6 +162,7 @@ public class Board {
 	 */
 	public void passStart(Player player) {
 		// Awarding SC
+		typewriter.printWithDelay("You have passed start!", DEFAULT_TEXT_DELAY_SPEED);
 		player.earnSustainiumCredits(StartSquare.PASSING_START_REWARD);
 		
 		// Notifying the Player about these awarded credits
@@ -171,6 +172,7 @@ public class Board {
 		// Applying carbon points reduction
 		player.passStartCarbonPointsReduction(this); //output message is within method
 		player.passStartPassiveIncome(this);
+		player.passStartMessageOfResourceChange(this);
 	}
 
 	/**

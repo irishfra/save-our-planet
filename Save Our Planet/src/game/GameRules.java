@@ -13,10 +13,11 @@ public class GameRules {
      */
     public static final String GENERAL_RULES = 
         "=== General Game Rules ===\n" +
-        "1. Each player takes turns rolling the dice and moving around the board.\n" +
+        "1. Each player takes turns rolling 2 3-sided dice and moving around the board.\n" +
         "2. Players earn credits and carbon points based on the squares they land on.\n" +
-        "3. The goal is to accumulate the most carbon points while managing your credits.\n" +
-        "4. The game ends after a set number of turns, and the player with the highest carbon points wins.\n";
+        "3. The goal is to decrease your carbon points to 0 while managing your credits.\n" +
+        "4. The game ends when a player reaches 0 carbon points first.\n"+
+    	"5. If no player reaches 0 carbon points, the player with the fewest once the turn limit is reached is the winner";
 
     /**
      * Property and development rules that explain how players can buy, own, and develop squares
@@ -25,18 +26,19 @@ public class GameRules {
     public static final String PROPERTY_RULES =
         "=== Property & Development Rules ===\n" +
         "1. Players can buy unowned squares to become their owner.\n" +
-        "2. Owners can develop their squares to increase their value.\n" +
-        "3. Players must pay rent when landing on another player's developed square.\n";
+        "2. Players must own all areas in one field before they can begin developing their squares" +
+        "3. Owners can develop their squares to begin reducing their carbon points.\n" +
+        "4. Players must pay a tax when landing on another player's owned square.\n";
 
     /**
      * Trading rules that explain how players can trade owned squares with each other.
      * 
      */
-    public static final String TRADING_RULES =
-        "=== Trading Rules ===\n" +
-        "1. Players can trade owned squares with each other.\n" +
-        "2. Trades must be agreed upon by both players.\n" +
-        "3. Trades can include credits or carbon points as part of the deal.\n";
+    public static final String RESELLING_RULES =
+        "=== Resell Rules ===\n" +
+        "1. Players can sell their owned squares to other players.\n" +
+        "2. Selling must be agreed upon by both players.\n" +
+        "3. Price of the sale is defined by total development value of the square being sold\n";
 
     /**
      * Stealing rules that explain how players can attempt to steal credits from another player
@@ -45,6 +47,7 @@ public class GameRules {
     public static final String STEALING_RULES =
         "=== Stealing Rules ===\n" +
         "1. Players can attempt to steal credits from another player when landing on their square.\n" +
-        "2. A successful steal requires rolling a dice value of 8 or higher.\n" +
-        "3. If the steal fails, the player must pay a penalty.\n";
+        "2. Players will also reduce their carbon points and increase their target's carbon points"+
+        "3. A successful steal requires rolling a dice value of 4 or higher.\n" +
+        "4. If the steal fails, the player must pay a penalty of credits and carbon points to the target.\n";
 }

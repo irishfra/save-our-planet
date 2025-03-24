@@ -13,7 +13,7 @@ public enum SquareName {
 
 	START("Galactic Conservation HQ", 
 			Collections.emptyList(), // no dev names
-			true, "You rest here and pick up "+ Player.BASE_PASS_START_VALUE +" Sustainium Credits"
+			true, "You rest here and pick up your Sustainium Credits"
 			+ " to continue your conservation efforts.",
 			Collections.emptyList()), // no other messages
 	BLANK("Cosmic Void", 
