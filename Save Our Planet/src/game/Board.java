@@ -162,6 +162,7 @@ public class Board {
 	 */
 	public void passStart(Player player) {
 		// Awarding SC
+		typewriter.printWithDelay("You have passed start!", DEFAULT_TEXT_DELAY_SPEED);
 		player.earnSustainiumCredits(StartSquare.PASSING_START_REWARD);
 		
 		// Notifying the Player about these awarded credits
