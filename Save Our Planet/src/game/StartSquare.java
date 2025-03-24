@@ -12,7 +12,7 @@ public class StartSquare extends Square {
 	
 	public static final int DEFAULT_TEXT_DELAY_SPEED = GameEngine.DEFAULT_TEXT_DELAY_SPEED;
 
-	public static final int PASSING_START_REWARD = 50; // in Sustainium Credits
+	public static final int PASSING_START_REWARD = 75; // in Sustainium Credits
 
 	/**
 	 * @param name

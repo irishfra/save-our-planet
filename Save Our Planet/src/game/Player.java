@@ -639,7 +639,7 @@ public class Player implements Actions {
 	 * Giving a Player a Carbon point reduction when they pass Start Square. Value
 	 * is calculated as a percentage of the total value of all their owned fields.
 	 */
-	public void passStartCarbonPointsReduction(Board board) {
+	public int passStartCarbonPointsReduction(Board board) {
 		// Variable to hold total carbon points reduction
 		int totalCarbonReduction = 0;
 
@@ -674,8 +674,10 @@ public class Player implements Actions {
 
 		// Update the player's carbon points
 		this.decreaseCarbonPoints(totalCarbonReduction);
+		
+		
 
-		// Notify the player
+//		// Notify the player
 		System.out.println(this.getDisplayName() + ", your Carbon Points have been reduced by " + totalCarbonReduction
 				+ " points!\nNew balance: " + this.getCarbonPoints() + " Carbon Points.");
 	}
@@ -686,26 +688,29 @@ public class Player implements Actions {
 		//int bonusPerDevelopedArea = 5;
 
 		// Count the number of developed areas the player owns
-		int developedAreasCount = 0;
+		int totalDevelopmentLevels = 0;
 		for (Square square : board.getSquares()) {
 			if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(this)) {
-				if (developableSquare.getDevelopmentLevel() > DevelopableSquare.BASE_DEVELOPMENT_LEVEL) {
-					developedAreasCount++;
-				}
+				   totalDevelopmentLevels += developableSquare.getDevelopmentLevel(); 
+				
 			}
 		}
 
 		// Calculate total passive income
-		int totalPassiveIncome = BASE_PASS_START_VALUE + (BONUS_PER_DEVELOPMENT * developedAreasCount);
+		int totalPassiveIncome = BASE_PASS_START_VALUE + (BONUS_PER_DEVELOPMENT * totalDevelopmentLevels);
 
 		// Add the passive income to the player's credits
 		this.earnSustainiumCredits(totalPassiveIncome);
+		
+		
 
 		// Notify the player
 		typewriter.printWithDelay(this.getDisplayName() + " receives passive income of " + totalPassiveIncome
-				+ " Sustainium Credits (" + BASE_PASS_START_VALUE + " base + " + (BONUS_PER_DEVELOPMENT * developedAreasCount)
-				+ " from " + developedAreasCount + " developed areas).", DEFAULT_TEXT_DELAY_SPEED);
+				+ " Sustainium Credits (" + BASE_PASS_START_VALUE + " base + " + (BONUS_PER_DEVELOPMENT * totalDevelopmentLevels)
+				+ " from " + totalDevelopmentLevels + " development levels).", DEFAULT_TEXT_DELAY_SPEED);
 	}
+	
+
 
 	/**
 	 * 
