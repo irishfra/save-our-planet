@@ -684,11 +684,15 @@ public class Player implements Actions {
 					break;
 				}
 			}
+			// Update the player's carbon points
+			this.decreaseCarbonPoints(totalCarbonReduction);
+			return totalCarbonReduction;
 		}
 
 		// Update the player's carbon points
 		this.decreaseCarbonPoints(totalCarbonReduction);
 		return totalCarbonReduction;
+		
 //		// Notify the player
 //		System.out.println(this.getDisplayName() + ", your Carbon Points have been reduced by " + totalCarbonReduction
 //				+ " points!\nNew balance: " + this.getCarbonPoints() + " Carbon Points.");
@@ -713,6 +717,7 @@ public class Player implements Actions {
 //				+ " Sustainium Credits (" + BASE_PASS_START_VALUE + " base + " + (BONUS_PER_DEVELOPMENT * developedAreasCount)
 //				+ " from " + developedAreasCount + " developed areas).", DEFAULT_TEXT_DELAY_SPEED);
 	}
+
 
 	public void passStartMessageOfResourceChange(Board board) {
 		String passStartMessage = "From your "+getTotalNumberOfDevelopments(board)+" developments you've decreased you Carbon Points by "+passStartCarbonPointsReduction(board)+ "\nand gained "

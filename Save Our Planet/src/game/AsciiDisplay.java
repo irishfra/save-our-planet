@@ -51,7 +51,7 @@ public class AsciiDisplay {
 	            """ 
 	            + "  " + winner.getDisplayName() + " " +
 	            """
-	              HAS THE LOWEST CARBON FOOTPRINT! \n""" + 
+	              YOU ARE THE WINNER! \n""" + 
 	             "You have Carbon Points: " + winner.getCarbonPoints()
 				+ " and Sustainium Credits: " + winner.getCredits() + "\n" + """
 

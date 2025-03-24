@@ -531,10 +531,10 @@ public class GameEngine {
 		while (true) {
 			typewriter.printWithDelay(message + " (yes/no): ", DEFAULT_TEXT_DELAY_SPEED);
 			String input = sc.nextLine().trim().toLowerCase();
-			if (input.equals("yes") || input.equals("no")) {
+			if (input.equals("yes") || input.equals("Y") || input.equals("no") || input.equals("N")) {
 				return input;
 			}
-			typewriter.printWithDelay("Invalid input, please enter 'yes' or 'no'.", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("Invalid input, please enter 'yes' or 'Y', 'no' or 'N'.", DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
