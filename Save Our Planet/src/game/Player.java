@@ -515,10 +515,10 @@ public class Player implements Actions {
 		typewriter.printWithDelay(getDisplayName() + " doesn't have enough credits to pay!", DEFAULT_TEXT_DELAY_SPEED);
 		typewriter.printWithDelay("You must take on a penalty of " + CANNOT_PAY_TOLL + " Carbon Points.",
 				DEFAULT_TEXT_DELAY_SPEED);
-		this.increaseCarbonPoints(CANNOT_PAY_TOLL);
-		owner.decreaseCarbonPoints(CANNOT_PAY_TOLL);
 		typewriter.printWithDelay(getDisplayName() + " took on " + CANNOT_PAY_TOLL + " Carbon Points from "
 				+ owner.getDisplayName() + " for failing to pay.", DEFAULT_TEXT_DELAY_SPEED);
+		this.increaseCarbonPoints(CANNOT_PAY_TOLL);
+		owner.decreaseCarbonPoints(CANNOT_PAY_TOLL);
 	}
 
 	/**
