@@ -50,6 +50,8 @@ public class GameEngine {
 
 		typewriter.printWithDelay(ascii.getWelcomeArt(), 1);
 		
+		displayGameRules();
+		
 		typewriter.printWithDelay("It is recommended you put your console into fullscreen mode!", DEFAULT_TEXT_DELAY_SPEED);
 
 		setNumberOfPlayersAndNames();
@@ -643,6 +645,13 @@ public class GameEngine {
 	    System.out.println(squareValue + " credits transferred from " + buyer.getDisplayName() + " to " + seller.getDisplayName());
 	    System.out.println("Trade complete!");
 
+		//Print players resource balance
+		System.out.println();
+		seller.displayPlayerResources();
+		System.out.println();
+		buyer.displayPlayerResources();
+		System.out.println();
+
 	    return true;
 	}
 
@@ -728,4 +737,31 @@ public class GameEngine {
 		}
 	}
 
+	private static void displayGameRules() {
+	    String rules = """
+	        \n
+	        Save Our Planet – Rules
+	        
+	        1. Setup
+	        \t2 to 4 players (expandable). Roll a die to decide play order (highest goes first). \n\tEach player starts with 1500 credits and 500 carbon points.
+	        
+	        2. Turns
+	        \tRoll two 3-sided dice (move 2–6 spaces). View rules or game board (optional). \n\tFollow square effects: Unowned: Buy or offer; Owned: Pay 50% of cost or development; Special: Unique effects.
+	        
+	        3. Buying & Developing
+	        \tBuy all areas in four fields (Planet, Space Station, Spaceship, Volcanic Moon)to develop. \n\tDevelopments cost credits and reduce carbon points by 5% of cost.
+	        
+	        4. Resources & Trading
+	        \tPass HQ to Gain 50 credits. Players can trade areas they own. \n\tInstead of rent, invest (pay 50% of development cost, reduce carbon by 3%).
+	        
+	        5. Stealing Resources
+	        \tLand on owned area, steal (dice roll): 3+ = Success (gain credits); 2 or lower = Fail (pay fine + give credits).
+	        
+	        6. Winning
+	        \tGame ends if a player quits. Winner = Lowest carbon points. Tie? Most credits wins.
+	        """;
+	    
+	    typewriter.printWithDelay(rules, DEFAULT_TEXT_DELAY_SPEED);
+	
+	}
 }
