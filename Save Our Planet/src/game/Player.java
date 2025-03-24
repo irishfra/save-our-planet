@@ -366,8 +366,6 @@ public class Player implements Actions {
 
 			//Print players resource balance
 			System.out.println();
-			this.displayPlayerResources();
-			System.out.println();
 			owner.displayPlayerResources();
 			System.out.println();
 
