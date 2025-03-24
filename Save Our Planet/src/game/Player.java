@@ -528,7 +528,7 @@ public class Player implements Actions {
 		System.out.println();
 		this.displayPlayerResources();
 		System.out.println();
-		target.displayPlayerResources()
+		target.displayPlayerResources();
 		System.out.println();
 	}
 
