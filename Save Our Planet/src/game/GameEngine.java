@@ -49,6 +49,8 @@ public class GameEngine {
 	public static void main(String[] args) {
 
 		typewriter.printWithDelay(ascii.getWelcomeArt(), 1);
+		
+		typewriter.printWithDelay("It is recommended you put your console into fullscreen mode!", DEFAULT_TEXT_DELAY_SPEED);
 
 		setNumberOfPlayersAndNames();
 		
@@ -133,6 +135,8 @@ public class GameEngine {
 //		int playerTally = 1;
 		Set<Integer> rolledValues = new HashSet<>();
 
+		typewriter.printWithDelay("Rolling dice for all players to decide play order:", DEFAULT_TEXT_DELAY_SPEED);
+		
 		for (Player player : players) {
 			int totalRoll;
 			do {
@@ -143,7 +147,7 @@ public class GameEngine {
 			rolledValues.add(totalRoll); // Store unique roll
 			player.setTurnOrderRoll(totalRoll); // this is what gets compared
 
-			typewriter.printWithDelay("Player " + player.getDisplayName() + " rolled " + totalRoll, DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay(player.getDisplayName() + " rolled " + totalRoll, DEFAULT_TEXT_DELAY_SPEED);
 			//playerTally++;
 
 		}
@@ -177,7 +181,7 @@ public class GameEngine {
 				displayBoardMap(board, players);
 
 				typewriter.printWithDelay("\nIt is " + player.getDisplayName() + "'s turn!", DEFAULT_TEXT_DELAY_SPEED);
-				typewriter.printWithDelay("\nTurn "+ turnCounter + " out of "+ TURN_LIMIT_PER_PLAYER , DEFAULT_TEXT_DELAY_SPEED);
+				typewriter.printWithDelay("\nTurn "+ turnCounter + " out of "+ totalTurns , DEFAULT_TEXT_DELAY_SPEED);
 
 				// takes a turn
 				player.takeTurn(board, dice);
@@ -389,7 +393,7 @@ public class GameEngine {
 		System.out.println("... Rules Menu ...");
 		System.out.println("1. General Game Rules");
 		System.out.println("2. Property & Development Rules");
-		System.out.println("3. Trading Rules");
+		System.out.println("3. Reselling Rules");
 		System.out.println("4. Stealing Rules");
 		System.out.println("0. Go Back to Main Menu");
 		System.out.println(); // new line for spacing
@@ -404,7 +408,7 @@ public class GameEngine {
 			typewriter.printWithDelay(GameRules.PROPERTY_RULES, DEFAULT_TEXT_DELAY_SPEED);
 			break;
 		case 3:
-			typewriter.printWithDelay(GameRules.TRADING_RULES, DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay(GameRules.RESELLING_RULES, DEFAULT_TEXT_DELAY_SPEED);
 			break;
 		case 4:
 			typewriter.printWithDelay(GameRules.STEALING_RULES, DEFAULT_TEXT_DELAY_SPEED);
