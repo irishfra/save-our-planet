@@ -172,6 +172,7 @@ public class Board {
 		// Applying carbon points reduction
 		player.passStartCarbonPointsReduction(this); //output message is within method
 		player.passStartPassiveIncome(this);
+		player.passStartMessageOfResourceChange(this);
 	}
 
 	/**

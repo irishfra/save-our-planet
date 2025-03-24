@@ -1,5 +1,6 @@
 package game;
 
+
 /**
  * Represents a Player of the game.
  * 
@@ -634,12 +635,25 @@ public class Player implements Actions {
 			System.out.println("None");
 		}
 	}
+	
+	public int getTotalNumberOfDevelopments(Board board) {
+
+		int totalDevelopmentLevels = 0;
+		for (Square square : board.getSquares()) {
+		    if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(this)) {
+		        totalDevelopmentLevels += developableSquare.getDevelopmentLevel(); 
+		    }
+		}
+		return totalDevelopmentLevels;
+		}
+		
+	
 
 	/**
 	 * Giving a Player a Carbon point reduction when they pass Start Square. Value
 	 * is calculated as a percentage of the total value of all their owned fields.
 	 */
-	public void passStartCarbonPointsReduction(Board board) {
+	public int passStartCarbonPointsReduction(Board board) {
 		// Variable to hold total carbon points reduction
 		int totalCarbonReduction = 0;
 
@@ -674,39 +688,40 @@ public class Player implements Actions {
 
 		// Update the player's carbon points
 		this.decreaseCarbonPoints(totalCarbonReduction);
-
-		// Notify the player
-		System.out.println(this.getDisplayName() + ", your Carbon Points have been reduced by " + totalCarbonReduction
-				+ " points!\nNew balance: " + this.getCarbonPoints() + " Carbon Points.");
+		return totalCarbonReduction;
+//		// Notify the player
+//		System.out.println(this.getDisplayName() + ", your Carbon Points have been reduced by " + totalCarbonReduction
+//				+ " points!\nNew balance: " + this.getCarbonPoints() + " Carbon Points.");
 	}
 
-	public void passStartPassiveIncome(Board board) {
+	public int passStartPassiveIncome(Board board) {
 
 		// Bonus income per developed area (e.g., 10 credits per developed area)
 		//int bonusPerDevelopedArea = 5;
-
+		int developedAreasCount = getTotalNumberOfDevelopments(board);
 		// Count the number of developed areas the player owns
-		int developedAreasCount = 0;
-		for (Square square : board.getSquares()) {
-			if (square instanceof DevelopableSquare developableSquare && developableSquare.isOwnedBy(this)) {
-				if (developableSquare.getDevelopmentLevel() > DevelopableSquare.BASE_DEVELOPMENT_LEVEL) {
-					developedAreasCount++;
-				}
-			}
-		}
 
 		// Calculate total passive income
-		int totalPassiveIncome = BASE_PASS_START_VALUE + (BONUS_PER_DEVELOPMENT * developedAreasCount);
+		int incomeFromPassingStart = BONUS_PER_DEVELOPMENT * developedAreasCount;
 
 		// Add the passive income to the player's credits
-		this.earnSustainiumCredits(totalPassiveIncome);
+		this.earnSustainiumCredits(incomeFromPassingStart+BASE_PASS_START_VALUE);
+		return incomeFromPassingStart;
 
 		// Notify the player
-		typewriter.printWithDelay(this.getDisplayName() + " receives passive income of " + totalPassiveIncome
-				+ " Sustainium Credits (" + BASE_PASS_START_VALUE + " base + " + (BONUS_PER_DEVELOPMENT * developedAreasCount)
-				+ " from " + developedAreasCount + " developed areas).", DEFAULT_TEXT_DELAY_SPEED);
+//		typewriter.printWithDelay(this.getDisplayName() + " receives passive income of " + totalPassiveIncome
+//				+ " Sustainium Credits (" + BASE_PASS_START_VALUE + " base + " + (BONUS_PER_DEVELOPMENT * developedAreasCount)
+//				+ " from " + developedAreasCount + " developed areas).", DEFAULT_TEXT_DELAY_SPEED);
 	}
 
+	public void passStartMessageOfResourceChange(Board board) {
+		String passStartMessage = "From your "+getTotalNumberOfDevelopments(board)+" developments you've decreased you Carbon Points by "+passStartCarbonPointsReduction(board)+ "\nand gained "
+				+passStartPassiveIncome(board)+" Sustainium Credits\n"+
+				"The Galactic Conservation HQ also grants you "+BASE_PASS_START_VALUE+" credits to aid you!";
+		typewriter.printWithDelay(passStartMessage, DEFAULT_TEXT_DELAY_SPEED);
+		
+	}
+	
 	/**
 	 * 
 	 */
