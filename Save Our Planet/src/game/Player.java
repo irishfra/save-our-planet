@@ -24,7 +24,7 @@ public class Player implements Actions {
 	 * Total dice roll a Player must roll to Steal resources from the Owner of a
 	 * space they have landed on.
 	 */
-	public static final int MIN_ROLL_TO_STEAL = 4;
+	public static final int MIN_ROLL_TO_STEAL = 5;
 
 	/**
 	 * Amount of credits Player gets if Steal is successful and Owner has enough to
