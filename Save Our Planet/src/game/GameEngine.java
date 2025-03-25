@@ -52,6 +52,8 @@ public class GameEngine {
 		
 		displayGameRules();
 		
+		printAllPrices();
+		
 		typewriter.printWithDelay("It is recommended you put your console into fullscreen mode!", DEFAULT_TEXT_DELAY_SPEED);
 
 		setNumberOfPlayersAndNames();
@@ -719,25 +721,53 @@ public class GameEngine {
 	        Save Our Planet – Rules
 	        
 	        1. Setup
-	        \t2 to 4 players (expandable). Roll a die to decide play order (highest goes first). \n\tEach player starts with 1500 credits and 500 carbon points.
+	        \t2 to 4 players (expandable). Roll a die to decide play order were the highest value goes 1st. \n\tEach player starts with 200 credits and 800 carbon points.
 	        
 	        2. Turns
-	        \tRoll two 3-sided dice (move 2–6 spaces). View rules or game board (optional). \n\tFollow square effects: Unowned: Buy or offer; Owned: Pay 50% of cost or development; Special: Unique effects.
+	        \tRoll two 3-sided dice. View rules or game board (optional). \n\tFollow square effects: Unowned: Buy or skip; Owned: Pay 50% of cost or development; Special: Unique effects.
 	        
 	        3. Buying & Developing
-	        \tBuy all areas in four fields (Planet, Space Station, Spaceship, Volcanic Moon)to develop. \n\tDevelopments cost credits and reduce carbon points by 5% of cost.
+	        \tBuy all areas in one of four fields to begin developing. \n\tDevelopments have an immediate one time reduction of carbon points and a scaled reduction upon passing HQ, based on number of developments.
 	        
 	        4. Resources & Trading
-	        \tPass HQ to Gain 50 credits. Players can trade areas they own. \n\tInstead of rent, invest (pay 50% of development cost, reduce carbon by 3%).
+	        \tPass HQ to Gain 50 credits. Players can resell areas that they own. \n\tLanding on developed square, players can invest for a small carbon reduction(pay 50% of development cost).
 	        
 	        5. Stealing Resources
-	        \tLand on owned area, steal (dice roll): 3+ = Success (gain credits); 2 or lower = Fail (pay fine + give credits).
+	        \tLanding on owned area, players have option to steal. Roll a 5 or higher for success. Success provides carbon and credit reward, failure suffers a penalty instead.
 	        
 	        6. Winning
-	        \tGame ends if a player quits. Winner = Lowest carbon points. Tie? Most credits wins.
+	        \tFirst to reach 0 Carbon Points is the winner.
+	        \tIf turn limit is reached winner is the player with the lowest carbon points, in the event of a tie, the most Sustainium Credits wins instead.
+	        \tIf a player chooses to quit, they are exempt from winning and the whole game ends.
 	        """;
 	    
 	    typewriter.printWithDelay(rules, DEFAULT_TEXT_DELAY_SPEED);
-	
+	    
 	}
+	    // Helper method to print each field's prices
+	    private static void printAllPrices() {
+	    	System.out.printf("-------------------------------------------%n");
+	  	    System.out.printf("            Area Prices         %n");
+	  	    System.out.printf("    Purchasing and Developing    %n");
+	  	    System.out.printf("-------------------------------------------%n");
+	  	    System.out.printf("| %-10s | %4s | %5s | %5s | %5s | %5s |%n", 
+	  	        "FIELD", "BUY", "DEV-1", "DEV-2", "DEV-3", "DEV-4");
+	  	    System.out.printf("-------------------------------------------%n");
+
+	  	    // Print prices for each field type
+	  	    printFieldPrices("Spaceship    ", 30, 45, 60, 75, 120);       // Cheap field (1.5x, 2.0x, 2.5x, 4.0x)
+	  	    printFieldPrices("Planet       ", 40, 60, 80, 100, 160);   // Moderate field
+	  	    printFieldPrices("Space Station", 40, 60, 80, 100, 160); // Moderate field
+	  	    printFieldPrices("Volcanic Moon", 60, 90, 120, 150, 240); // Expensive field
+
+	  	    System.out.printf("-------------------------------------------%n");
+	  	
+	    }
+	    
+	    private static void printFieldPrices(String fieldName, int buyCost, int dev1, int dev2, int dev3, int dev4) {
+	        System.out.printf("| %-10s | %4d | %5d | %5d | %5d | %5d |%n", 
+	            fieldName, buyCost, dev1, dev2, dev3, dev4);
+	    }
+	
+	
 }
