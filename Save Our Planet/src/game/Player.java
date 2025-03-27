@@ -392,7 +392,7 @@ public class Player implements Actions {
 		Player owner = square.getOwner(); // Retrieve the owner from the square
 
 		// Calculate the investment cost (25% of the tax value)
-		int investmentAmount = (int) (square.getLandingCost() * 0.5);
+		int investmentAmount = square.getInvestmentCost();
 
 		if (owner == null) {
 			typewriter.printWithDelay("Error: No owner for this square. Cannot invest.", DEFAULT_TEXT_DELAY_SPEED);
@@ -411,10 +411,10 @@ public class Player implements Actions {
 
 			// Notify the players
 			typewriter.printWithDelay(this.getDisplayName() + " invested " + investmentAmount
-					+ " Sustainium Credits in " + square.getName().getName(), DEFAULT_TEXT_DELAY_SPEED);
+					+ " Sustainium Credits in " + square.getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
 
 			typewriter.printWithDelay(
-					this.getDisplayName() + " receives a Carbon Point reduction of: " + carbonDeduction,
+					this.getDisplayName() + " lost " + carbonDeduction + " Carbon Points.",
 					DEFAULT_TEXT_DELAY_SPEED);
 
 			typewriter.printWithDelay(

@@ -262,7 +262,7 @@ public class GameEngine {
 						typewriter.printWithDelay("The investment did not go ahead.", DEFAULT_TEXT_DELAY_SPEED);
 					}
 				});
-				descriptions.put(optionNumber++, "Invest in Development");
+				descriptions.put(optionNumber++, "Invest in Development" + " (" + developableSquare.getInvestmentCost() + " Credits)");
 			}
 
 			if (currentSquare instanceof OwnableSquare ownableSquare && ownableSquare.isOwned()
@@ -304,7 +304,7 @@ public class GameEngine {
 		// Add "Quit Game" option with confirmation
 		actionMap.put(optionNumber, () -> {
 			String userChoice = promptYesNo("Are you sure you want to quit?");
-			if (userChoice.equals("yes")) {
+			if (userChoice.equals("yes") || userChoice.equals("y")) {
 				quitGame(player);
 			} else {
 				System.out.println("Quit canceled. Returning to game.");
@@ -433,10 +433,10 @@ public class GameEngine {
 	public static void displayAllPlayersInfo(Board board) {
 		typewriter.printWithDelay("\n=== All Players' Information ===", DEFAULT_TEXT_DELAY_SPEED);
 		for (Player player : players) {
-			typewriter.printWithDelay("=== Player: " + player.getDisplayName() + " ===", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("\n=== Player: " + player.getDisplayName() + " ===", DEFAULT_TEXT_DELAY_SPEED);
 			player.displayPlayerInfo(board);
 			// Separator between players
-			typewriter.printWithDelay("-----------------------------", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("---------------------------------------------------------------------------------------", DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
@@ -512,7 +512,7 @@ public class GameEngine {
 		while (true) {
 			typewriter.printWithDelay(message + " (yes/no): ", DEFAULT_TEXT_DELAY_SPEED);
 			String input = sc.nextLine().trim().toLowerCase();
-			if (input.equals("yes") || input.equals("Y") || input.equals("no") || input.equals("N")) {
+			if (input.equals("yes") || input.equals("y") || input.equals("no") || input.equals("n")) {
 				return input;
 			}
 			typewriter.printWithDelay("Invalid input, please enter 'yes' or 'Y', 'no' or 'N'.", DEFAULT_TEXT_DELAY_SPEED);
@@ -604,13 +604,13 @@ public class GameEngine {
 
 	    // 6. Confirmations:
 	    String buyerDecision = promptYesNo(buyer.getDisplayName() + ", do you accept this trade?");
-	    if (!buyerDecision.equals("yes")) {
+	    if (!buyerDecision.equals("yes") && !buyerDecision.equals("y")) {
 	        System.out.println("Trade declined by " + buyer.getDisplayName());
 	        return false;
 	    }
 
 	    String sellerDecision = promptYesNo(seller.getDisplayName() + ", do you confirm the trade?");
-	    if (!sellerDecision.equals("yes")) {
+	    if (!sellerDecision.equals("yes") && !sellerDecision.equals("y")) {
 	        System.out.println("Trade cancelled by " + seller.getDisplayName());
 	        return false;
 	    }

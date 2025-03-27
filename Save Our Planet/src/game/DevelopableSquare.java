@@ -225,7 +225,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	 * @return
 	 */
 	public int getInvestmentCost() {
-		return (int) (this.getTotalDevelopmentValue() * INVESTMENT_COST_MULTIPLIER);
+		return (int) (this.getCostToBuy() * INVESTMENT_COST_MULTIPLIER);
 	}
 
 	/**
