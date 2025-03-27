@@ -54,7 +54,7 @@ public class GameEngine {
 		
 		printAllPrices();
 		
-		typewriter.printWithDelay("It is recommended you put your console into fullscreen mode!", DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay("It is recommended you put your console into fullscreen mode, and to use dark mode!", DEFAULT_TEXT_DELAY_SPEED);
 
 		setNumberOfPlayersAndNames();
 		
