@@ -307,7 +307,7 @@ public class GameEngine {
 			if (userChoice.equals("yes") || userChoice.equals("y")) {
 				quitGame(player);
 			} else {
-				System.out.println("Quit canceled. Returning to game.");
+				System.out.println("Quit cancelled. Returning to game.");
 				// showDynamicMenu(player, currentSquare); // Re-show menu
 			}
 		});
@@ -622,7 +622,7 @@ public class GameEngine {
 
 	    typewriter.printWithDelay(chosenSquare.getName().getName() + " is now owned by " + buyer.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
 	    System.out.println(squareValue + " credits transferred from " + buyer.getDisplayName() + " to " + seller.getDisplayName());
-	    System.out.println("Trade complete!");
+	    System.out.println("Exchange complete!");
 
 		//Print players resource balance
 		System.out.println();
