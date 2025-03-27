@@ -262,7 +262,7 @@ public class GameEngine {
 						typewriter.printWithDelay("The investment did not go ahead.", DEFAULT_TEXT_DELAY_SPEED);
 					}
 				});
-				descriptions.put(optionNumber++, "Invest in Development");
+				descriptions.put(optionNumber++, "Invest in Development" + " (" + developableSquare.getInvestmentCost() + " Credits)");
 			}
 
 			if (currentSquare instanceof OwnableSquare ownableSquare && ownableSquare.isOwned()
