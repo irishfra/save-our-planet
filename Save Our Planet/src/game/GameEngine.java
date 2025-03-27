@@ -433,10 +433,10 @@ public class GameEngine {
 	public static void displayAllPlayersInfo(Board board) {
 		typewriter.printWithDelay("\n=== All Players' Information ===", DEFAULT_TEXT_DELAY_SPEED);
 		for (Player player : players) {
-			typewriter.printWithDelay("=== Player: " + player.getDisplayName() + " ===", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("\n=== Player: " + player.getDisplayName() + " ===", DEFAULT_TEXT_DELAY_SPEED);
 			player.displayPlayerInfo(board);
 			// Separator between players
-			typewriter.printWithDelay("-----------------------------", DEFAULT_TEXT_DELAY_SPEED);
+			typewriter.printWithDelay("---------------------------------------------------------------------------------------", DEFAULT_TEXT_DELAY_SPEED);
 		}
 	}
 
