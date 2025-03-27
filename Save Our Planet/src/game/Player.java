@@ -411,10 +411,10 @@ public class Player implements Actions {
 
 			// Notify the players
 			typewriter.printWithDelay(this.getDisplayName() + " invested " + investmentAmount
-					+ " Sustainium credits in " + square.getName().getName(), DEFAULT_TEXT_DELAY_SPEED);
+					+ " Sustainium Credits in " + square.getName().getName(), DEFAULT_TEXT_DELAY_SPEED);
 
 			typewriter.printWithDelay(
-					this.getDisplayName() + " receives a Carbon point reduction of: " + carbonDeduction,
+					this.getDisplayName() + " receives a Carbon Point reduction of: " + carbonDeduction,
 					DEFAULT_TEXT_DELAY_SPEED);
 
 			typewriter.printWithDelay(

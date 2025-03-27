@@ -13,7 +13,7 @@ public class GameRules {
      */
     public static final String GENERAL_RULES = 
         "=== General Game Rules ===\n" +
-        "1. Each player takes turns rolling 2 3-sided dice and moving around the board.\n" +
+        "1. Each player takes turns rolling 2x 3-sided dice and moving around the board.\n" +
         "2. Players earn credits and carbon points based on the squares they land on.\n" +
         "3. The goal is to decrease your carbon points to 0 while managing your credits.\n" +
         "4. The game ends when a player reaches 0 carbon points first.\n"+

@@ -721,23 +721,23 @@ public class GameEngine {
 	        Save Our Planet – Rules
 	        
 	        1. Setup
-	        \t2 to 4 players (expandable). Roll a die to decide play order were the highest value goes 1st. \n\tEach player starts with 200 credits and 800 carbon points.
+	        \t2 to 4 players. Roll a die to decide play order, where the highest number goes first. \n\tEach player starts with 200 Sustainium Credits (SC) and 800 Carbon Points (CP).
 	        
 	        2. Turns
-	        \tRoll two 3-sided dice. View rules or game board (optional). \n\tFollow square effects: Unowned: Buy or skip; Owned: Pay 50% of cost or development; Special: Unique effects.
+	        \tRoll two 3-sided dice. View rules or game board (optional). \n\tFollow square effects: Unowned: Buy or skip | Owned: Pay 50% of the area's total value | Special: Unique effects.
 	        
 	        3. Buying & Developing
-	        \tBuy all areas in one of four fields to begin developing. \n\tDevelopments have an immediate one time reduction of carbon points and a scaled reduction upon passing HQ, based on number of developments.
+	        \tBuy all areas in one of the four fields to begin developing. \n\tDevelopments have an immediate one-time reduction of CP and a scaled reduction upon passing HQ, based on number of developments.
 	        
 	        4. Resources & Trading
-	        \tPass HQ to Gain 50 credits. Players can resell areas that they own. \n\tLanding on developed square, players can invest for a small carbon reduction(pay 50% of development cost).
+	        \tPass HQ to Gain 50 SC. Players can resell areas that they own. \n\tWhen landing on a developed square, players can 'invest' (pay extra SC) for both investor and owner to benefit from a small CP reduction.
 	        
 	        5. Stealing Resources
-	        \tLanding on owned area, players have option to steal. Roll a 5 or higher for success. Success provides carbon and credit reward, failure suffers a penalty instead.
+	        \tWhen landing on an owned area, players can attempt a steal. Roll a 5 or higher for success.\n\tSuccess provides a boost to SC and a loss of CP, but failure results in a penalty.
 	        
 	        6. Winning
-	        \tFirst to reach 0 Carbon Points is the winner.
-	        \tIf turn limit is reached winner is the player with the lowest carbon points, in the event of a tie, the most Sustainium Credits wins instead.
+	        \tFirst player to reach 0 Carbon Points is the winner.
+	        \tIf the turn limit is reached, the lowest Carbon Points wins. In the event of a tie, the most Sustainium Credits wins instead.
 	        \tIf a player chooses to quit, they are exempt from winning and the whole game ends.
 	        """;
 	    
