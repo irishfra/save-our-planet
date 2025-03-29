@@ -291,13 +291,10 @@ public class Player implements Actions {
 	 */
 	public void takeTurn(Board board, Dice dice) {
 		typewriter.printWithDelay(this.getDisplayName() + " is currently on "
-				+ board.getSquare(position).getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
+				+ board.getSquare(position).getName().getFormattedName() + ".\n", DEFAULT_TEXT_DELAY_SPEED);
 
 		int[] rollResult = dice.rollDice(); // Roll the dice
 		int totalRoll = rollResult[0] + rollResult[1];
-
-		typewriter.printWithDelay(this.getDisplayName() + " rolled a " + rollResult[0] + " and a " + rollResult[1]
-				+ ": that's " + totalRoll + ".", DEFAULT_TEXT_DELAY_SPEED);
 
 		board.movePlayer(this, totalRoll); // Move player on the board
 	}
@@ -764,9 +761,7 @@ public class Player implements Actions {
 	 * 
 	 */
 	public void displayPlayerResources() {
-		typewriter.printWithDelay(this.getDisplayName() + ", you have:", DEFAULT_TEXT_DELAY_SPEED);
-		typewriter.printWithDelay(this.getCarbonPoints() + " Carbon Points", DEFAULT_TEXT_DELAY_SPEED);
-		typewriter.printWithDelay(this.getCredits() + " Sustainium Credits", DEFAULT_TEXT_DELAY_SPEED);
+		typewriter.printWithDelay("\n"+this.getDisplayName() + " you have:   " +this.getCarbonPoints() + " Carbon Points   |  "+this.getCredits() + " Sustainium Credits", DEFAULT_TEXT_DELAY_SPEED);
 	}
 
 }

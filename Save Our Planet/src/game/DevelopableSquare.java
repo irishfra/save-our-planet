@@ -257,8 +257,6 @@ public abstract class DevelopableSquare extends OwnableSquare {
 	@Override
 	public void onLanding(Player player, Board board) {
 		String landingMessage = this.getName().getOnLandingMessageForLevel(this.getDevelopmentLevel());
-		typewriter.printWithDelay(player.getDisplayName() + " landed on " + this.getName().getFormattedName() + ".",
-				DEFAULT_TEXT_DELAY_SPEED);
 		typewriter.printWithDelay(landingMessage, DEFAULT_TEXT_DELAY_SPEED);
 
 		// If square is not owned
