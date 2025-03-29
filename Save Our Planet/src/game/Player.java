@@ -566,9 +566,13 @@ public class Player implements Actions {
 		message.append("1. Pink\n");
 		message.append("2. Yellow\n");
 		message.append("3. Orange\n");
-		message.append("4. Green");
+		message.append("4. Green\n");
+		message.append("5. Blue\n");
+		message.append("6. Red\n");
+		message.append("7. Cyan\n");
+		message.append("8. Purple");
 
-		int choice = GameEngine.promptForValidInt(message.toString(), 1, 4, GameEngine.sc);
+		int choice = GameEngine.promptForValidInt(message.toString(), 1, 8, GameEngine.sc);
 
 		// Assign colour based on choice
 		switch (choice) {
@@ -583,6 +587,18 @@ public class Player implements Actions {
 			break;
 		case 4:
 			this.fontColour = PlayerFontColour.GREEN;
+			break;
+		case 5:
+			this.fontColour = PlayerFontColour.BLUE;
+			break;
+		case 6:
+			this.fontColour = PlayerFontColour.RED;
+			break;
+		case 7:
+			this.fontColour = PlayerFontColour.CYAN;
+			break;
+		case 8:
+			this.fontColour = PlayerFontColour.PURPLE;
 			break;
 		default:
 			this.fontColour = PlayerFontColour.RESET_COLOUR;

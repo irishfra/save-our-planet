@@ -12,6 +12,10 @@ public enum PlayerFontColour {
 	YELLOW("\u001B[33m"),
 	ORANGE("\u001B[38;5;214m"),
 	GREEN("\u001B[32m"),
+	BLUE("\u001B[34m"),
+	RED("\u001B[31m"),
+	PURPLE("\u001B[35m"),
+	CYAN("\u001B[36m"),
 	RESET_COLOUR("\u001B[0m")
 	;
 	
