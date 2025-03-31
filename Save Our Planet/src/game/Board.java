@@ -139,6 +139,10 @@ public class Board {
 		player.setPosition(newPosition);
 		Square landedSquare = getSquare(newPosition);
 
+		typewriter.printWithDelay(
+		        player.getDisplayName() + " rolled a " + (rollResult/2) + " and a " + (rollResult/2) + " - that's " + rollResult + 
+		        " and landed on " + landedSquare.getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
+		
 		/*
 		 * Ensuring Players who pass the starting square are awarded their credits: 1.
 		 * If Player wraps around the board (newPosition < oldPosition) 2. If Player
