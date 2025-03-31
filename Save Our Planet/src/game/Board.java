@@ -142,7 +142,7 @@ public class Board {
 		Square landedSquare = getSquare(newPosition);
 
 		typewriter.printWithDelay(
-		        player.getDisplayName() + " rolled a " + (rollResult[0]) + " and a " + (rollResult[1]) + " to give " + rollResult + 
+		        player.getDisplayName() + " rolled a " + (rollResult[0]) + " and a " + (rollResult[1]) + " to give " + totalRoll + 
 		        ". You have landed on " + landedSquare.getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
 		
 		/*
