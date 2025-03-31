@@ -22,9 +22,9 @@ public enum SquareName {
 			+ " nothing happens...\nYou must continue your journey to save your planet"
 			+ " from the same fate.",
 			Collections.emptyList()),
-	PLANET_1("Wind Planet", 
+	PLANET_1("Zephyr Prime", 
 			List.of("Basic Turbine", "Efficient Wind Turbine", "Wind Farm", "Cyclone Core Plant"),
-			true, "The winds here are strong, and you envision "
+			false, "The winds here are strong, and you envision "
 			+ "a landscape full of wind farms.",
 			List.of(
 					"Rolling hills and steep plateaus are battered by strong winds.",
@@ -33,7 +33,7 @@ public enum SquareName {
 					"The wind farm here stretches as far as the eye can see.",
 					"A magnificent Cyclone Core Plant sustainably powers the whole planet on wind power now."
 					)),
-	PLANET_2("Mining Planet",
+	PLANET_2("Draconis Core",
 			List.of("Small Lithium Mining Operation", "Improved Lithium Mining Facility", "Advanced Lithium Extraction", "Eco Core Extraction"),
 			true, "You admire the variety of rocks and caves "
 			+ "here, and can see rich deposits of lithium.",
@@ -44,9 +44,9 @@ public enum SquareName {
 			"Rich deposits of lithium are self-powering further mining efforts.",
 			"The Eco Core Extraction is established here, where lithium is used and recycled by all."
 			)),
-	PLANET_3("Hydro Planet", 
+	PLANET_3("Aquanova", 
 			List.of("Water Mill", "Hydro Plant", "Hydro Facility", "Ocean Force Generator"),
-			true, "This planet's moon creates the fiercest and"
+			false, "This planet's moon creates the fiercest and"
 			+ " fastest tides you've ever seen.",
 	List.of(
 			"This planet's moon creates the fiercest and fastest tides you've ever seen.",
