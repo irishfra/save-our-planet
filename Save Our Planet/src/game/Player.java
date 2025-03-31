@@ -765,7 +765,11 @@ public class Player implements Actions {
 
 
 	public void passStartMessageOfResourceChange(Board board) {
-		String passStartMessage = "From your "+getTotalNumberOfDevelopments(board)+" developments you've decreased you Carbon Points by "+passStartCarbonPointsReduction(board)+ "\nand gained "
+		// whether an 's' is needed
+		String developmentOrDevelopments = getTotalNumberOfDevelopments(board) > 1 || getTotalNumberOfDevelopments(board)== 0 ? "developments" : "development";
+		
+		String passStartMessage = "From your "+getTotalNumberOfDevelopments(board)+" " + developmentOrDevelopments +
+		" you've decreased your Carbon Points by "+passStartCarbonPointsReduction(board)+ "\nand gained "
 				+passStartPassiveIncome(board)+" Sustainium Credits\n"+
 				"The Galactic Conservation HQ also grants you "+BASE_PASS_START_VALUE+" credits to aid you!";
 		typewriter.printWithDelay(passStartMessage, DEFAULT_TEXT_DELAY_SPEED);
