@@ -261,7 +261,7 @@ public abstract class DevelopableSquare extends OwnableSquare {
 
 		// If square is not owned
 		if (!isOwned()) {
-			typewriter.printWithDelay("This area is unowned and can be bought for " + this.getCostToBuy() + " credits.",
+			typewriter.printWithDelay("This area is unowned and can be bought for " + this.getCostToBuy() + " Credits.",
 					DEFAULT_TEXT_DELAY_SPEED);
 			return;
 		}

@@ -132,16 +132,18 @@ public class Board {
 	 * @param player
 	 * @param rollResult
 	 */
-	public void movePlayer(Player player, int rollResult) {
+	public void movePlayer(Player player, int[] rollResult) {
 		int oldPosition = player.getPosition();
-		int newPosition = ((oldPosition + rollResult - 1) % TOTAL_SQUARES) + 1; // Ensures result is always between 1
+		int totalRoll = rollResult[0] + rollResult[1];
+		
+		int newPosition = ((oldPosition + totalRoll - 1) % TOTAL_SQUARES) + 1; // Ensures result is always between 1
 																				// and 12
 		player.setPosition(newPosition);
 		Square landedSquare = getSquare(newPosition);
 
 		typewriter.printWithDelay(
-		        player.getDisplayName() + " rolled a " + (rollResult/2) + " and a " + (rollResult/2) + " - that's " + rollResult + 
-		        " and landed on " + landedSquare.getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
+		        player.getDisplayName() + " rolled a " + (rollResult[0]) + " and a " + (rollResult[1]) + " to give " + rollResult + 
+		        ". You have landed on " + landedSquare.getName().getFormattedName() + ".", DEFAULT_TEXT_DELAY_SPEED);
 		
 		/*
 		 * Ensuring Players who pass the starting square are awarded their credits: 1.

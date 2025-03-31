@@ -294,9 +294,8 @@ public class Player implements Actions {
 				+ board.getSquare(position).getName().getFormattedName() + ".\n", DEFAULT_TEXT_DELAY_SPEED);
 
 		int[] rollResult = dice.rollDice(); // Roll the dice
-		int totalRoll = rollResult[0] + rollResult[1];
 
-		board.movePlayer(this, totalRoll); // Move player on the board
+		board.movePlayer(this, rollResult); // Move player on the board
 	}
 
 	/**
