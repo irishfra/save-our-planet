@@ -14,8 +14,8 @@ public class GameRules {
     public static final String GENERAL_RULES = 
         "=== General Game Rules ===\n" +
         "1. Each player takes turns rolling 2x 3-sided dice and moving around the board.\n" +
-        "2. Players earn credits and carbon points based on the squares they land on.\n" +
-        "3. The goal is to decrease your carbon points to 0 while managing your credits.\n" +
+        "2. The goal is to decrease your Carbon Points to 0 while managing your Credits.\n" +
+        "3. Paying Credits to buy areas and develop them will decrease your Carbon Points.\n" +
         "4. The game ends when a player reaches 0 Carbon Points first.\n"+
     	"5. If no player reaches 0 Carbon Points, the player with the fewest once the turn limit is reached is the winner.";
 
@@ -26,8 +26,8 @@ public class GameRules {
     public static final String PROPERTY_RULES =
         "=== Property & Development Rules ===\n" +
         "1. Players can buy unowned squares to become their owner.\n" +
-        "2. Players must own all areas in one field before they can begin developing their squares." +
-        "3. Owners can develop their squares to begin reducing their carbon points.\n" +
+        "2. Players must own all areas in one field before they can begin developing their squares.\n" +
+        "3. Owners can develop their squares to begin reducing their Carbon Points.\n" +
         "4. Players must pay a tax when landing on another player's owned square.\n";
 
     /**
