@@ -59,6 +59,8 @@ public class GameEngine {
 		setNumberOfPlayersAndNames();
 		
 		establishTurnOrder();
+		
+		takePrintingBreak(1000);
 
 		playTheGame();
 		
@@ -90,6 +92,7 @@ public class GameEngine {
 						players.add(player);
 						typewriter.printWithDelay("Welcome, " + player.getDisplayName() + "!",
 								DEFAULT_TEXT_DELAY_SPEED);
+						System.out.println();
 						validInput = true;
 					}
 				}
@@ -160,6 +163,7 @@ public class GameEngine {
 		for (Player player : players) {
 			typewriter.printWithDelay(player.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
 		}
+		System.out.println();
 	}
 
 	// Create a class to hold the flags for the turn
@@ -172,6 +176,8 @@ public class GameEngine {
 	}
 
 	public static void playTheGame() {
+		
+		typewriter.printWithDelay("Okay, let's go!", DEFAULT_TEXT_DELAY_SPEED);
 
 		int turnCounter = 1;
 		int totalTurns = players.size() * TURN_LIMIT_PER_PLAYER;

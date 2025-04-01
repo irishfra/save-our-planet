@@ -715,25 +715,21 @@ public class Player implements Actions {
 				// Calculate carbon reduction based on field type and development level
 				switch (fieldType) {
 				case SPACESHIP: // Cheap field
-					totalCarbonReduction += 5 * developmentLevel; // -5 per level
+					totalCarbonReduction += (5 * developmentLevel); // -5 per level
 					break;
 				case SPACE_STATION:  // Moderate field
 				case PLANET:// Moderate field
-					totalCarbonReduction += 10 * developmentLevel; // -10 per level
+					totalCarbonReduction += (10 * developmentLevel); // -10 per level
 					break;
 				case VOLCANIC_MOON: // Expensive field
-					totalCarbonReduction += 15 * developmentLevel; // -15 per level
+					totalCarbonReduction += (15 * developmentLevel); // -15 per level
 					break;
 				default:
 					// Handle unexpected field types (if any)
 					break;
 				}
 			}
-			// Update the player's carbon points
-			this.decreaseCarbonPoints(totalCarbonReduction);
-			return totalCarbonReduction;
 		}
-
 		// Update the player's carbon points
 		this.decreaseCarbonPoints(totalCarbonReduction);
 		return totalCarbonReduction;
@@ -766,7 +762,7 @@ public class Player implements Actions {
 
 	public void passStartMessageOfResourceChange(Board board) {
 		// whether an 's' is needed
-		String developmentOrDevelopments = getTotalNumberOfDevelopments(board) > 1 || getTotalNumberOfDevelopments(board)== 0 ? "developments" : "development";
+		String developmentOrDevelopments = getTotalNumberOfDevelopments(board) > 1 || getTotalNumberOfDevelopments(board)== 0 ? "development levels" : "development level";
 		
 		String passStartMessage = "From your "+getTotalNumberOfDevelopments(board)+" " + developmentOrDevelopments +
 		" you've decreased your Carbon Points by "+passStartCarbonPointsReduction(board)+ "\nand gained "
