@@ -16,8 +16,8 @@ public class GameRules {
         "1. Each player takes turns rolling 2x 3-sided dice and moving around the board.\n" +
         "2. Players earn credits and carbon points based on the squares they land on.\n" +
         "3. The goal is to decrease your carbon points to 0 while managing your credits.\n" +
-        "4. The game ends when a player reaches 0 carbon points first.\n"+
-    	"5. If no player reaches 0 carbon points, the player with the fewest once the turn limit is reached is the winner";
+        "4. The game ends when a player reaches 0 Carbon Points first.\n"+
+    	"5. If no player reaches 0 Carbon Points, the player with the fewest once the turn limit is reached is the winner.";
 
     /**
      * Property and development rules that explain how players can buy, own, and develop squares
@@ -26,7 +26,7 @@ public class GameRules {
     public static final String PROPERTY_RULES =
         "=== Property & Development Rules ===\n" +
         "1. Players can buy unowned squares to become their owner.\n" +
-        "2. Players must own all areas in one field before they can begin developing their squares" +
+        "2. Players must own all areas in one field before they can begin developing their squares." +
         "3. Owners can develop their squares to begin reducing their carbon points.\n" +
         "4. Players must pay a tax when landing on another player's owned square.\n";
 
@@ -38,7 +38,7 @@ public class GameRules {
         "=== Resell Rules ===\n" +
         "1. Players can sell their owned squares to other players.\n" +
         "2. Selling must be agreed upon by both players.\n" +
-        "3. Price of the sale is defined by total development value of the square being sold\n";
+        "3. Price of the sale is defined by total development value of the square being sold.\n";
 
     /**
      * Stealing rules that explain how players can attempt to steal credits from another player
@@ -46,8 +46,8 @@ public class GameRules {
      */
     public static final String STEALING_RULES =
         "=== Stealing Rules ===\n" +
-        "1. Players can attempt to steal credits from another player when landing on their square.\n" +
-        "2. Players will also reduce their carbon points and increase their target's carbon points"+
+        "1. Players can attempt to steal Credits from another player when landing on their square.\n" +
+        "2. Players will also reduce their Carbon Points and increase their target's Carbon Points."+
         "3. A successful steal requires rolling a dice value of 4 or higher.\n" +
-        "4. If the steal fails, the player must pay a penalty of credits and carbon points to the target.\n";
+        "4. If the steal fails, the player must pay a penalty of Credits and Carbon Points to the target.\n";
 }

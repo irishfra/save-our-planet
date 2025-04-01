@@ -184,8 +184,8 @@ public class GameEngine {
 				// map of board and updates is displayed at the start of each turn
 				displayBoardMap(board, players);
 
-				typewriter.printWithDelay("\nIt is " + player.getDisplayName() + "'s turn!", DEFAULT_TEXT_DELAY_SPEED);
 				typewriter.printWithDelay("\nTurn "+ turnCounter + " out of "+ totalTurns , DEFAULT_TEXT_DELAY_SPEED);
+				typewriter.printWithDelay("\nIt is " + player.getDisplayName() + "'s turn!", DEFAULT_TEXT_DELAY_SPEED);
 
 				// takes a turn
 				player.takeTurn(board, dice);
@@ -282,7 +282,7 @@ public class GameEngine {
 			actionMap.put(optionNumber, () -> {
 				boolean successfulResell = resellAnySquare(player); // whether player developed or not
 				if (successfulResell) { 
-					typewriter.printWithDelay("The exchange was successful!.", DEFAULT_TEXT_DELAY_SPEED);
+					typewriter.printWithDelay("The exchange was successful!", DEFAULT_TEXT_DELAY_SPEED);
 				}
 			});
 			descriptions.put(optionNumber++, "Resell Owned Square");
@@ -351,7 +351,7 @@ public class GameEngine {
 		// Notifies everyone that someone has decided to quit
 		if (quitter != null) {
 			typewriter.printWithDelay(
-					quitter.getDisplayName() + " has chosen to quit the game, ending the game for all players.",
+					quitter.getDisplayName() + " has chosen to quit the game. Ending the game for all players...",
 					DEFAULT_TEXT_DELAY_SPEED);
 		}
 
@@ -582,7 +582,7 @@ public class GameEngine {
 	        }
 	    }
 	    if (potentialBuyers.isEmpty()) {
-	        System.out.println("No players have enough credits to buy this square.");
+	        System.out.println("No players have enough Credits to buy this square.");
 	        return false;
 	    }
 	    System.out.println("0. Cancel");
@@ -621,7 +621,7 @@ public class GameEngine {
 	    chosenSquare.setOwner(buyer);
 
 	    typewriter.printWithDelay(chosenSquare.getName().getName() + " is now owned by " + buyer.getDisplayName(), DEFAULT_TEXT_DELAY_SPEED);
-	    System.out.println(squareValue + " credits transferred from " + buyer.getDisplayName() + " to " + seller.getDisplayName());
+	    System.out.println(squareValue + " Credits transferred from " + buyer.getDisplayName() + " to " + seller.getDisplayName());
 	    System.out.println("Exchange complete!");
 
 		//Print players resource balance
