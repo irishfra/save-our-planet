@@ -13,6 +13,8 @@ public class TypewriterEffect {
 	/**
 	 * Takes a String input and prints it out character by character at a specified
 	 * speed to produce a smooth text interface for the game.
+	 * 
+	 * AI was heavily used to create this method.
 	 * @param text
 	 * @param delay
 	 */

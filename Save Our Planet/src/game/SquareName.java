@@ -10,6 +10,10 @@ import java.util.List;
  * During development, AI tools (such as ChatGPT, Deepseek and Copilot) were used to assist with debugging, 
  * understanding java concepts, and finding solutions to specific issues. Please see section 5.4 of our group report
  * for further details.
+ * 
+ * AI was heavily used in this class to advise on the use of the 'useThe' boolean instance 
+ * variable, as well as the incorporation of development names into this class to link them
+ * directly with their respective area and area name.
  */
 public enum SquareName {
 

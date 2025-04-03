@@ -453,6 +453,11 @@ public class GameEngine {
 	}
 
 
+	/**
+	 * AI was heavily used to help with cleaning up this method.
+	 * @param board
+	 * @param players
+	 */
 	public static void displayBoardMap(Board board, List<Player> players) {
 		typewriter.printWithDelay("Displaying board...", DEFAULT_TEXT_DELAY_SPEED);
 		takePrintingBreak(500);
@@ -496,6 +501,7 @@ public class GameEngine {
 	}
 
 	/**
+	 * AI was heavily used to create this method.
 	 * 
 	 * @param message
 	 * @param min
@@ -520,6 +526,12 @@ public class GameEngine {
 		}
 	}
 
+	/**
+	 * AI was heavily used to create this method.
+	 * 
+	 * @param message
+	 * @return
+	 */
 	public static String promptYesNo(String message) {
 		while (true) {
 			typewriter.printWithDelay(message + " (yes/no): ", DEFAULT_TEXT_DELAY_SPEED);

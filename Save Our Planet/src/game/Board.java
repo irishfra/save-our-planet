@@ -184,6 +184,7 @@ public class Board {
 	}
 
 	/**
+	 * AI was heavily used to create this method.
 	 * 
 	 * @param player
 	 * @param field
@@ -236,6 +237,8 @@ public class Board {
 	/**
 	 * Logic to ensure that areas can only be developed one level at a time - i.e., all areas
 	 * in a field must all reach level 1 before they can start being developed to level 2.
+	 * 
+	 * AI was heavily used to create this method.
 	 * @param square
 	 * @return
 	 */
