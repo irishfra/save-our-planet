@@ -26,7 +26,7 @@ public class GameEngine {
 	 */
 	public static final TypewriterEffect typewriter = new TypewriterEffect();
 
-	public static final int DEFAULT_TEXT_DELAY_SPEED = 0; // 10
+	public static final int DEFAULT_TEXT_DELAY_SPEED = 10; // 10
 
 	/**
 	 * 
