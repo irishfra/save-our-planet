@@ -223,7 +223,10 @@ public class GameEngine {
 	}
 	
 	/**
-	 * 
+	 * AI was used heavily here. A basic menu system was created first that had exception handling and 
+	 * interpreted where a player had landed to give them a list of options based on this.
+	 * AI was provided with the basic menu to make it more dynamic and ensure that players received options in 
+	 * correct number order rather than 1, 2, 4, 7 for example
 	 * @param player
 	 * @param currentSquare
 	 */
