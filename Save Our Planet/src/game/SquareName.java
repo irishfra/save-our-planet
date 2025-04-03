@@ -7,7 +7,9 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * 
+ * During development, AI tools (such as ChatGPT, Deepseek and Copilot) were used to assist with debugging, 
+ * understanding java concepts, and finding solutions to specific issues. Please see section 5.4 of our group report
+ * for further details.
  */
 public enum SquareName {
 

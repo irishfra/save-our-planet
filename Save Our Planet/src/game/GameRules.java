@@ -1,10 +1,11 @@
 package game;
 
 /**
+ * During development, AI tools (such as ChatGPT, Deepseek and Copilot) were used to assist with debugging, 
+ * understanding java concepts, and finding solutions to specific issues. Please see section 5.4 of our group report
+ * for further details.
+ * 
  * The game rules class contains the rules of the game as static strings.
- * 
- * 
- * @author 
  */
 public class GameRules {
 

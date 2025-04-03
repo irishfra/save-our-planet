@@ -2,8 +2,11 @@ package game;
 
 
 /**
- * Represents a Player of the game.
+ * During development, AI tools (such as ChatGPT, Deepseek and Copilot) were used to assist with debugging, 
+ * understanding java concepts, and finding solutions to specific issues. Please see section 5.4 of our group report
+ * for further details.
  * 
+ * Represents a Player of the game.
  * @author shann
  */
 public class Player implements Actions {
